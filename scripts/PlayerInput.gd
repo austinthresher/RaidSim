@@ -1,0 +1,48 @@
+extends Node3D
+
+
+
+
+@export var sensitivity = 0.0025
+@onready var player : Node3D = get_parent()
+@onready var camera_arm : SpringArm3D = $CameraArm
+@onready var camera : Camera3D = $CameraArm/Camera3D
+
+const MIN_CAM_DIST = 1
+const MAX_CAM_DIST = 12
+@onready var cam_dist : float = camera_arm.spring_length
+
+func _unhandled_input(event):
+	var lmb = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	var rmb = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	if lmb or rmb:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if event is InputEventMouseMotion:
+			var angle = -event.relative.x
+			var pitch = -event.relative.y
+			camera_arm.rotate_x(pitch * sensitivity)
+			camera_arm.rotation.x = clamp(camera_arm.rotation.x, -PI/2, -0.02)
+			rotate_y(angle * sensitivity)
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			cam_dist += 0.125
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			cam_dist -= 0.125
+		cam_dist = clamp(cam_dist, MIN_CAM_DIST, MAX_CAM_DIST)
+
+			
+func _physics_process(delta):
+	var y = Input.get_axis("move_up", "move_down")
+	var x = Input.get_axis("move_left", "move_right")
+	if x or y:
+		player.move(Vector2(x, y), rotation.y)
+	else:
+		player.move(Vector2.ZERO)
+	camera_arm.spring_length = lerp(camera_arm.spring_length, cam_dist, 0.1)
+	if Input.is_action_pressed("tilt_up"):
+		camera.rotation.x += delta
+	if Input.is_action_pressed("tilt_down"):
+		camera.rotation.x -= delta
+	camera.rotation.x = clamp(camera.rotation.x, 0, PI/8)

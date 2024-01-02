@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://53656k6wvud4"]
+
+[ext_resource type="Script" path="res://scripts/EffectZone.gd" id="1_q4kuc"]
+
+[node name="EffectZone" type="Node3D"]
+script = ExtResource("1_q4kuc")
