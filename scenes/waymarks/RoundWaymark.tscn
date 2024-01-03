@@ -1,0 +1,116 @@
+[gd_scene load_steps=12 format=3 uid="uid://c4t3c7wpemij2"]
+
+[ext_resource type="Texture2D" uid="uid://dwmhlt1x6av1x" path="res://assets/circle.png" id="1_ppf3q"]
+[ext_resource type="Texture2D" uid="uid://bhrkq32wfcmvx" path="res://assets/marker_edge.png" id="2_7np06"]
+[ext_resource type="FontFile" uid="uid://dx2v3n72vpq6u" path="res://assets/Prisma.ttf" id="3_o2tc7"]
+
+[sub_resource type="GDScript" id="GDScript_nb0ch"]
+resource_name = "Animate"
+script/source = "extends Node3D
+
+@export var letter : String = \"*\"
+@export var color : Color = Color.RED
+@export var height : float = 2.0
+
+@onready var base : MeshInstance3D = $Base
+@onready var glow : MeshInstance3D = $Glow
+@onready var glow_tall : MeshInstance3D = $GlowTall
+@onready var label : Label3D = $Label
+@onready var label_y = label.position.y
+
+var t = 0
+
+
+func _ready():
+	base.get_active_material(0).set_albedo(color)
+	label.text = letter
+	label.modulate = color
+	label.outline_modulate = Color(color.lightened(0.5), 0.5)
+	glow.get_active_material(0).set_albedo(Color(color, 0.75))
+	glow_tall.get_active_material(0).set_albedo(Color(color, 0.25))
+	
+func _process(delta):
+	t += delta * 2.5
+	label.position.y = label_y + sin(t) * 0.2
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_avo11"]
+resource_local_to_scene = true
+transparency = 1
+depth_draw_mode = 1
+albedo_texture = ExtResource("1_ppf3q")
+texture_filter = 1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pnurj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aua2a"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+albedo_texture = ExtResource("2_7np06")
+uv1_scale = Vector3(8, 1, 1)
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fnsib"]
+top_radius = 0.95
+bottom_radius = 0.95
+height = 1.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="GDScript" id="GDScript_b3v3b"]
+resource_name = "Rotate"
+script/source = "extends MeshInstance3D
+
+
+func _process(delta):
+	rotation.y += delta * 0.2
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ocsmp"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+albedo_texture = ExtResource("2_7np06")
+uv1_scale = Vector3(8, 1, 1)
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0b4mk"]
+top_radius = 0.94
+bottom_radius = 0.94
+cap_top = false
+cap_bottom = false
+
+[node name="RoundWaymark" type="Node3D"]
+script = SubResource("GDScript_nb0ch")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_avo11")
+mesh = SubResource("PlaneMesh_pnurj")
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_aua2a")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_fnsib")
+script = SubResource("GDScript_b3v3b")
+
+[node name="GlowTall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_ocsmp")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_0b4mk")
+script = SubResource("GDScript_b3v3b")
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+billboard = 2
+alpha_antialiasing_mode = 1
+text = "*"
+font = ExtResource("3_o2tc7")
+font_size = 256
+outline_size = 30
+uppercase = true

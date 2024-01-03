@@ -1,0 +1,169 @@
+[gd_scene load_steps=15 format=3 uid="uid://dvspltv7fpm5q"]
+
+[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/square.png" id="1_ncsni"]
+[ext_resource type="Texture2D" uid="uid://c74jnadoira0m" path="res://assets/square_border.png" id="2_6nfs6"]
+[ext_resource type="FontFile" uid="uid://dx2v3n72vpq6u" path="res://assets/Prisma.ttf" id="3_04rci"]
+[ext_resource type="Texture2D" uid="uid://bhrkq32wfcmvx" path="res://assets/marker_edge.png" id="4_51hd1"]
+
+[sub_resource type="GDScript" id="GDScript_dk6ng"]
+resource_name = "Animate"
+script/source = "extends Node3D
+
+@export var letter : String = \"1\"
+@export var color : Color = Color.RED
+@export var height : float = 2.0
+
+@onready var base : MeshInstance3D = $Base
+@onready var edges : MeshInstance3D = $Edges
+@onready var label : Label3D = $Label
+@onready var s1 : MeshInstance3D = $Square1
+@onready var s2 : MeshInstance3D = $Square2
+@onready var s3 : MeshInstance3D = $Square3
+@onready var s4 : MeshInstance3D = $Square4
+@onready var s5 : MeshInstance3D = $Square5
+@onready var label_y = label.position.y
+
+var t = 0
+
+func _ready():
+	base.get_active_material(0).set_albedo(color)
+	edges.get_active_material(0).set_albedo(Color(color, 0.25))
+	label.text = letter
+	label.modulate = color
+	label.outline_modulate = Color(color.lightened(0.5), 0.5)
+	var y = 0
+	for s in [s1, s2, s3, s4, s5]:
+		s.position.y = y
+		y += 1.0 / height
+	
+func _process(delta):
+	t += delta * 2.5
+	label.position.y = label_y + sin(t) * 0.2
+
+	for s in [s1, s2, s3, s4, s5]:
+		s.position.y += delta * 1.5
+		if s.position.y > height:
+			s.position.y -= height
+		s.get_active_material(0).set_albedo(Color(color, 1.0 - s.position.y/height))
+	
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ayrr8"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("1_ncsni")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ug5h6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12a3x"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("4_51hd1")
+uv1_scale = Vector3(4, 1, 1)
+uv1_offset = Vector3(0.5, 0, 0)
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w0cxt"]
+top_radius = 1.4
+bottom_radius = 1.4
+radial_segments = 4
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cb555"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+albedo_texture = ExtResource("2_6nfs6")
+metallic_specular = 0.0
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8oc26"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+albedo_texture = ExtResource("2_6nfs6")
+metallic_specular = 0.0
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xy3g6"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+albedo_texture = ExtResource("2_6nfs6")
+metallic_specular = 0.0
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l4yab"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+albedo_texture = ExtResource("2_6nfs6")
+metallic_specular = 0.0
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_70s8e"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+albedo_texture = ExtResource("2_6nfs6")
+metallic_specular = 0.0
+disable_receive_shadows = true
+
+[node name="SquareWaymark" type="Node3D"]
+script = SubResource("GDScript_dk6ng")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_ayrr8")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ug5h6")
+
+[node name="Edges" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_12a3x")
+mesh = SubResource("CylinderMesh_w0cxt")
+
+[node name="Square1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_cb555")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ug5h6")
+
+[node name="Square2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_8oc26")
+mesh = SubResource("PlaneMesh_ug5h6")
+
+[node name="Square3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_xy3g6")
+mesh = SubResource("PlaneMesh_ug5h6")
+
+[node name="Square4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_l4yab")
+mesh = SubResource("PlaneMesh_ug5h6")
+
+[node name="Square5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_70s8e")
+mesh = SubResource("PlaneMesh_ug5h6")
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+billboard = 2
+alpha_antialiasing_mode = 1
+text = "*"
+font = ExtResource("3_04rci")
+font_size = 256
+outline_size = 30
+uppercase = true

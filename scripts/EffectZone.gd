@@ -5,7 +5,8 @@ extends Node3D
 func in_zone(other : Node3D):
 	return false
 
-#func apply_effect()
-
+func apply():
+	pass
+	
 func _ready():
 	in_zone(self)

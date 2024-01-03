@@ -24,6 +24,8 @@ var turn_timer : float = 1.0
 
 var velocity : Vector2 = Vector2.ZERO
 
+var alive = true
+
 func _ready():
 	var mat : Material = model.get_active_material(0)
 	match role:
@@ -57,7 +59,17 @@ func strafe(_dir : Vector2, _angle : float = 0):
 	# TODO
 	pass
 
+
+func die():
+	if alive:
+		alive = false
+		animation.set("parameters/DeathSeek/seek_request", 0.0)
+	
+
 func _process(delta):
+	if not alive:
+		return
+		
 	if turn_timer < 1.0:
 		turn_timer += delta * 4
 		if turn_timer >= 1.0:
@@ -70,6 +82,10 @@ func _process(delta):
 
 var move_tween : float = 0
 func _physics_process(delta):
+	if not alive:
+		animation.set("parameters/DeathBlend/blend_amount", 1.0)
+		return
+
 	if move_dir:
 		var real_dir = (move_dir * delta * speed).rotated(-move_angle)
 		velocity = lerp(velocity, real_dir, MOVE_DELTA)

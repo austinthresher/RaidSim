@@ -1,10 +1,26 @@
-[gd_scene load_steps=17 format=3 uid="uid://ch638csfmu1fp"]
+[gd_scene load_steps=26 format=3 uid="uid://ch638csfmu1fp"]
 
 [ext_resource type="Texture2D" uid="uid://cs5voaiulxbyv" path="res://assets/deathwall.png" id="3_doao0"]
-[ext_resource type="Script" path="res://scripts/Rotating.gd" id="4_2e7oq"]
-[ext_resource type="PackedScene" uid="uid://bmf0ov4rtsuiu" path="res://scenes/HumanPlayer.tscn" id="5_8xrcf"]
 [ext_resource type="Texture2D" uid="uid://refq08i1gtm7" path="res://assets/tea-limitcut.png" id="5_oj0tc"]
+[ext_resource type="Script" path="res://scripts/Director.gd" id="5_pl6dl"]
+[ext_resource type="PackedScene" uid="uid://bmt28ycby31p8" path="res://scenes/waymarks/Waymark1.tscn" id="5_ucwbr"]
+[ext_resource type="PackedScene" uid="uid://bufm2p78utsih" path="res://scenes/waymarks/Waymark2.tscn" id="6_r402e"]
 [ext_resource type="Script" path="res://scripts/AoESpawner.gd" id="7_76ekn"]
+[ext_resource type="PackedScene" uid="uid://dcdb8r0l5kse" path="res://scenes/waymarks/Waymark3.tscn" id="7_knpax"]
+[ext_resource type="PackedScene" uid="uid://dc5h1rwd0idcc" path="res://scenes/waymarks/Waymark4.tscn" id="8_gbpu5"]
+[ext_resource type="PackedScene" uid="uid://bfexexrr3qloa" path="res://scenes/waymarks/WaymarkA.tscn" id="9_nivkk"]
+[ext_resource type="PackedScene" uid="uid://f4k07xaatct3" path="res://scenes/waymarks/WaymarkD.tscn" id="10_rk4pc"]
+[ext_resource type="PackedScene" uid="uid://cdf2fls1srkuo" path="res://scenes/waymarks/WaymarkB.tscn" id="11_qdk0u"]
+[ext_resource type="PackedScene" uid="uid://c2yfwpmymakfb" path="res://scenes/waymarks/WaymarkC.tscn" id="12_8v1cj"]
+
+[sub_resource type="GDScript" id="GDScript_07u86"]
+resource_name = "FadeIn"
+script/source = "extends CanvasModulate
+
+func _ready():
+	set(\"color\", Color.BLACK)
+	get_tree().create_tween().tween_property(self, \"color\", Color(0, 0, 0, 0), 0.1)
+"
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u1wrv"]
 sky_top_color = Color(0.4, 0.462745, 0.482353, 1)
@@ -23,37 +39,6 @@ ambient_light_color = Color(0.160784, 0, 0, 1)
 ambient_light_sky_contribution = 0.25
 reflected_light_source = 2
 tonemap_mode = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8ew3"]
-transparency = 1
-blend_mode = 1
-cull_mode = 2
-specular_mode = 2
-disable_fog = true
-albedo_texture = ExtResource("3_doao0")
-metallic_specular = 1.0
-roughness = 0.34
-emission = Color(0.709804, 0.00392157, 1, 1)
-emission_energy_multiplier = 0.0
-emission_on_uv2 = true
-backlight_enabled = true
-backlight = Color(1, 1, 1, 1)
-backlight_texture = ExtResource("3_doao0")
-refraction_scale = -0.17
-uv1_scale = Vector3(100, 2, 1)
-uv1_offset = Vector3(0, 1, 0)
-uv2_scale = Vector3(100, 2, 1)
-uv2_offset = Vector3(0.5, 0, 0)
-disable_receive_shadows = true
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_x3pr3"]
-flip_faces = true
-top_radius = 14.025
-bottom_radius = 14.025
-height = 1.0
-rings = 1
-cap_top = false
-cap_bottom = false
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_8nw23"]
 frequency = 0.0164
@@ -88,17 +73,78 @@ roughness_texture = SubResource("NoiseTexture2D_orh8j")
 uv1_scale = Vector3(2, 2, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_gmcc7"]
-top_radius = 14.0
-bottom_radius = 14.0
+top_radius = 1.0
+bottom_radius = 1.0
 height = 0.1
 rings = 1
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8ew3"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+specular_mode = 2
+disable_fog = true
+albedo_texture = ExtResource("3_doao0")
+metallic_specular = 1.0
+roughness = 0.34
+emission = Color(0.709804, 0.00392157, 1, 1)
+emission_energy_multiplier = 0.0
+emission_on_uv2 = true
+backlight_enabled = true
+backlight = Color(1, 1, 1, 1)
+backlight_texture = ExtResource("3_doao0")
+refraction_scale = -0.17
+uv1_scale = Vector3(100, 2, 1)
+uv1_offset = Vector3(0, 1, 0)
+uv2_scale = Vector3(100, 2, 1)
+uv2_offset = Vector3(0.5, 0, 0)
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x3pr3"]
+flip_faces = true
+top_radius = 1.001
+bottom_radius = 1.001
+height = 1.0
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="GDScript" id="GDScript_mcey0"]
+resource_name = "RoundDeathWall"
+script/source = "extends MeshInstance3D
+
+func _process(delta):
+	rotation.y += delta * 0.01
+"
+
 [node name="Sim" type="Node3D"]
 
-[node name="Lighting" type="Node3D" parent="."]
+[node name="ScreenFade" type="CanvasLayer" parent="."]
 
-[node name="LightAbove" type="OmniLight3D" parent="Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.169535, 4.92516, 0.0625954)
+[node name="Container" type="VBoxContainer" parent="ScreenFade"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="ScreenFade/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="Color" type="CanvasModulate" parent="ScreenFade"]
+color = Color(0, 0, 0, 0)
+script = SubResource("GDScript_07u86")
+
+[node name="Arena" type="Node3D" parent="."]
+transform = Transform3D(14, 0, 0, 0, 1, 0, 0, 0, 14, 0, 0, 0)
+
+[node name="Lighting" type="Node3D" parent="Arena"]
+
+[node name="LightAbove" type="OmniLight3D" parent="Arena/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 visible = false
 light_color = Color(0.686275, 0.686275, 0.686275, 1)
 light_energy = 16.0
@@ -109,38 +155,38 @@ shadow_opacity = 0.8
 shadow_blur = 2.0
 omni_range = 14.502
 
-[node name="LightEast" type="OmniLight3D" parent="Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2, 0)
+[node name="LightEast" type="OmniLight3D" parent="Arena/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 2, 0)
 light_color = Color(0.690196, 0.690196, 0.690196, 1)
 light_energy = 16.0
 light_specular = 0.01
 omni_range = 100.0
 
-[node name="LightWest" type="OmniLight3D" parent="Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2, 0)
+[node name="LightWest" type="OmniLight3D" parent="Arena/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 2, 0)
 light_color = Color(0.690196, 0.690196, 0.690196, 1)
 light_energy = 16.0
 light_specular = 0.01
 omni_range = 100.0
 
-[node name="LightSouth" type="OmniLight3D" parent="Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 15)
+[node name="LightSouth" type="OmniLight3D" parent="Arena/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.1)
 light_color = Color(0.690196, 0.690196, 0.690196, 1)
 light_energy = 16.0
 light_specular = 0.01
 omni_range = 100.0
 
-[node name="LightNorth" type="OmniLight3D" parent="Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -15)
+[node name="LightNorth" type="OmniLight3D" parent="Arena/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -1.1)
 light_color = Color(0.690196, 0.690196, 0.690196, 1)
 light_energy = 16.0
 light_specular = 0.01
 omni_range = 100.0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Arena/Lighting"]
 environment = SubResource("Environment_ij5tv")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lighting"]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Arena/Lighting"]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
 light_energy = 0.25
 light_bake_mode = 1
@@ -148,7 +194,15 @@ shadow_enabled = true
 directional_shadow_mode = 1
 directional_shadow_max_distance = 200.0
 
-[node name="Arena" type="Node3D" parent="."]
+[node name="PlayerSpawn" type="Marker3D" parent="Arena"]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, 0)
+gizmo_extents = 2.0
+
+[node name="ArenaMesh" type="MeshInstance3D" parent="Arena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+material_override = SubResource("StandardMaterial3D_ea8an")
+mesh = SubResource("CylinderMesh_gmcc7")
+skeleton = NodePath("../..")
 
 [node name="DeathWall" type="MeshInstance3D" parent="Arena"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
@@ -158,18 +212,39 @@ cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("CylinderMesh_x3pr3")
 skeleton = NodePath("../ArenaMesh")
-script = ExtResource("4_2e7oq")
+script = SubResource("GDScript_mcey0")
 
-[node name="ArenaMesh" type="MeshInstance3D" parent="Arena"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-material_override = SubResource("StandardMaterial3D_ea8an")
-mesh = SubResource("CylinderMesh_gmcc7")
-skeleton = NodePath("../..")
+[node name="Waymarks" type="Node3D" parent="Arena"]
+
+[node name="Waymark1" parent="Arena/Waymarks" instance=ExtResource("5_ucwbr")]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.392857, 0, 0)
+
+[node name="Waymark2" parent="Arena/Waymarks" instance=ExtResource("6_r402e")]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.707143, 0, 0)
+
+[node name="Waymark3" parent="Arena/Waymarks" instance=ExtResource("7_knpax")]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, 0.392857)
+
+[node name="Waymark4" parent="Arena/Waymarks" instance=ExtResource("8_gbpu5")]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.392857, 0, 0.392857)
 
 [node name="AoESpawner" type="Timer" parent="."]
 autostart = true
 script = ExtResource("7_76ekn")
 
-[node name="Player" parent="." instance=ExtResource("5_8xrcf")]
+[node name="Director" type="Node" parent="."]
+script = ExtResource("5_pl6dl")
+
+[node name="WaymarkA" parent="." instance=ExtResource("9_nivkk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.25)
+
+[node name="WaymarkD" parent="." instance=ExtResource("10_rk4pc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.75, 0, 0)
+
+[node name="WaymarkB" parent="." instance=ExtResource("11_qdk0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.58213, 9.53674e-07, -5.96891)
+
+[node name="WaymarkC" parent="." instance=ExtResource("12_8v1cj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.5)
 
 [connection signal="timeout" from="AoESpawner" to="AoESpawner" method="_on_timeout"]

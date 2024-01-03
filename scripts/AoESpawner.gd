@@ -3,19 +3,14 @@ extends Timer
 var angle = PI/2
 var counter = 0
 
-@onready var explosion = preload("res://scenes/Explosion.tscn")
-@onready var effect = preload("res://scenes/RoundEffectZone.tscn")
+@onready var explosion = preload("res://scenes/LimitCutExplosion.tscn")
 @export var radius = 14
 
 
 func spawn_at(pos):
 	var aoe = explosion.instantiate()
-	aoe.radius = radius * 0.5
 	aoe.position = pos
-	var eff = effect.instantiate()
-
 	add_child(aoe)
-	add_child(eff)
 	
 func _on_timeout():
 	counter += 1

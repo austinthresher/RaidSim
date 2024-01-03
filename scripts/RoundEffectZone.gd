@@ -1,8 +1,21 @@
-extends "res://scripts/EffectZone.gd"
+extends Area3D
 
-@export var inner_radius : float = 0
-@export var outer_radius : float = 3
-@export var arc : float = 360
+@export var radius : float = 0
 
-func in_zone(other : Node3D):
-	print("inherited!")
+
+@onready var shape : CollisionShape3D = $CollisionShape3D
+
+func _ready():
+	shape.shape.radius = radius
+
+var timer = 1
+func _physics_process(delta):
+	if timer:
+		timer -= 1
+	else:
+		queue_free()
+
+func _on_area_entered(area):
+	var p = area.get_parent()
+	if p.has_method("die"):
+		p.die()

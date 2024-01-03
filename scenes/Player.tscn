@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmf0ov4rtsuiu"]
+
+[ext_resource type="PackedScene" uid="uid://5w3ddc2ddc0i" path="res://scenes/Character.tscn" id="1_481o7"]
+[ext_resource type="PackedScene" uid="uid://chceehblv74i" path="res://scenes/PlayerInput.tscn" id="2_6srpl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vfm3e"]
+resource_local_to_scene = true
+albedo_color = Color(0.85098, 0.231373, 0.231373, 1)
+metallic_specular = 1.0
+
+[node name="Player" instance=ExtResource("1_481o7")]
+
+[node name="Skeleton3D" parent="CharacterArmature" index="0"]
+bones/2/position = Vector3(0.00215338, 0.10148, -0.813283)
+bones/4/rotation = Quaternion(0.126764, 4.3126e-07, 6.18448e-08, 0.991933)
+bones/7/rotation = Quaternion(-0.0170359, -0.000275436, 4.68025e-06, 0.999855)
+bones/8/position = Vector3(0.353272, -0.0347969, 0.0245835)
+bones/8/rotation = Quaternion(-0.0910652, 0.0734511, -0.425208, 0.897502)
+bones/10/rotation = Quaternion(-0.043752, 0.264212, -0.35661, 0.895046)
+bones/12/position = Vector3(-0.351996, -0.0347971, 0.024584)
+bones/12/rotation = Quaternion(-0.0910649, -0.0734505, 0.425208, 0.897502)
+bones/14/rotation = Quaternion(-0.043752, -0.264212, 0.356611, 0.895046)
+bones/16/rotation = Quaternion(-0.847355, -0.00875369, -0.0117133, 0.530826)
+bones/17/rotation = Quaternion(0.413517, 0.0048456, 0.0136622, 0.910381)
+bones/18/rotation = Quaternion(-0.847355, 0.00875299, 0.0117137, 0.530826)
+bones/19/rotation = Quaternion(0.413517, -0.00484562, -0.0136622, 0.910381)
+
+[node name="Character" parent="CharacterArmature/Skeleton3D" index="0"]
+material_override = SubResource("StandardMaterial3D_vfm3e")
+
+[node name="CameraPivot" parent="." index="3" instance=ExtResource("2_6srpl")]
