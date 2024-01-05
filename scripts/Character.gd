@@ -1,14 +1,39 @@
 extends Node3D
 
-enum Role { DPS, Tank, Healer }
+class_name Character
 
-@export var role : Role
+static func target_living(c : Character):
+	if c.alive:
+		return c
+	var ps = c.get_tree().get_nodes_in_group("players");
+	ps.shuffle()
+	for p in ps:
+		if p.alive:
+			return p
+	return c
+	
+
+enum Job { DRK, WAR, SGE, AST, MNK, NIN, MCH, BLM, RANDOM }
+
+const job_models = [
+	preload("res://scenes/jobs/JobDRK.tscn"),
+	preload("res://scenes/jobs/JobWAR.tscn"),
+	preload("res://scenes/jobs/JobSGE.tscn"),
+	preload("res://scenes/jobs/JobAST.tscn"),
+	preload("res://scenes/jobs/JobMNK.tscn"),
+	preload("res://scenes/jobs/JobNIN.tscn"),
+	preload("res://scenes/jobs/JobMCH.tscn"),
+	preload("res://scenes/jobs/JobBLM.tscn")]
+
+@export var job : Job = Job.RANDOM
 # Measured in-game 6.12 yalms / sec using Asylum to measure distance
+# Feels too slow?
 @export var speed : float = 6.12
 # TODO: Measure sprint speed
 
-@onready var model = $CharacterArmature/Skeleton3D/Character
-@onready var animation : AnimationTree = $AnimationTree
+var nameplate : Label3D
+var model : MeshInstance3D
+var animation : AnimationTree 
 const ANIM_DELTA = 0.2
 const TURN_DELTA = 0.15
 const MOVE_DELTA = 0.2
@@ -26,16 +51,22 @@ var velocity : Vector2 = Vector2.ZERO
 
 var alive = true
 
-func _ready():
-	var mat : Material = model.get_active_material(0)
-	match role:
-		Role.DPS:
-			mat.set_albedo(Color.BROWN)
-		Role.Tank:
-			mat.set_albedo(Color.DODGER_BLUE)
-		Role.Healer:
-			mat.set_albedo(Color.FOREST_GREEN)
 
+
+func _ready():
+	while job == Job.RANDOM:
+		job = Job.values().pick_random()
+	var m = job_models[job].instantiate()
+	model = m.find_child("Body")
+	animation = m.find_child("AnimationTree")
+	nameplate = m.find_child("Nameplate")
+	add_child(m)
+
+func add_effect(eff : Node):
+	$Effects.add_child(eff)
+
+func facing_angle():
+	return turn_angle + move_angle
 
 func move(dir : Vector2, angle : float = 0):
 	if dir != Vector2.ZERO:
@@ -64,6 +95,8 @@ func die():
 	if alive:
 		alive = false
 		animation.set("parameters/DeathSeek/seek_request", 0.0)
+		nameplate.modulate = Color.DIM_GRAY
+		nameplate.outline_modulate = Color.DIM_GRAY.darkened(0.5)
 	
 
 func _process(delta):
@@ -76,8 +109,6 @@ func _process(delta):
 			turn_angle = turn_to
 		else:
 			turn_angle = lerp_angle(turn_from, turn_to, ease(turn_timer, -2))
-	
-	
 
 
 var move_tween : float = 0
@@ -100,7 +131,7 @@ func _physics_process(delta):
 		
 		move_tween = lerp(move_tween, 0.0, ANIM_DELTA)
 	animation.set("parameters/MoveBlend/blend_amount", move_tween)
-	model.rotation.y = lerp_angle(model.rotation.y, turn_angle + move_angle, TURN_DELTA)
+	model.rotation.y = lerp_angle(model.rotation.y, facing_angle(), TURN_DELTA)
 		
 	
 	

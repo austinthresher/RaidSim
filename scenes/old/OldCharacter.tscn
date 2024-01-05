@@ -1,8 +1,8 @@
 [gd_scene load_steps=35 format=3 uid="uid://5w3ddc2ddc0i"]
 
-[ext_resource type="PackedScene" uid="uid://cp2ao3n4l0wmx" path="res://assets/player.gltf" id="1_qpavv"]
-[ext_resource type="Script" path="res://scripts/Character.gd" id="2_0qqee"]
-[ext_resource type="Material" uid="uid://b1iturujytnqy" path="res://assets/playermat.tres" id="3_f1xmy"]
+[ext_resource type="PackedScene" uid="uid://cp2ao3n4l0wmx" path="res://assets/player.gltf" id="1_2vhuk"]
+[ext_resource type="Script" path="res://scripts/Character.gd" id="2_x41l2"]
+[ext_resource type="Material" uid="uid://b1iturujytnqy" path="res://assets/playermat.tres" id="3_pdkhb"]
 
 [sub_resource type="Animation" id="Animation_1lb1j"]
 resource_name = "Death"
@@ -3884,7 +3884,7 @@ _data = {
 }
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jkypd"]
-animation = &"Jump_Idle"
+animation = &"Roll"
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_w6jqj"]
 
@@ -3937,34 +3937,39 @@ node_connections = [&"AirBlend", 0, &"MoveBlend", &"AirBlend", 1, &"Air", &"Deat
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_b0667"]
 radius = 0.01
 
-[node name="Character" instance=ExtResource("1_qpavv")]
-script = ExtResource("2_0qqee")
+[node name="Character" instance=ExtResource("1_2vhuk")]
+script = ExtResource("2_x41l2")
 
 [node name="CharacterArmature" parent="." index="0"]
 transform = Transform3D(-0.4, 0, -6.03983e-08, 0, 0.5, 0, 6.03983e-08, 0, -0.4, 0, 0, 0)
 
 [node name="Skeleton3D" parent="CharacterArmature" index="0"]
-bones/2/position = Vector3(0.00215337, 0.10148, -0.731778)
+bones/1/position = Vector3(0.252587, -0.108431, -0.0246629)
+bones/1/rotation = Quaternion(1.12703e-05, 0.711237, -0.702952, 1.27716e-05)
+bones/2/position = Vector3(0.00215337, 0.10148, -0.729305)
 bones/2/rotation = Quaternion(1, 1.43227e-06, 7.54979e-08, -6.95092e-07)
-bones/4/rotation = Quaternion(0.199325, 4.36045e-07, 3.01191e-08, 0.979934)
+bones/4/rotation = Quaternion(0.201508, 4.23557e-07, 1.28355e-07, 0.979487)
+bones/5/rotation = Quaternion(-0.016037, -8.52995e-07, -3.5959e-09, 0.999871)
 bones/6/rotation = Quaternion(-0.0547674, 6.87377e-07, -3.26064e-09, 0.998499)
-bones/7/rotation = Quaternion(-0.0829599, -0.000274526, 2.27914e-05, 0.996553)
-bones/8/position = Vector3(0.337214, -0.0341653, 0.0261302)
-bones/8/rotation = Quaternion(-0.0610263, 0.00326128, -0.423536, 0.903816)
+bones/7/rotation = Quaternion(-0.0849532, -0.00027448, 2.3339e-05, 0.996385)
+bones/8/position = Vector3(0.336404, -0.0341335, 0.0262082)
+bones/8/rotation = Quaternion(-0.059719, 0.000225043, -0.423407, 0.903969)
 bones/9/rotation = Quaternion(-0.525678, -0.511389, -0.460497, 0.500086)
-bones/10/rotation = Quaternion(-0.0161595, 0.25905, -0.241779, 0.934973)
-bones/12/position = Vector3(-0.335937, -0.0341654, 0.0261307)
-bones/12/rotation = Quaternion(-0.0610262, -0.00326063, 0.423536, 0.903816)
+bones/10/rotation = Quaternion(-0.0153201, 0.25883, -0.238243, 0.935955)
+bones/12/position = Vector3(-0.335128, -0.0341334, 0.0262086)
+bones/12/rotation = Quaternion(-0.0597188, -0.000224468, 0.423407, 0.903969)
 bones/13/rotation = Quaternion(-0.525678, 0.51139, 0.460496, 0.500087)
-bones/14/rotation = Quaternion(-0.0161594, -0.25905, 0.241779, 0.934973)
-bones/16/rotation = Quaternion(-0.908639, -0.00517585, -0.0118075, 0.417383)
-bones/17/rotation = Quaternion(0.615399, 0.00791316, 0.0121457, 0.788082)
-bones/18/rotation = Quaternion(-0.908639, 0.00517508, 0.0118077, 0.417384)
-bones/19/rotation = Quaternion(0.615399, -0.00791318, -0.0121457, 0.788083)
-bones/21/rotation = Quaternion(-1.23647e-05, 0.711237, -0.702952, -1.11607e-05)
+bones/14/rotation = Quaternion(-0.0153201, -0.25883, 0.238243, 0.935955)
+bones/16/rotation = Quaternion(-0.910023, -0.00506157, -0.0118002, 0.414358)
+bones/17/rotation = Quaternion(0.620132, 0.00798613, 0.0120978, 0.784363)
+bones/18/rotation = Quaternion(-0.910023, 0.0050608, 0.0118004, 0.414359)
+bones/19/rotation = Quaternion(0.620132, -0.00798616, -0.0120978, 0.784364)
+bones/20/position = Vector3(0.249155, 0.963147, -0.248522)
+bones/21/position = Vector3(-0.249963, -0.108432, -0.024663)
+bones/21/rotation = Quaternion(-1.23646e-05, 0.711237, -0.702952, -1.11607e-05)
 
 [node name="Character" parent="CharacterArmature/Skeleton3D" index="0"]
-material_override = ExtResource("3_f1xmy")
+material_override = ExtResource("3_pdkhb")
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2"]
 libraries = {

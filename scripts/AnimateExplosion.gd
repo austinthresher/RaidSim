@@ -8,7 +8,7 @@ extends Node3D
 @onready var s2 = $Scale2
 @onready var s3 = $Scale3
 
-@export var radius = 10
+@export var radius : float = 7.5
 @export var lifetime = 0.5
 @export var flash = 0.25
 @export var hitstun = 4.0 / 60.0

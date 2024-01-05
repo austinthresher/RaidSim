@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://byie3w5hml3uh"]
+
+[sub_resource type="GDScript" id="GDScript_yw0vr"]
+resource_name = "LimitCutAssigner"
+script/source = "extends Node
+
+const LimitEffect = preload(\"res://scenes/effects/limitcut/LimitCutEffect.tscn\")
+
+func _on_timeout():
+	var nums : Array = range(8)
+	nums.shuffle()
+	for p in get_tree().get_nodes_in_group(\"players\"):
+		var lc = LimitEffect.instantiate()
+		lc.number = nums.pop_back() + 1
+		p.add_effect(lc)
+"
+
+[node name="LimitCutAssigner" type="Timer"]
+one_shot = true
+autostart = true
+script = SubResource("GDScript_yw0vr")
+
+[connection signal="timeout" from="." to="." method="_on_timeout"]

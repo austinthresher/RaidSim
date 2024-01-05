@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://b24i3dn0c4fmi"]
+
+[ext_resource type="PackedScene" uid="uid://bgjj6b3d5g0jy" path="res://scenes/effects/limitcut/BlueLimitDot.tscn" id="1_soyt7"]
+
+[node name="Limit1" type="Node3D"]
+
+[node name="BlueLimitDot" parent="." instance=ExtResource("1_soyt7")]

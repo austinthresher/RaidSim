@@ -1,0 +1,368 @@
+[gd_scene load_steps=31 format=3 uid="uid://ch638csfmu1fp"]
+
+[ext_resource type="Texture2D" uid="uid://cs5voaiulxbyv" path="res://assets/deathwall.png" id="3_doao0"]
+[ext_resource type="Texture2D" uid="uid://refq08i1gtm7" path="res://assets/tea-limitcut.png" id="5_oj0tc"]
+[ext_resource type="Script" path="res://scripts/Director.gd" id="5_pl6dl"]
+[ext_resource type="PackedScene" uid="uid://bmt28ycby31p8" path="res://scenes/waymarks/Waymark1.tscn" id="5_ucwbr"]
+[ext_resource type="PackedScene" uid="uid://bufm2p78utsih" path="res://scenes/waymarks/Waymark2.tscn" id="6_r402e"]
+[ext_resource type="PackedScene" uid="uid://dcdb8r0l5kse" path="res://scenes/waymarks/Waymark3.tscn" id="7_knpax"]
+[ext_resource type="PackedScene" uid="uid://dc5h1rwd0idcc" path="res://scenes/waymarks/Waymark4.tscn" id="8_gbpu5"]
+[ext_resource type="PackedScene" uid="uid://bfexexrr3qloa" path="res://scenes/waymarks/WaymarkA.tscn" id="9_nivkk"]
+[ext_resource type="PackedScene" uid="uid://f4k07xaatct3" path="res://scenes/waymarks/WaymarkD.tscn" id="10_rk4pc"]
+[ext_resource type="PackedScene" uid="uid://cdf2fls1srkuo" path="res://scenes/waymarks/WaymarkB.tscn" id="11_qdk0u"]
+[ext_resource type="PackedScene" uid="uid://c2yfwpmymakfb" path="res://scenes/waymarks/WaymarkC.tscn" id="12_8v1cj"]
+[ext_resource type="PackedScene" uid="uid://iumfatlntg2e" path="res://scenes/BruteJustice.tscn" id="13_y6a8m"]
+[ext_resource type="PackedScene" uid="uid://byie3w5hml3uh" path="res://scenes/mechs/LimitCutAssigner.tscn" id="14_0s2ol"]
+[ext_resource type="PackedScene" uid="uid://sqjsacjgoj1o" path="res://scenes/DebugMarker.tscn" id="14_0yvl0"]
+
+[sub_resource type="GDScript" id="GDScript_07u86"]
+resource_name = "FadeIn"
+script/source = "extends CanvasModulate
+
+func _ready():
+	set(\"color\", Color.BLACK)
+	get_tree().create_tween().tween_property(self, \"color\", Color(0, 0, 0, 0), 0.1)
+"
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u1wrv"]
+sky_top_color = Color(0.4, 0.462745, 0.482353, 1)
+sky_horizon_color = Color(0.192157, 0.113725, 0.0588235, 1)
+ground_bottom_color = Color(0.054902, 0.0392157, 0.027451, 1)
+ground_horizon_color = Color(0.141176, 0.141176, 0.160784, 1)
+
+[sub_resource type="Sky" id="Sky_p0vj2"]
+sky_material = SubResource("ProceduralSkyMaterial_u1wrv")
+
+[sub_resource type="Environment" id="Environment_ij5tv"]
+background_mode = 2
+sky = SubResource("Sky_p0vj2")
+ambient_light_source = 3
+ambient_light_color = Color(0.160784, 0, 0, 1)
+ambient_light_sky_contribution = 0.25
+reflected_light_source = 2
+tonemap_mode = 2
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8nw23"]
+frequency = 0.0164
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5ou0a"]
+normalize = false
+noise = SubResource("FastNoiseLite_8nw23")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_uusoy"]
+frequency = 0.0156
+fractal_octaves = 4
+fractal_lacunarity = 2.055
+fractal_gain = 1.06
+fractal_weighted_strength = 0.6
+domain_warp_type = 1
+domain_warp_amplitude = 14.17
+domain_warp_frequency = -0.965
+domain_warp_fractal_octaves = 10
+domain_warp_fractal_lacunarity = 6.16
+domain_warp_fractal_gain = 1.045
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_orh8j"]
+normalize = false
+noise = SubResource("FastNoiseLite_uusoy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ea8an"]
+albedo_texture = ExtResource("5_oj0tc")
+metallic = 0.8
+metallic_specular = 0.3
+metallic_texture = SubResource("NoiseTexture2D_5ou0a")
+roughness_texture = SubResource("NoiseTexture2D_orh8j")
+uv1_scale = Vector3(2, 2, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gmcc7"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.1
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8ew3"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+specular_mode = 2
+disable_fog = true
+albedo_texture = ExtResource("3_doao0")
+metallic_specular = 1.0
+roughness = 0.34
+emission = Color(0.709804, 0.00392157, 1, 1)
+emission_energy_multiplier = 0.0
+emission_on_uv2 = true
+backlight_enabled = true
+backlight = Color(1, 1, 1, 1)
+backlight_texture = ExtResource("3_doao0")
+refraction_scale = -0.17
+uv1_scale = Vector3(100, 2, 1)
+uv1_offset = Vector3(0, 1, 0)
+uv2_scale = Vector3(100, 2, 1)
+uv2_offset = Vector3(0.5, 0, 0)
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x3pr3"]
+flip_faces = true
+top_radius = 1.001
+bottom_radius = 1.001
+height = 1.0
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="GDScript" id="GDScript_mcey0"]
+resource_name = "RoundDeathWall"
+script/source = "extends MeshInstance3D
+
+func _process(delta):
+	rotation.y += delta * 0.01
+"
+
+[sub_resource type="GDScript" id="GDScript_jtu7f"]
+resource_name = "DeathWall"
+script/source = "extends Area3D
+
+
+func _on_area_exited(area):
+	var p = area.get_parent()
+	if p is Character:
+		p.die()
+"
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g0r1x"]
+radius = 15.0
+
+[sub_resource type="GDScript" id="GDScript_cafe5"]
+resource_name = "Rotation"
+script/source = "extends Node3D
+
+@onready var explosion = preload(\"res://scenes/LimitCutExplosion.tscn\")
+
+@onready var North : Node3D = $North
+@onready var South : Node3D = $South
+
+
+
+func spawn_at(global_pos):
+	var aoe = explosion.instantiate()
+	aoe.global_position = global_pos
+	get_tree().root.add_child(aoe)
+
+
+func _ready():
+	rotation.y = [0, PI/4, PI/2, -PI/4].pick_random()
+
+var counter = 0
+func _on_timer_timeout():
+	if counter > 8:
+		return
+	counter += 1
+	if counter % 5 != 0:
+		spawn_at(North.global_position)
+		spawn_at(South.global_position)
+		rotation.y -= PI/4 
+	else:
+		spawn_at(Vector3.ZERO)
+
+func _on_initial_start_timeout():
+	$Timer.start()
+"
+
+[node name="Sim" type="Node3D"]
+
+[node name="ScreenFade" type="CanvasLayer" parent="."]
+
+[node name="Container" type="VBoxContainer" parent="ScreenFade"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="ScreenFade/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="Color" type="CanvasModulate" parent="ScreenFade"]
+color = Color(0, 0, 0, 0)
+script = SubResource("GDScript_07u86")
+
+[node name="Arena" type="Node3D" parent="."]
+transform = Transform3D(15, 0, 0, 0, 1, 0, 0, 0, 15, 0, 0, 0)
+
+[node name="Lighting" type="Node3D" parent="Arena"]
+
+[node name="LightAbove" type="OmniLight3D" parent="Arena/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+visible = false
+light_color = Color(0.686275, 0.686275, 0.686275, 1)
+light_energy = 16.0
+light_specular = 0.01
+light_cull_mask = 4294967287
+shadow_enabled = true
+shadow_opacity = 0.8
+shadow_blur = 2.0
+omni_range = 14.502
+
+[node name="LightEast" type="OmniLight3D" parent="Arena/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 2, 0)
+light_color = Color(0.690196, 0.690196, 0.690196, 1)
+light_energy = 16.0
+light_specular = 0.01
+omni_range = 100.0
+
+[node name="LightWest" type="OmniLight3D" parent="Arena/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 2, 0)
+light_color = Color(0.690196, 0.690196, 0.690196, 1)
+light_energy = 16.0
+light_specular = 0.01
+omni_range = 100.0
+
+[node name="LightSouth" type="OmniLight3D" parent="Arena/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.1)
+light_color = Color(0.690196, 0.690196, 0.690196, 1)
+light_energy = 16.0
+light_specular = 0.01
+omni_range = 100.0
+
+[node name="LightNorth" type="OmniLight3D" parent="Arena/Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -1.1)
+light_color = Color(0.690196, 0.690196, 0.690196, 1)
+light_energy = 16.0
+light_specular = 0.01
+omni_range = 100.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Arena/Lighting"]
+environment = SubResource("Environment_ij5tv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Arena/Lighting"]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+light_energy = 0.25
+light_bake_mode = 1
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 200.0
+
+[node name="PlayerSpawn" type="Marker3D" parent="Arena"]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, 0)
+gizmo_extents = 2.0
+
+[node name="ArenaMesh" type="MeshInstance3D" parent="Arena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+material_override = SubResource("StandardMaterial3D_ea8an")
+mesh = SubResource("CylinderMesh_gmcc7")
+skeleton = NodePath("../..")
+
+[node name="DeathWallMesh" type="MeshInstance3D" parent="Arena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+material_override = SubResource("StandardMaterial3D_t8ew3")
+transparency = 0.5
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("CylinderMesh_x3pr3")
+skeleton = NodePath("../ArenaMesh")
+script = SubResource("GDScript_mcey0")
+
+[node name="Waymarks" type="Node3D" parent="Arena"]
+
+[node name="Waymark1" parent="Arena/Waymarks" instance=ExtResource("5_ucwbr")]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.392857, 0, 0)
+
+[node name="Waymark2" parent="Arena/Waymarks" instance=ExtResource("6_r402e")]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.707143, 0, 0)
+
+[node name="Waymark3" parent="Arena/Waymarks" instance=ExtResource("7_knpax")]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, 0.392857)
+
+[node name="Waymark4" parent="Arena/Waymarks" instance=ExtResource("8_gbpu5")]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.392857, 0, 0.392857)
+
+[node name="WaymarkA" parent="Arena/Waymarks" instance=ExtResource("9_nivkk")]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, -0.660714)
+
+[node name="WaymarkD" parent="Arena/Waymarks" instance=ExtResource("10_rk4pc")]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, -0.696429, 0, 0)
+
+[node name="WaymarkB" parent="Arena/Waymarks" instance=ExtResource("11_qdk0u")]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.613009, 9.53674e-07, -0.426351)
+
+[node name="WaymarkC" parent="Arena/Waymarks" instance=ExtResource("12_8v1cj")]
+transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, 0.678571)
+
+[node name="Director" type="Node" parent="."]
+script = ExtResource("5_pl6dl")
+
+[node name="BruteJustice" parent="." instance=ExtResource("13_y6a8m")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.627753, 0, -19.5931)
+visible = false
+
+[node name="DeathWall" type="Area3D" parent="."]
+script = SubResource("GDScript_jtu7f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeathWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_g0r1x")
+
+[node name="LimitCutAssigner" parent="." instance=ExtResource("14_0s2ol")]
+
+[node name="PointsOfInterest" type="Node3D" parent="."]
+script = SubResource("GDScript_cafe5")
+
+[node name="North" type="Node3D" parent="PointsOfInterest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="DebugMarker" parent="PointsOfInterest/North" instance=ExtResource("14_0yvl0")]
+modulate = Color(1, 0, 0, 1)
+
+[node name="Odd" type="Node3D" parent="PointsOfInterest/North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.30836, 0, 3.19838)
+
+[node name="DebugMarker" parent="PointsOfInterest/North/Odd" instance=ExtResource("14_0yvl0")]
+modulate = Color(1, 0, 0, 1)
+
+[node name="Safe" type="Node3D" parent="PointsOfInterest/North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.32671, 0, 1.20038)
+
+[node name="DebugMarker" parent="PointsOfInterest/North/Safe" instance=ExtResource("14_0yvl0")]
+modulate = Color(1, 0, 0, 1)
+
+[node name="Even" type="Node3D" parent="PointsOfInterest/North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1707, 0, 5.5438)
+
+[node name="DebugMarker" parent="PointsOfInterest/North/Even" instance=ExtResource("14_0yvl0")]
+modulate = Color(1, 0, 0, 1)
+
+[node name="South" type="Node3D" parent="PointsOfInterest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="DebugMarker" parent="PointsOfInterest/South" instance=ExtResource("14_0yvl0")]
+
+[node name="Odd" type="Node3D" parent="PointsOfInterest/South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.10551, 0, -3.39402)
+
+[node name="DebugMarker" parent="PointsOfInterest/South/Odd" instance=ExtResource("14_0yvl0")]
+
+[node name="Safe" type="Node3D" parent="PointsOfInterest/South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.36997, 0, -1.28094)
+
+[node name="DebugMarker" parent="PointsOfInterest/South/Safe" instance=ExtResource("14_0yvl0")]
+
+[node name="Even" type="Node3D" parent="PointsOfInterest/South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.066, 0, -5.46564)
+
+[node name="DebugMarker" parent="PointsOfInterest/South/Even" instance=ExtResource("14_0yvl0")]
+
+[node name="InitialStart" type="Timer" parent="PointsOfInterest"]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="Timer" type="Timer" parent="PointsOfInterest"]
+wait_time = 2.2
+
+[connection signal="area_exited" from="DeathWall" to="DeathWall" method="_on_area_exited"]
+[connection signal="timeout" from="PointsOfInterest/InitialStart" to="PointsOfInterest" method="_on_initial_start_timeout"]
+[connection signal="timeout" from="PointsOfInterest/Timer" to="PointsOfInterest" method="_on_timer_timeout"]

@@ -22,3 +22,7 @@ func _on_timeout():
 	else:
 		spawn_at(Vector3.ZERO)
 	
+
+
+func _on_initial_start_timeout():
+	start()

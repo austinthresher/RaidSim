@@ -1,0 +1,93 @@
+[gd_scene load_steps=10 format=3 uid="uid://bgjj6b3d5g0jy"]
+
+[sub_resource type="GDScript" id="GDScript_afdmb"]
+resource_name = "Rotate"
+script/source = "extends Node3D
+
+func _process(delta):
+	rotation.x += delta * 0.2
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_r66py"]
+frequency = 0.0128
+fractal_type = 2
+fractal_octaves = 4
+fractal_gain = 0.935
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_agfkt"]
+width = 128
+height = 128
+seamless = true
+seamless_blend_skirt = 0.156
+noise = SubResource("FastNoiseLite_r66py")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l5lq8"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 1
+depth_draw_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+disable_fog = true
+albedo_color = Color(0.00784314, 0.00392157, 1, 1)
+albedo_texture = SubResource("NoiseTexture2D_agfkt")
+disable_receive_shadows = true
+billboard_keep_scale = true
+grow_amount = 0.136
+
+[sub_resource type="SphereMesh" id="SphereMesh_45tun"]
+radius = 0.1
+height = 0.2
+radial_segments = 8
+rings = 8
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4mkgh"]
+frequency = 0.0128
+fractal_type = 2
+fractal_octaves = 4
+fractal_gain = 0.935
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7hjc2"]
+width = 128
+height = 128
+seamless = true
+seamless_blend_skirt = 0.156
+normalize = false
+noise = SubResource("FastNoiseLite_4mkgh")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u0hiu"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.345098, 0.521569, 1, 0.705882)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7j4x5"]
+next_pass = SubResource("StandardMaterial3D_u0hiu")
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+depth_draw_mode = 1
+shading_mode = 0
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
+albedo_color = Color(0.592157, 0.584314, 1, 1)
+albedo_texture = SubResource("NoiseTexture2D_7hjc2")
+disable_receive_shadows = true
+
+[node name="BlueLimitDot" type="Node3D"]
+script = SubResource("GDScript_afdmb")
+
+[node name="Outline" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_l5lq8")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_45tun")
+
+[node name="Dot" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_7j4x5")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_45tun")

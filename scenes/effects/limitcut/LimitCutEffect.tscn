@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3 uid="uid://dmt2kogqxwo0d"]
+
+[ext_resource type="Script" path="res://scripts/effects/LimitCutEffect.gd" id="1_07cag"]
+[ext_resource type="Texture2D" uid="uid://ont25cch8f25" path="res://assets/shadow.png" id="2_1pm7g"]
+
+[sub_resource type="GDScript" id="GDScript_y4afx"]
+resource_name = "Pulse"
+script/source = "extends Node3D
+
+const duration = 6.0
+const fade_time = 0.25
+var t : float = 0
+
+func _process(delta):
+	t += delta
+	if t > duration:
+		hide()
+		set_process(false)
+		return
+
+	var cam : Node3D = get_tree().get_first_node_in_group(\"camera\")
+	if cam:
+		var dir =  global_position - cam.global_position
+		if dir.normalized() != Vector3.UP:
+			transform = transform.looking_at(dir)
+
+	var shrink = 1
+	if t > duration-fade_time:
+		shrink = 1.0 - (t - (duration-fade_time)) / fade_time
+	scale.x = (2.0 + sin(t*5) * 0.2) * shrink
+	scale.y = (2.0 + sin(t*5) * 0.2) * shrink
+	scale.z = (2.0 + sin(t*5) * 0.2) * shrink
+"
+
+[node name="LimitCutEffect" type="Node3D"]
+script = ExtResource("1_07cag")
+
+[node name="DotHolder" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+script = SubResource("GDScript_y4afx")
+
+[node name="Sprite3D" type="Sprite3D" parent="DotHolder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0874159)
+transparency = 0.01
+modulate = Color(0, 0, 0, 0.25098)
+billboard = 1
+double_sided = false
+alpha_scissor_threshold = 1.0
+render_priority = -10
+texture = ExtResource("2_1pm7g")

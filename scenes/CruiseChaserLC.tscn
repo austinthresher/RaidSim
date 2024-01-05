@@ -1,0 +1,100 @@
+[gd_scene load_steps=12 format=3 uid="uid://dc6wcgw8hgbw8"]
+
+[ext_resource type="PackedScene" uid="uid://dgonmef8j053w" path="res://assets/cruisechaser.gltf" id="1_bgmfb"]
+[ext_resource type="Script" path="res://scripts/CruiseChaserLC.gd" id="2_2b88d"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_x07qy"]
+fractal_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2o8a7"]
+noise = SubResource("FastNoiseLite_x07qy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b0tci"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jxsd2"]
+next_pass = SubResource("StandardMaterial3D_b0tci")
+albedo_color = Color(0.847059, 0.878431, 0.807843, 1)
+albedo_texture = SubResource("NoiseTexture2D_2o8a7")
+metallic = 1.0
+metallic_specular = 1.0
+grow = true
+grow_amount = 0.011
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k8t10"]
+albedo_texture = SubResource("NoiseTexture2D_2o8a7")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_utayf"]
+fractal_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cgtfg"]
+noise = SubResource("FastNoiseLite_utayf")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4oia"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.6, 0, 0, 0.341176)
+albedo_texture = SubResource("NoiseTexture2D_2o8a7")
+metallic = 1.0
+metallic_specular = 1.0
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+grow = true
+grow_amount = 0.01
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fb828"]
+next_pass = SubResource("StandardMaterial3D_h4oia")
+albedo_color = Color(0.521569, 0.647059, 0.611765, 1)
+albedo_texture = SubResource("NoiseTexture2D_cgtfg")
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.0
+emission_enabled = true
+emission = Color(0.282353, 0.321569, 0.282353, 1)
+
+[node name="CruiseChaserLC" instance=ExtResource("1_bgmfb")]
+script = ExtResource("2_2b88d")
+
+[node name="CharacterArmature" parent="." index="0"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 1, 0)
+
+[node name="Skeleton3D" parent="CharacterArmature" index="0"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+bones/1/position = Vector3(0.000317227, 0.600073, 0.0770858)
+bones/1/rotation = Quaternion(-2.03294e-10, 0.23553, 1.39698e-09, 0.971867)
+bones/3/rotation = Quaternion(-0.0289508, 4.36578e-07, -1.83067e-08, 0.999581)
+bones/4/rotation = Quaternion(0.0538, -0.236978, 0.0193328, 0.969831)
+bones/5/rotation = Quaternion(0.110354, 8.27152e-10, -7.24526e-08, 0.993892)
+bones/6/rotation = Quaternion(0.177889, 1.41633e-06, 1.2098e-07, 0.984051)
+bones/7/rotation = Quaternion(-0.0255108, -0.00027528, 0.000120572, 0.999674)
+bones/8/rotation = Quaternion(0.455516, 0.839962, 0.109005, -0.27402)
+bones/9/rotation = Quaternion(0.676818, -0.405348, -0.383493, -0.480149)
+bones/10/rotation = Quaternion(-0.119356, -0.0367248, -0.126041, 0.984134)
+bones/11/rotation = Quaternion(0.00255057, 0.0167971, -0.0248683, 0.999546)
+bones/12/rotation = Quaternion(-0.455516, 0.839962, 0.109005, 0.274019)
+bones/13/rotation = Quaternion(-0.629334, -0.308838, -0.43537, 0.564811)
+bones/14/rotation = Quaternion(-0.216918, -0.181213, 0.26972, 0.920521)
+bones/15/rotation = Quaternion(0.00196379, -0.020558, -0.00395021, 0.999779)
+bones/17/rotation = Quaternion(-0.337757, -0.0978523, 0.920044, -0.172813)
+bones/18/rotation = Quaternion(0.179172, 0.681362, -0.157518, 0.691977)
+bones/19/rotation = Quaternion(0.587707, 0.163762, 0.771578, 0.180138)
+bones/20/rotation = Quaternion(0.250337, -0.661496, 0.220082, 0.671802)
+bones/21/rotation = Quaternion(0.614414, 0.348044, -0.346153, 0.617689)
+bones/22/rotation = Quaternion(-0.00267377, 3.38553e-05, -9.05216e-08, 0.999996)
+bones/23/rotation = Quaternion(0.704033, 0.0409685, -0.04079, 0.70781)
+bones/24/rotation = Quaternion(-0.00267377, -3.40937e-05, 9.11591e-08, 0.999996)
+
+[node name="Cube_000" parent="CharacterArmature/Skeleton3D" index="0"]
+material_override = SubResource("StandardMaterial3D_jxsd2")
+
+[node name="Cube_007" parent="CharacterArmature/Skeleton3D" index="1"]
+visible = false
+material_override = SubResource("StandardMaterial3D_k8t10")
+
+[node name="Cube_009" parent="CharacterArmature/Skeleton3D" index="2"]
+material_override = SubResource("StandardMaterial3D_fb828")
+
+[node name="AnimationPlayer" parent="." index="1"]
+speed_scale = 1.5
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

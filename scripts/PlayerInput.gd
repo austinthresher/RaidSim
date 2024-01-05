@@ -1,10 +1,8 @@
 extends Node3D
 
 
-
-
 @export var sensitivity = 0.0025
-@onready var player : Node3D = get_parent()
+@onready var player : Character = get_parent()
 @onready var camera_arm : SpringArm3D = $CameraArm
 @onready var camera : Camera3D = $CameraArm/Camera3D
 
@@ -21,7 +19,7 @@ func _unhandled_input(event):
 			var angle = -event.relative.x
 			var pitch = -event.relative.y
 			camera_arm.rotate_x(pitch * sensitivity)
-			camera_arm.rotation.x = clamp(camera_arm.rotation.x, -PI/2, -0.02)
+			camera_arm.rotation.x = clamp(camera_arm.rotation.x, -PI/2 + 0.01, -0.02)
 			rotate_y(angle * sensitivity)
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

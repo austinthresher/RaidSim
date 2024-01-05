@@ -6,6 +6,7 @@
 [node name="LimitCutExplosion" type="Node3D"]
 
 [node name="RoundEffectZone" parent="." instance=ExtResource("1_ure3h")]
-radius = 7.0
+radius = 7.5
 
 [node name="Explosion" parent="." instance=ExtResource("2_vym4w")]
+radius = 7.5

@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://d2kwl73tfi1ax"]
+
+[ext_resource type="Script" path="res://scripts/Character.gd" id="1_xvs6c"]
+[ext_resource type="Script" path="res://scripts/BotController.gd" id="2_84pnk"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_b0667"]
+radius = 0.01
+
+[node name="Bot" type="Node3D"]
+script = ExtResource("1_xvs6c")
+
+[node name="BotController" type="Node3D" parent="."]
+script = ExtResource("2_84pnk")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("CylinderShape3D_b0667")
+
+[node name="Effects" type="Node3D" parent="."]
+
+[connection signal="child_entered_tree" from="Effects" to="BotController" method="_on_effect_gained"]
+[connection signal="child_exiting_tree" from="Effects" to="BotController" method="_on_effect_lost"]

@@ -1,0 +1,103 @@
+[gd_scene load_steps=6 format=3 uid="uid://v81q1bngem14"]
+
+[sub_resource type="GDScript" id="GDScript_q7hf7"]
+resource_name = "Animate"
+script/source = "extends Node3D
+
+@onready var c1 = $Scale1/Circle1
+@onready var c2 = $Scale2/Circle2
+
+@onready var s1 = $Scale1
+@onready var s2 = $Scale2
+
+@export var radius : float = 7.5
+@export var lifetime = 0.5
+@export var flash = 0.25
+@export var hitstun = 2.0 / 60.0
+const alpha = 0.9
+var hitstun_t = 0
+var t = 0
+
+func _process(delta):
+	hitstun_t += delta
+	if hitstun_t > hitstun:
+		t = hitstun_t - hitstun
+	if t >= lifetime:
+		queue_free()
+		
+	var shock_fade = 1.0 - min(1.0, t / lifetime)
+	var white_fade = 1.0 - min(1.0, t / flash)
+	var grow = sqrt(1.0 - shock_fade)
+	var m1 = c1.get_active_material(0)
+	var m2 = c2.get_active_material(0)
+	
+	m1.set_albedo(Color(Color.WHITE_SMOKE, shock_fade * alpha))
+	s1.scale.x = radius * ease(grow, -5)
+	s1.scale.z = s1.scale.x
+	
+	s2.scale.x = radius
+	s2.scale.z = s2.scale.x
+	m2.set_albedo(Color(Color.WHITE, white_fade * alpha))
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8d8as"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_y5df0"]
+resource_local_to_scene = true
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hliop"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tyxvu"]
+resource_local_to_scene = true
+flip_faces = true
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.1
+rings = 1
+
+[node name="Shockwave" type="Node3D"]
+script = SubResource("GDScript_q7hf7")
+
+[node name="Scale1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+
+[node name="Circle1" type="MeshInstance3D" parent="Scale1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_8d8as")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("CylinderMesh_y5df0")
+skeleton = NodePath("../../..")
+
+[node name="Scale2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="Circle2" type="MeshInstance3D" parent="Scale2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = SubResource("StandardMaterial3D_hliop")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("CylinderMesh_tyxvu")
+skeleton = NodePath("../../..")

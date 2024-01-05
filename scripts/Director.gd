@@ -1,15 +1,28 @@
 extends Node
 
-@onready var player_scene = preload("res://scenes/Player.tscn")
+const player_scene = preload("res://scenes/Player.tscn")
+const bot_scene = preload("res://scenes/Bot.tscn")
 @onready var spawn_point : Marker3D = $"../Arena/PlayerSpawn"
 @onready var screen_fade : CanvasModulate = $"../ScreenFade/Color"
 
-# Called when the node enters the scene tree for the first time.
+func about(pos : Vector3, range : float = 1.0):
+	return Vector3(pos.x + randf_range(-range, range), pos.y, pos.z + randf_range(-range, range))
+
 func _ready():
 	var p = player_scene.instantiate()
-	p.position = spawn_point.position
+	var jobs : Array = p.Job.values().slice(0, 8)
+	jobs.shuffle()
+	p.position = about(spawn_point.position)
 	p.add_to_group("players")
+	p.job = jobs.pop_back()
 	add_child(p)
+	for n in range(7):
+		var b = bot_scene.instantiate()
+		b.set_name("Bot" + str(n+1))
+		b.position = about(spawn_point.position)
+		b.add_to_group("players")
+		b.job = jobs.pop_back()
+		add_child(b)
 
 func any_players_alive():
 	for p in get_tree().get_nodes_in_group("players"):
