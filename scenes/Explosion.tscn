@@ -61,7 +61,6 @@ rings = 1
 
 [node name="Explosion" type="Node3D"]
 script = ExtResource("1_fj4sj")
-radius = 7
 
 [node name="Scale1" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)

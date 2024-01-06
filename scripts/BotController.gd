@@ -137,7 +137,7 @@ func _on_effect_gained(node):
 			first = "Safe"
 			second = "Even"
 		
-		const wait_time = 1.0
+		const wait_time = 1.5
 		goto(rel.find_child(first), move_time)
 		match node.number:
 			1:

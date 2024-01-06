@@ -189,7 +189,7 @@ func _process(delta):
 
 
 func _on_initial_start_timeout():
-	start(5)
+	start(8)
 
 
 func _on_timeout():
@@ -199,11 +199,13 @@ func _on_timeout():
 		cc.position = Vector3(3, 5, 0)
 		cc.rotation.y = PI
 		add_child(cc)
-		await get_tree().create_timer(1.5).timeout
+		await get_tree().create_timer(1.0).timeout
 		var bj = BJ.instantiate()
 		bj.position = Vector3(-3, 20, 0)
 		add_child(bj)
 		return
+	else:
+		start(4.5)
 	var ps = get_tree().get_nodes_in_group(\"players\")
 	var cc : CruiseChaserLC
 	var target = null

@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="2DSim"
+config/name="Sim"
 run/main_scene="res://scenes/Sim.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
 config/icon="res://assets/icon.svg"
@@ -23,6 +23,10 @@ Events="*res://scripts/Events.gd"
 
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/script-ide/plugin.cfg")
 
 [input]
 

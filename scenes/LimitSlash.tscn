@@ -1,0 +1,99 @@
+[gd_scene load_steps=8 format=3 uid="uid://lwd4w5y7fbn1"]
+
+[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/square.png" id="1_wjkx0"]
+[ext_resource type="Texture2D" uid="uid://c74jnadoira0m" path="res://assets/square_border.png" id="2_5ttfs"]
+
+[sub_resource type="GDScript" id="GDScript_m8y72"]
+resource_name = "Animate"
+script/source = "extends Node3D
+
+@onready var scale_node = $Scale
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+var t : float = 0
+func _process(delta):
+	t += delta
+	scale_node.scale.x = t * 100
+	scale_node.scale.z = t * 100
+	if t > 0.33:
+		queue_free()
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u70lo"]
+transparency = 1
+albedo_color = Color(1, 0.741176, 0, 1)
+albedo_texture = ExtResource("2_5ttfs")
+metallic_specular = 1.0
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_juksh"]
+next_pass = SubResource("StandardMaterial3D_u70lo")
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("1_wjkx0")
+uv1_scale = Vector3(2, 2, 2)
+disable_receive_shadows = true
+
+[sub_resource type="PrismMesh" id="PrismMesh_phchl"]
+size = Vector3(2, 1, 0.1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_8d8y4"]
+size = Vector3(0.1, 1, 1)
+
+[node name="LimitSlash" type="Node3D"]
+script = SubResource("GDScript_m8y72")
+
+[node name="Scale" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Scale"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.05, -0.5)
+material_override = SubResource("StandardMaterial3D_juksh")
+cast_shadow = 0
+mesh = SubResource("PrismMesh_phchl")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Scale"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.5, -0.64563)
+material_override = SubResource("StandardMaterial3D_juksh")
+cast_shadow = 0
+mesh = SubResource("PrismMesh_8d8y4")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Scale"]
+transform = Transform3D(0.707107, 0.707107, -3.09086e-08, 0, -4.37114e-08, -1, -0.707107, 0.707107, -3.09086e-08, -0.662101, 0.5, -0.622924)
+material_override = SubResource("StandardMaterial3D_juksh")
+cast_shadow = 0
+mesh = SubResource("PrismMesh_8d8y4")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Scale"]
+transform = Transform3D(0.923879, 0.382683, -1.67276e-08, 0, -4.37114e-08, -1, -0.382683, 0.923879, -4.03841e-08, -0.292984, 0.5, -0.622924)
+material_override = SubResource("StandardMaterial3D_juksh")
+cast_shadow = 0
+mesh = SubResource("PrismMesh_8d8y4")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Scale"]
+transform = Transform3D(0.707107, -0.707107, 3.09086e-08, 0, -4.37114e-08, -1, 0.707107, 0.707107, -3.09086e-08, 0.646551, 0.5, -0.66643)
+material_override = SubResource("StandardMaterial3D_juksh")
+cast_shadow = 0
+mesh = SubResource("PrismMesh_8d8y4")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Scale"]
+transform = Transform3D(0.923879, -0.382683, 1.67276e-08, 0, -4.37114e-08, -1, 0.382683, 0.923879, -4.03841e-08, 0.323109, 0.5, -0.642941)
+material_override = SubResource("StandardMaterial3D_juksh")
+cast_shadow = 0
+mesh = SubResource("PrismMesh_8d8y4")
+skeleton = NodePath("../..")

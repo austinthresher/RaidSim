@@ -9,6 +9,8 @@ var dir : Vector3 = Vector3.ZERO
 @onready var model : Node3D = $CharacterArmature
 @onready var animation : AnimationPlayer = $AnimationPlayer
 
+const LimitSlash = preload("res://scenes/LimitSlash.tscn")
+
 func _ready():
 	animation.play("Idle")
 	if slash_target:
@@ -19,11 +21,17 @@ func _ready():
 func slash():
 	await get_tree().create_timer(1.0).timeout
 	animation.play("Sword_Slash", -1, 1.5)
+	var ls = LimitSlash.instantiate()
+	ls.global_position = global_position
+	ls.rotation.y = rotation.y
+	get_tree().root.add_child(ls)
+	
 
 func dash():
 	dir = (Character.target_living(dash_target).global_position - global_position).normalized()
 	transform = transform.looking_at(Character.target_living(dash_target).global_position)
 	await get_tree().create_timer(0.1).timeout
+	$DashEffect.visible = true
 	moving = true
 	rotation.x = -PI/5
 
@@ -43,5 +51,5 @@ func _physics_process(_delta):
 func _on_animation_player_animation_finished(anim_name):
 	if anim_name == "Sword_Slash":
 		animation.play("Idle")
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.15).timeout
 		dash()

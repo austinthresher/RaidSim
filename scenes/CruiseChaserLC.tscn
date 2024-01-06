@@ -1,7 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://dc6wcgw8hgbw8"]
+[gd_scene load_steps=17 format=3 uid="uid://dc6wcgw8hgbw8"]
 
 [ext_resource type="PackedScene" uid="uid://dgonmef8j053w" path="res://assets/cruisechaser.gltf" id="1_bgmfb"]
 [ext_resource type="Script" path="res://scripts/CruiseChaserLC.gd" id="2_2b88d"]
+[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/square.png" id="3_b1wob"]
+[ext_resource type="Texture2D" uid="uid://c74jnadoira0m" path="res://assets/square_border.png" id="4_8o742"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_x07qy"]
 fractal_type = 2
@@ -52,6 +54,30 @@ roughness = 0.0
 emission_enabled = true
 emission = Color(0.282353, 0.321569, 0.282353, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u70lo"]
+transparency = 1
+albedo_color = Color(1, 0.741176, 0, 1)
+albedo_texture = ExtResource("4_8o742")
+metallic_specular = 1.0
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gwexf"]
+next_pass = SubResource("StandardMaterial3D_u70lo")
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("3_b1wob")
+uv1_scale = Vector3(2, 2, 2)
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_2tqig"]
+
 [node name="CruiseChaserLC" instance=ExtResource("1_bgmfb")]
 script = ExtResource("2_2b88d")
 
@@ -96,5 +122,11 @@ material_override = SubResource("StandardMaterial3D_fb828")
 
 [node name="AnimationPlayer" parent="." index="1"]
 speed_scale = 1.5
+
+[node name="DashEffect" type="MeshInstance3D" parent="." index="2"]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 3.5, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_gwexf")
+mesh = SubResource("SphereMesh_2tqig")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
