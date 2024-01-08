@@ -32,8 +32,15 @@ func _unhandled_input(event):
 
 			
 func _physics_process(delta):
+	var lmb = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	var rmb = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
 	var y = Input.get_axis("move_up", "move_down")
 	var x = Input.get_axis("move_left", "move_right")
+	if lmb and rmb:
+		y -= 1.0
+		player.instant_turn(rotation.y)
+	if y > 1.0:
+		y = 1.0
 	if x or y:
 		player.move(Vector2(x, y), rotation.y)
 	else:

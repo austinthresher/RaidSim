@@ -17,7 +17,9 @@ config/icon="res://assets/icon.svg"
 
 [autoload]
 
-Events="*res://scripts/Events.gd"
+Scene="*res://scripts/autoload/Scene.gd"
+Events="*res://scripts/autoload/Events.gd"
+Util="*res://scripts/autoload/Util.gd"
 
 [editor]
 

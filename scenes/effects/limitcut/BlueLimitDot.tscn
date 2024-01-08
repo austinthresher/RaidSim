@@ -41,7 +41,7 @@ grow_amount = 0.136
 radius = 0.1
 height = 0.2
 radial_segments = 8
-rings = 8
+rings = 4
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_4mkgh"]
 frequency = 0.0128

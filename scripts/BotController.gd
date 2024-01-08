@@ -14,8 +14,8 @@ func behavior_spread(amount : float):
 	var dir : Vector3 = Vector3.ZERO
 	for p in get_tree().get_nodes_in_group("players"):
 		var diff = global_position - p.global_position
-		var scale = 1.0 - min(diff.length() / amount, 1.0)
-		dir += diff * scale
+		var s = 1.0 - min(diff.length() / amount, 1.0)
+		dir += diff * s
 	dir = dir.normalized()
 	if dir.length() > 0.1:
 		move_dir = Vector2(dir.x, dir.z)
@@ -185,5 +185,5 @@ func _on_effect_gained(node):
 			
 
 
-func _on_effect_lost(node):
+func _on_effect_lost(_node):
 	pass # Replace with function body.

@@ -1,0 +1,20 @@
+extends Node
+
+var main = null
+
+func add(n : Node) -> Node:
+	# Autoloads are always before the Scene root, so the Scene root is last
+	if main == null:
+		var root : Node = get_tree().root
+		main = root.get_child(root.get_child_count()-1)
+	main.add_child(n)
+	return n
+
+func instantiate_at(s : PackedScene, global_position : Vector3) -> Node:
+	var n = add(s.instantiate())
+	n.global_position = global_position
+	return n
+
+func restart():
+	main = null
+	get_tree().reload_current_scene()

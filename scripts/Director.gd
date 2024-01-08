@@ -5,8 +5,8 @@ const bot_scene = preload("res://scenes/Bot.tscn")
 @onready var spawn_point : Marker3D = $"../Arena/PlayerSpawn"
 @onready var screen_fade : CanvasModulate = $"../ScreenFade/Color"
 
-func about(pos : Vector3, range : float = 1.0):
-	return Vector3(pos.x + randf_range(-range, range), pos.y, pos.z + randf_range(-range, range))
+func about(pos : Vector3, dist : float = 1.0):
+	return Vector3(pos.x + randf_range(-dist, dist), pos.y, pos.z + randf_range(-dist, dist))
 
 func _ready():
 	var p = player_scene.instantiate()
@@ -35,11 +35,9 @@ func restart():
 	await get_tree().create_timer(1.0).timeout
 	var tween = get_tree().create_tween()
 	tween.tween_property(screen_fade, "color", Color.BLACK, 0.25)
-	tween.tween_callback(func(): get_tree().reload_current_scene())
+	tween.tween_callback(func(): Scene.restart())
 
-func _process(delta):
+func _process(_delta):
 	if not any_players_alive():
 		restart()
 		return
-	#for n in get_tree().get_nodes_in_group("free"):
-		#n.free()

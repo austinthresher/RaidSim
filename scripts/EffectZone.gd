@@ -1,12 +1,9 @@
-extends Node3D
-@export var effects : Array[String] = []
+extends Area3D
+class_name EffectZone
 
-# Overridden by subclassses
-func in_zone(other : Node3D):
-	return false
+@export var effects : Array[Dictionary] = []
 
-func apply():
-	pass
-	
-func _ready():
-	in_zone(self)
+func apply(c : Node3D):
+	if c.has_method("zone_effect"):
+		for e in effects:
+			c.zone_effect(e, self)

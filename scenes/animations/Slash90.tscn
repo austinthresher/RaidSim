@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://cr8mvn8vl61dp"]
+
+[ext_resource type="PackedScene" uid="uid://b743yenp076i8" path="res://scenes/animations/SlashProjectile.tscn" id="1_0lha3"]
+[ext_resource type="Script" path="res://scripts/components/Velocity3D.gd" id="2_m72y8"]
+[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="3_xv3nb"]
+
+[node name="Slash90" type="Node3D"]
+
+[node name="SlashProjectile" parent="." instance=ExtResource("1_0lha3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+
+[node name="Velocity3D" type="Node" parent="SlashProjectile"]
+script = ExtResource("2_m72y8")
+velocity = Vector3(0, 0, -60)
+
+[node name="SlashProjectile2" parent="." instance=ExtResource("1_0lha3")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -0.144, 0, -0.144)
+
+[node name="Velocity3D" type="Node" parent="SlashProjectile2"]
+script = ExtResource("2_m72y8")
+velocity = Vector3(0, 0, -60)
+
+[node name="SlashProjectile3" parent="." instance=ExtResource("1_0lha3")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0.144, 0, -0.144)
+
+[node name="Velocity3D" type="Node" parent="SlashProjectile3"]
+script = ExtResource("2_m72y8")
+velocity = Vector3(0, 0, -60)
+
+[node name="SlashProjectile4" parent="." instance=ExtResource("1_0lha3")]
+transform = Transform3D(0.923879, 0, 0.382683, 0, 1, 0, -0.382683, 0, 0.923879, -0.08, 0, -0.16)
+
+[node name="Velocity3D" type="Node" parent="SlashProjectile4"]
+script = ExtResource("2_m72y8")
+velocity = Vector3(0, 0, -60)
+
+[node name="SlashProjectile5" parent="." instance=ExtResource("1_0lha3")]
+transform = Transform3D(0.923879, 0, -0.382683, 0, 1, 0, 0.382683, 0, 0.923879, 0.08, 0, -0.16)
+
+[node name="Velocity3D" type="Node" parent="SlashProjectile5"]
+script = ExtResource("2_m72y8")
+velocity = Vector3(0, 0, -60)
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("3_xv3nb")
+duration = 0.35

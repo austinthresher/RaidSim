@@ -7,7 +7,7 @@
 resource_name = "Pulse"
 script/source = "extends Node3D
 
-const duration = 6.0
+const duration = 7.0
 const fade_time = 0.25
 var t : float = 0
 

@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://bh8jylti7ihbr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wss84"]
+depth_draw_mode = 1
+no_depth_test = true
+albedo_color = Color(1, 0, 0, 1)
+metallic = 0.89
+metallic_specular = 1.0
+roughness = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_nee75"]
+material = SubResource("StandardMaterial3D_wss84")
+size = Vector3(0.1, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mxk8p"]
+depth_draw_mode = 1
+no_depth_test = true
+albedo_color = Color(1, 0, 0, 1)
+metallic = 0.89
+metallic_specular = 1.0
+roughness = 0.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_l7sl6"]
+material = SubResource("StandardMaterial3D_mxk8p")
+size = Vector3(0.5, 0.5, 0.25)
+
+[node name="DebugArrow" type="Node3D"]
+
+[node name="ArrowShaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+mesh = SubResource("BoxMesh_nee75")
+
+[node name="ArrowHead" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, -1)
+mesh = SubResource("PrismMesh_l7sl6")

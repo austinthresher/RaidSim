@@ -6,7 +6,10 @@
 [node name="LimitCutExplosion" type="Node3D"]
 
 [node name="RoundEffectZone" parent="." instance=ExtResource("1_ure3h")]
-radius = 7.5
+radius = 8.0
+effects = Array[Dictionary]([{
+"name": "die"
+}])
 
 [node name="Explosion" parent="." instance=ExtResource("2_vym4w")]
-radius = 7.5
+radius = 8.0

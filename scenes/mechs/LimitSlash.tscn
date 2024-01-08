@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1t4gt3agpktb"]
+
+[ext_resource type="PackedScene" uid="uid://cr8mvn8vl61dp" path="res://scenes/animations/Slash90.tscn" id="1_y64ta"]
+[ext_resource type="PackedScene" uid="uid://bhcmqmqhpkqa6" path="res://scenes/ConeEffectZone.tscn" id="2_d4wnp"]
+
+[node name="LimitSlash" type="Node3D"]
+
+[node name="Slash90" parent="." instance=ExtResource("1_y64ta")]
+
+[node name="ConeEffectZone" parent="." instance=ExtResource("2_d4wnp")]
+radius = 25.0
+effects = Array[Dictionary]([{
+"duration": 0.25,
+"name": "point_knockback",
+"strength": 12.0
+}])

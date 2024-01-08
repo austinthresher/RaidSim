@@ -1,9 +1,11 @@
-[gd_scene load_steps=33 format=3 uid="uid://dhcjb3xrrp1gd"]
+[gd_scene load_steps=23 format=3 uid="uid://dhcjb3xrrp1gd"]
 
 [ext_resource type="PackedScene" uid="uid://b6y1fvw7vy614" path="res://assets/jobs/blm.gltf" id="1_0f1r1"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://2e4mba40lmwn" path="res://scenes/jobs/AnimationTree.tres" id="2_i05c1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vwsm"]
-albedo_color = Color(0, 0, 0.278431, 1)
+albedo_color = Color(0.372549, 0.294118, 0.611765, 1)
+metallic_specular = 0.0
 roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ljotd"]
@@ -4151,56 +4153,6 @@ _data = {
 "Walk_Carry": SubResource("Animation_upcw4")
 }
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jkypd"]
-animation = &"Roll"
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_w6jqj"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mkak1"]
-animation = &"Walk"
-play_mode = 1
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_06ddg"]
-animation = &"Death"
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_4p0a6"]
-
-[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_wd2bd"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fe5h6"]
-animation = &"Idle"
-
-[sub_resource type="AnimationNodeBlend3" id="AnimationNodeBlend3_wuolj"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l207s"]
-animation = &"Run"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_nhy5r"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vs1fd"]
-nodes/Air/node = SubResource("AnimationNodeAnimation_jkypd")
-nodes/Air/position = Vector2(520, 1280)
-nodes/AirBlend/node = SubResource("AnimationNodeBlend2_w6jqj")
-nodes/AirBlend/position = Vector2(700, 1180)
-nodes/Backstep/node = SubResource("AnimationNodeAnimation_mkak1")
-nodes/Backstep/position = Vector2(40, 900)
-nodes/Death/node = SubResource("AnimationNodeAnimation_06ddg")
-nodes/Death/position = Vector2(680, 1420)
-nodes/DeathBlend/node = SubResource("AnimationNodeBlend2_4p0a6")
-nodes/DeathBlend/position = Vector2(980, 1240)
-nodes/DeathSeek/node = SubResource("AnimationNodeTimeSeek_wd2bd")
-nodes/DeathSeek/position = Vector2(820, 1420)
-nodes/Idle/node = SubResource("AnimationNodeAnimation_fe5h6")
-nodes/Idle/position = Vector2(40, 1120)
-nodes/MoveBlend/node = SubResource("AnimationNodeBlend3_wuolj")
-nodes/MoveBlend/position = Vector2(380, 1140)
-nodes/Run/node = SubResource("AnimationNodeAnimation_l207s")
-nodes/Run/position = Vector2(40, 1320)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_nhy5r")
-nodes/TimeScale/position = Vector2(1180, 1220)
-nodes/output/position = Vector2(1340, 1220)
-node_connections = [&"AirBlend", 0, &"MoveBlend", &"AirBlend", 1, &"Air", &"DeathBlend", 0, &"AirBlend", &"DeathBlend", 1, &"DeathSeek", &"DeathSeek", 0, &"Death", &"MoveBlend", 0, &"Backstep", &"MoveBlend", 1, &"Idle", &"MoveBlend", 2, &"Run", &"TimeScale", 0, &"DeathBlend", &"output", 0, &"TimeScale"]
-
 [node name="JobBLM" instance=ExtResource("1_0f1r1")]
 
 [node name="CharacterArmature" parent="." index="0"]
@@ -4209,38 +4161,38 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 
 [node name="Skeleton3D" parent="CharacterArmature" index="0"]
 bones/1/rotation = Quaternion(5.07857e-06, 0.702952, 0.711238, 5.33237e-06)
 bones/1/scale = Vector3(1, 1, 1)
-bones/2/position = Vector3(0.00270032, 0.986736, 0.0528269)
-bones/2/rotation = Quaternion(-0.707339, 0.00121673, 0.0012391, 0.706873)
+bones/2/position = Vector3(0.00321306, 0.973831, 0.0716044)
+bones/2/rotation = Quaternion(-0.707375, 0.00140444, 0.00143036, 0.706835)
 bones/4/rotation = Quaternion(0.0746339, 4.32891e-07, 4.68976e-08, 0.997211)
 bones/4/scale = Vector3(1, 1, 1)
 bones/5/rotation = Quaternion(-0.00683993, -8.42912e-07, -1.49772e-09, 0.999977)
-bones/6/rotation = Quaternion(-0.0402117, 1.77568e-05, 9.58362e-05, 0.999191)
+bones/6/rotation = Quaternion(-0.0367849, 2.0444e-05, 0.000114163, 0.999323)
 bones/6/scale = Vector3(1, 1, 1)
 bones/7/scale = Vector3(1, 1, 1)
-bones/8/position = Vector3(0.144797, 0.140027, 0.0136256)
+bones/8/position = Vector3(0.141927, 0.140229, 0.0135999)
 bones/8/rotation = Quaternion(-0.030448, -0.013682, -0.40968, 0.911618)
 bones/8/scale = Vector3(1, 1, 1)
 bones/9/rotation = Quaternion(-0.427288, -0.230488, -0.72847, 0.483354)
 bones/9/scale = Vector3(1, 1, 1)
 bones/10/rotation = Quaternion(-0.038044, 0.224584, -0.127958, 0.965268)
 bones/10/scale = Vector3(1, 1, 1)
-bones/11/rotation = Quaternion(0.0120521, 0.0795054, -0.00790616, 0.99673)
-bones/12/position = Vector3(-0.147281, 0.139759, 0.0134729)
+bones/11/rotation = Quaternion(0.0117644, 0.113218, -0.00864575, 0.993463)
+bones/12/position = Vector3(-0.146285, 0.139831, 0.013515)
 bones/12/rotation = Quaternion(-0.0304477, 0.0136825, 0.40968, 0.911618)
 bones/13/rotation = Quaternion(-0.427288, 0.230488, 0.72847, 0.483355)
 bones/13/scale = Vector3(1, 1, 1)
 bones/14/rotation = Quaternion(-0.0380441, -0.224584, 0.127958, 0.965268)
 bones/14/scale = Vector3(1, 1, 1)
 bones/15/rotation = Quaternion(0.0113777, -0.15604, 0.00957493, 0.987639)
-bones/16/position = Vector3(0.253029, 0.0559238, -0.0167022)
-bones/16/rotation = Quaternion(-0.787579, -0.00667793, -0.00738589, 0.616133)
+bones/16/position = Vector3(0.252952, 0.0714719, -0.0420203)
+bones/16/rotation = Quaternion(-0.826436, -0.00520811, -0.0076192, 0.562955)
 bones/16/scale = Vector3(0.999998, 0.999997, 0.99995)
-bones/17/rotation = Quaternion(0.258311, 0.00283728, 0.00941169, 0.966012)
+bones/17/rotation = Quaternion(0.377422, 0.00399523, 0.00898154, 0.925989)
 bones/17/scale = Vector3(1, 1.00001, 1.00001)
-bones/18/position = Vector3(-0.254712, 0.0559246, -0.0167385)
-bones/18/rotation = Quaternion(-0.786962, 0.00958681, 0.00567073, 0.616901)
+bones/18/position = Vector3(-0.254714, 0.056476, -0.0701395)
+bones/18/rotation = Quaternion(-0.840833, 0.00931256, 0.00588484, 0.541182)
 bones/18/scale = Vector3(0.999998, 0.999997, 0.999951)
-bones/19/rotation = Quaternion(0.258077, -0.00283496, -0.00941236, 0.966074)
+bones/19/rotation = Quaternion(0.438713, -0.00458892, -0.00869319, 0.898573)
 bones/19/scale = Vector3(1, 1.00001, 1.00001)
 bones/21/rotation = Quaternion(-5.59898e-06, 0.702952, 0.711238, -4.82958e-06)
 bones/21/scale = Vector3(1, 1, 1)
@@ -4255,11 +4207,13 @@ surface_material_override/4 = SubResource("StandardMaterial3D_ljotd")
 libraries = {
 "": SubResource("AnimationLibrary_i4acq")
 }
-tree_root = SubResource("AnimationNodeBlendTree_vs1fd")
+tree_root = ExtResource("2_i05c1")
 anim_player = NodePath("../AnimationPlayer")
 parameters/AirBlend/blend_amount = 0.0
 parameters/DeathBlend/blend_amount = 0.0
 parameters/DeathSeek/seek_request = -1.0
+parameters/KnockbackBlend/blend_amount = 0
+parameters/KnockbackFreeze/scale = 1.0
 parameters/MoveBlend/blend_amount = 0.0
 parameters/TimeScale/scale = 1.25
 

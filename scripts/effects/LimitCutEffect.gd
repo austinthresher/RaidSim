@@ -14,6 +14,3 @@ const nums = [
 
 func _ready():
 	$DotHolder.add_child(nums[number-1].instantiate())
-
-func _process(delta):
-	pass

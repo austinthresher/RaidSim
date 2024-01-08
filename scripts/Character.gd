@@ -2,7 +2,7 @@ extends Node3D
 
 class_name Character
 
-static func target_living(c : Character):
+static func target_living(c : Character) -> Character:
 	if c.alive:
 		return c
 	var ps = c.get_tree().get_nodes_in_group("players");
@@ -11,7 +11,13 @@ static func target_living(c : Character):
 		if p.alive:
 			return p
 	return c
+
+static func target_living_position(c : Character) -> Vector3:
+	if is_instance_valid(c) and c is Character:
+		return target_living(c).global_position
+	return Vector3.ZERO
 	
+		
 
 enum Job { DRK, WAR, SGE, AST, MNK, NIN, MCH, BLM, RANDOM }
 
@@ -36,7 +42,7 @@ var model : MeshInstance3D
 var animation : AnimationTree 
 const ANIM_DELTA = 0.2
 const TURN_DELTA = 0.15
-const MOVE_DELTA = 0.2
+const MOVE_DELTA = 0.25
 
 var move_dir : Vector2 = Vector2.ZERO
 # All movement is rotated by this angle, used for camera steering on the player
@@ -51,6 +57,8 @@ var velocity : Vector2 = Vector2.ZERO
 
 var alive = true
 
+var knockback_velocity : Vector2 = Vector2.ZERO
+var knockback_timer : float = 0.0
 
 
 func _ready():
@@ -65,8 +73,34 @@ func _ready():
 func add_effect(eff : Node):
 	$Effects.add_child(eff)
 
+func zone_effect(eff : Dictionary, source : Area3D):
+	if "name" not in eff.keys():
+		print("warning, unrecognized effect: ", eff)
+		return
+		
+	match eff.name:
+		"die":
+			die()
+		"point_knockback":
+			point_knockback(source, eff.get("strength", 3.0), eff.get("duration", 1.0))
+		"line_knockback":
+			line_knockback(source, eff.get("strength", 3.0), eff.get("duration", 1.0))
+		_:
+			print("received effect: ", eff)
+
 func facing_angle():
 	return turn_angle + move_angle
+
+func in_knockback():
+	return not (knockback_timer == 0 and knockback_velocity == Vector2.ZERO)
+
+func instant_turn(angle : float):
+	if alive and not in_knockback():
+		move_angle = angle
+		turn_to = 0
+		turn_angle = 0
+		turn_timer = 1.0
+		model.rotation.y = angle
 
 func move(dir : Vector2, angle : float = 0):
 	if dir != Vector2.ZERO:
@@ -90,7 +124,16 @@ func strafe(_dir : Vector2, _angle : float = 0):
 	# TODO
 	pass
 
+func point_knockback(source : Node3D, strength : float, duration : float):
+	var dir : Vector3 = (global_position - source.global_position).normalized()
+	knockback_velocity = Vector2(dir.x, dir.z) * strength
+	knockback_timer = duration
 
+func line_knockback(source : Node3D, strength : float, duration : float):
+	var dir = -source.global_transform.basis.z
+	knockback_velocity = Vector2(dir.x, dir.z) * strength
+	knockback_timer = duration	
+	
 func die():
 	if alive:
 		alive = false
@@ -114,24 +157,37 @@ func _process(delta):
 var move_tween : float = 0
 func _physics_process(delta):
 	if not alive:
+		animation.set("parameters/KnockbackBlend/blend_amount", 0.0)
 		animation.set("parameters/DeathBlend/blend_amount", 1.0)
 		return
-
-	if move_dir:
-		var real_dir = (move_dir * delta * speed).rotated(-move_angle)
-		velocity = lerp(velocity, real_dir, MOVE_DELTA)
-		position.x += velocity.x
-		position.z += velocity.y
-		move_tween = lerp(move_tween, 1.0, ANIM_DELTA)
-	else:
-		if velocity.length() < 0.025:
-			velocity = Vector2.ZERO
+	
+	if in_knockback():
+		if knockback_timer > 0:
+			knockback_timer -= delta
 		else:
-			velocity = lerp(velocity, Vector2.ZERO, MOVE_DELTA)
-		
-		move_tween = lerp(move_tween, 0.0, ANIM_DELTA)
-	animation.set("parameters/MoveBlend/blend_amount", move_tween)
-	model.rotation.y = lerp_angle(model.rotation.y, facing_angle(), TURN_DELTA)
+			knockback_timer = 0
+			knockback_velocity *= 0.8
+			if knockback_velocity.length() <= 0.1:
+				knockback_velocity = Vector2.ZERO
+		position.x += knockback_velocity.x * delta
+		position.z += knockback_velocity.y * delta
+		animation.set("parameters/KnockbackBlend/blend_amount", min(1.0, knockback_velocity.length() / 1.0))
+	else:
+		if move_dir:
+			var real_dir = (move_dir * delta * speed).rotated(-move_angle)
+			velocity = lerp(velocity, real_dir, MOVE_DELTA)
+			position.x += velocity.x
+			position.z += velocity.y
+			move_tween = lerp(move_tween, 1.0, ANIM_DELTA)
+		else:
+			if velocity.length() < 0.025:
+				velocity = Vector2.ZERO
+			else:
+				velocity = lerp(velocity, Vector2.ZERO, MOVE_DELTA)
+			
+			move_tween = lerp(move_tween, 0.0, ANIM_DELTA)
+		animation.set("parameters/MoveBlend/blend_amount", move_tween)
+		model.rotation.y = lerp_angle(model.rotation.y, facing_angle(), TURN_DELTA)
 		
 	
 	

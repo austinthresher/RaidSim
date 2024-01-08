@@ -1,0 +1,65 @@
+[gd_resource type="AnimationNodeBlendTree" load_steps=14 format=3 uid="uid://2e4mba40lmwn"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jkypd"]
+animation = &"Roll"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_w6jqj"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mkak1"]
+animation = &"Walk"
+play_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_06ddg"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_4p0a6"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_wd2bd"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fe5h6"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_56uy6"]
+animation = &"Punch"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_bg62f"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ronse"]
+
+[sub_resource type="AnimationNodeBlend3" id="AnimationNodeBlend3_wuolj"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l207s"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_nhy5r"]
+
+[resource]
+graph_offset = Vector2(6.2038, 611.851)
+nodes/Air/node = SubResource("AnimationNodeAnimation_jkypd")
+nodes/Air/position = Vector2(520, 1280)
+nodes/AirBlend/node = SubResource("AnimationNodeBlend2_w6jqj")
+nodes/AirBlend/position = Vector2(700, 1180)
+nodes/Backstep/node = SubResource("AnimationNodeAnimation_mkak1")
+nodes/Backstep/position = Vector2(40, 900)
+nodes/Death/node = SubResource("AnimationNodeAnimation_06ddg")
+nodes/Death/position = Vector2(680, 1420)
+nodes/DeathBlend/node = SubResource("AnimationNodeBlend2_4p0a6")
+nodes/DeathBlend/position = Vector2(980, 1240)
+nodes/DeathSeek/node = SubResource("AnimationNodeTimeSeek_wd2bd")
+nodes/DeathSeek/position = Vector2(820, 1420)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_fe5h6")
+nodes/Idle/position = Vector2(40, 1120)
+nodes/Knockback/node = SubResource("AnimationNodeAnimation_56uy6")
+nodes/Knockback/position = Vector2(940, 960)
+nodes/KnockbackBlend/node = SubResource("AnimationNodeBlend2_bg62f")
+nodes/KnockbackBlend/position = Vector2(1328.61, 1144.46)
+nodes/KnockbackFreeze/node = SubResource("AnimationNodeTimeScale_ronse")
+nodes/KnockbackFreeze/position = Vector2(1100, 960)
+nodes/MoveBlend/node = SubResource("AnimationNodeBlend3_wuolj")
+nodes/MoveBlend/position = Vector2(380, 1140)
+nodes/Run/node = SubResource("AnimationNodeAnimation_l207s")
+nodes/Run/position = Vector2(40, 1320)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_nhy5r")
+nodes/TimeScale/position = Vector2(1140, 1220)
+nodes/output/position = Vector2(1620, 1180)
+node_connections = [&"AirBlend", 0, &"MoveBlend", &"AirBlend", 1, &"Air", &"DeathBlend", 0, &"AirBlend", &"DeathBlend", 1, &"DeathSeek", &"DeathSeek", 0, &"Death", &"KnockbackBlend", 0, &"TimeScale", &"KnockbackBlend", 1, &"KnockbackFreeze", &"KnockbackFreeze", 0, &"Knockback", &"MoveBlend", 0, &"Backstep", &"MoveBlend", 1, &"Idle", &"MoveBlend", 2, &"Run", &"TimeScale", 0, &"DeathBlend", &"output", 0, &"KnockbackBlend"]
