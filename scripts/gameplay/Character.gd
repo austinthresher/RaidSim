@@ -90,21 +90,46 @@ func _ready():
 	add_child(m)
 
 func use_sprint():
-	if sprint_cooldown == 0.0:
+	if sprint_cooldown == 0.0 and alive:
 		sprint_cooldown = SPRINT_RECAST
 		add_status(sprint_status)
 
 func use_arms_length():
-	if arms_length_cooldown == 0.0:
+	if arms_length_cooldown == 0.0 and alive:
 		arms_length_cooldown = ARMS_LENGTH_RECAST
 		add_status(arms_length_status)
+
+func find_status(unique_name : StringName):
+	for s in statuses:
+		if s.status.unique_name == unique_name:
+			return s
+	return null
 
 ## Instantiates a [StatusInstance] of [Status] and adds it to [member Character.statuses]
 func add_status(status : Status):
 	var si : StatusInstance = StatusInstance.create(status)
+	# This doesn't feel like it belongs here
+	if si.status.multiple_behavior == Status.MultipleBehavior.ADD:		
+		_add_status_instance(si)
+	elif si.status.multiple_behavior == Status.MultipleBehavior.STACK:
+		var s = find_status(si.status.unique_name)
+		if s:
+			s.stacks += 1
+			s.remaining = si.remaining
+			s.added()
+		else:
+			_add_status_instance(si)
+	elif si.status.multiple_behavior == Status.MultipleBehavior.OVERWRITE:
+		var s = find_status(si.status.unique_name)
+		if s: remove_status_instance(s)
+		_add_status_instance(si)
+	elif si.status.multiple_behavior == Status.MultipleBehavior.IGNORE:
+		if find_status(si.status.unique_name) == null:
+			_add_status_instance(si)
+
+func _add_status_instance(si : StatusInstance):
 	if si.visual_effect != null: add_visual_effect(si.visual_effect)
 	si.character = self
-	# Call before adding to the the list so new status can check existing ones
 	si.added()
 	statuses.append(si)
 
@@ -151,7 +176,6 @@ func move(dir : Vector2, angle : float = 0):
 		move_dir = Vector2.ZERO
 
 func knockback(kb_velocity : Vector2, kb_duration : float, can_resist : bool = true):
-	print(self, " : ", knockback_resist)
 	if not knockback_resist or not can_resist:
 		knockback_velocity = kb_velocity
 		knockback_timer = kb_duration

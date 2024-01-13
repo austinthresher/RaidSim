@@ -1,14 +1,26 @@
-[gd_scene load_steps=8 format=3 uid="uid://bb851vprd07rv"]
+[gd_scene load_steps=13 format=3 uid="uid://bb851vprd07rv"]
 
 [ext_resource type="PackedScene" uid="uid://cjopfku8fgst1" path="res://scenes/gameplay/RectEffectZone.tscn" id="1_xegiu"]
 [ext_resource type="Script" path="res://scripts/effects/KnockbackEffect.gd" id="2_spfw3"]
+[ext_resource type="Script" path="res://scripts/effects/GiveStatusEffect.gd" id="3_c2ptd"]
 [ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/textures/square.png" id="3_gsfvv"]
+[ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://assets/resources/statuses/LCMagicVuln.tres" id="4_wveic"]
+[ext_resource type="Resource" uid="uid://csinsd8tascxu" path="res://assets/resources/statuses/LCPhysVuln.tres" id="5_stu7n"]
 
 [sub_resource type="Resource" id="Resource_48ju0"]
 script = ExtResource("2_spfw3")
 type = 1
 strength = 25.0
 duration = 0.75
+can_resist = true
+
+[sub_resource type="Resource" id="Resource_wkr8p"]
+script = ExtResource("3_c2ptd")
+status = ExtResource("4_wveic")
+
+[sub_resource type="Resource" id="Resource_4yjc3"]
+script = ExtResource("3_c2ptd")
+status = ExtResource("5_stu7n")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l38u6"]
 transparency = 1
@@ -37,7 +49,7 @@ func _process(delta):
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
 width = 6.0
 length = 50.0
-effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_48ju0")])
+effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_48ju0"), SubResource("Resource_wkr8p"), SubResource("Resource_4yjc3")])
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -25)

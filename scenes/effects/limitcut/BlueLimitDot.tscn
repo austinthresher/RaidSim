@@ -5,7 +5,7 @@ resource_name = "Rotate"
 script/source = "extends Node3D
 
 func _process(delta):
-	rotation.x += delta * 0.2
+	rotation.x += delta
 "
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_r66py"]

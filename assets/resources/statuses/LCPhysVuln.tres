@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://csinsd8tascxu"]
+
+[ext_resource type="Texture2D" uid="uid://dbnl1etfqppd2" path="res://assets/ui/status/physvuln.png" id="1_28paa"]
+[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_ki3y2"]
+
+[resource]
+script = ExtResource("2_ki3y2")
+display_name = "Physical Vulnerability Up"
+icon = ExtResource("1_28paa")
+tooltip = "Physical damage taken is increased"
+unique_name = &"phys_vuln"
+multiple_behavior = 3
+duration = 16.0
+hidden = false
+esuna = false
+is_debuff = true
