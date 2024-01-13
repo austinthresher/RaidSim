@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Status" load_steps=4 format=3 uid="uid://5mitgnn54f8s"]
+
+[ext_resource type="Texture2D" uid="uid://dc2aec3xhxan1" path="res://assets/ui/status/armslength.png" id="1_ao1m6"]
+[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_yrtbm"]
+
+[sub_resource type="GDScript" id="GDScript_cgcm3"]
+script/source = "func added(c : Character, _si : StatusInstance):
+	c.knockback_resist = true
+
+func removed(c: Character, _si : StatusInstance):
+	c.knockback_resist = false"
+
+[resource]
+script = ExtResource("2_yrtbm")
+display_name = "Arm's Length"
+icon = ExtResource("1_ao1m6")
+tooltip = "Immune to most knockback and draw-in effects."
+unique_name = &"arms_length"
+multiple_behavior = 0
+duration = 6.0
+hidden = null
+esuna = null
+is_debuff = false
+status_script = SubResource("GDScript_cgcm3")

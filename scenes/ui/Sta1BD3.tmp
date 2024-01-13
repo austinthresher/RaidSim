@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3 uid="uid://bk82axrcd8m4b"]
+
+[ext_resource type="Texture2D" uid="uid://bnr0v8vkgt1c0" path="res://assets/ui/status/sprint.png" id="1_ys4a7"]
+
+[sub_resource type="GDScript" id="GDScript_lk3xy"]
+resource_name = "StatusEntry"
+script/source = "extends VBoxContainer
+
+var icon : Texture2D:
+	set(val):
+		$Icon.texture = val
+	get:
+		return $Icon.texture
+
+var timer : float:
+	set(val):
+		$Timer.text = str(int(ceil(val)))
+	get:
+		return float($Timer.text)
+
+func update(s : StatusInstance):
+	icon = s.status.icon
+	timer = s.remaining
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_we2py"]
+font_size = 10
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="StatusEntry" type="VBoxContainer"]
+tooltip_text = "Sprint
+Movement speed is increased"
+theme_override_constants/separation = -5
+script = SubResource("GDScript_lk3xy")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("1_ys4a7")
+expand_mode = 3
+stretch_mode = 6
+
+[node name="Timer" type="Label" parent="."]
+layout_mode = 2
+text = "6
+"
+label_settings = SubResource("LabelSettings_we2py")
+horizontal_alignment = 1
+vertical_alignment = 2

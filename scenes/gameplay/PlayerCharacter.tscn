@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvo6c8bqrfx6y"]
+
+[ext_resource type="PackedScene" uid="uid://dhidb6qq42u1v" path="res://scenes/gameplay/Character.tscn" id="1_i8wn5"]
+[ext_resource type="PackedScene" uid="uid://chceehblv74i" path="res://scenes/gameplay/PlayerInput.tscn" id="2_p57mw"]
+
+[node name="PlayerCharacter" instance=ExtResource("1_i8wn5")]
+
+[node name="VisualEffects" parent="." index="1"]
+unique_name_in_owner = true
+
+[node name="CameraPivot" parent="." index="2" instance=ExtResource("2_p57mw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://b743yenp076i8"]
 
-[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/square.png" id="1_kwpbs"]
+[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/textures/square.png" id="1_kwpbs"]
 [ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="3_0qvbv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_juksh"]

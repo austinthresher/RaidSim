@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://dmt2kogqxwo0d"]
 
 [ext_resource type="Script" path="res://scripts/effects/LimitCutEffect.gd" id="1_07cag"]
-[ext_resource type="Texture2D" uid="uid://ont25cch8f25" path="res://assets/shadow.png" id="2_1pm7g"]
+[ext_resource type="Texture2D" uid="uid://ont25cch8f25" path="res://assets/textures/shadow.png" id="2_1pm7g"]
 
 [sub_resource type="GDScript" id="GDScript_y4afx"]
 resource_name = "Pulse"

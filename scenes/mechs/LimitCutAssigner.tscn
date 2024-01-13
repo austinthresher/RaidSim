@@ -12,7 +12,8 @@ func _on_timeout():
 	for p in get_tree().get_nodes_in_group(\"players\"):
 		var lc = LimitEffect.instantiate()
 		lc.number = nums.pop_back() + 1
-		p.add_effect(lc)
+		p.add_visual_effect(lc)
+	Events.mechanic(\"tea_lc_numbers\")
 "
 
 [node name="LimitCutAssigner" type="Timer"]

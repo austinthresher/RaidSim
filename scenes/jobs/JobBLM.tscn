@@ -1,6 +1,6 @@
 [gd_scene load_steps=23 format=3 uid="uid://dhcjb3xrrp1gd"]
 
-[ext_resource type="PackedScene" uid="uid://b6y1fvw7vy614" path="res://assets/jobs/blm.gltf" id="1_0f1r1"]
+[ext_resource type="PackedScene" uid="uid://b6y1fvw7vy614" path="res://assets/models/jobs/blm.gltf" id="1_0f1r1"]
 [ext_resource type="AnimationNodeBlendTree" uid="uid://2e4mba40lmwn" path="res://scenes/jobs/AnimationTree.tres" id="2_i05c1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vwsm"]
@@ -4161,38 +4161,38 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 
 [node name="Skeleton3D" parent="CharacterArmature" index="0"]
 bones/1/rotation = Quaternion(5.07857e-06, 0.702952, 0.711238, 5.33237e-06)
 bones/1/scale = Vector3(1, 1, 1)
-bones/2/position = Vector3(0.00321306, 0.973831, 0.0716044)
-bones/2/rotation = Quaternion(-0.707375, 0.00140444, 0.00143036, 0.706835)
+bones/2/position = Vector3(0.00287048, 0.981857, 0.0632335)
+bones/2/rotation = Quaternion(-0.707355, 0.00130408, 0.00132804, 0.706856)
 bones/4/rotation = Quaternion(0.0746339, 4.32891e-07, 4.68976e-08, 0.997211)
 bones/4/scale = Vector3(1, 1, 1)
 bones/5/rotation = Quaternion(-0.00683993, -8.42912e-07, -1.49772e-09, 0.999977)
-bones/6/rotation = Quaternion(-0.0367849, 2.0444e-05, 0.000114163, 0.999323)
+bones/6/rotation = Quaternion(-0.038154, 1.93703e-05, 0.000106841, 0.999272)
 bones/6/scale = Vector3(1, 1, 1)
 bones/7/scale = Vector3(1, 1, 1)
-bones/8/position = Vector3(0.141927, 0.140229, 0.0135999)
+bones/8/position = Vector3(0.143444, 0.140122, 0.0136135)
 bones/8/rotation = Quaternion(-0.030448, -0.013682, -0.40968, 0.911618)
 bones/8/scale = Vector3(1, 1, 1)
 bones/9/rotation = Quaternion(-0.427288, -0.230488, -0.72847, 0.483354)
 bones/9/scale = Vector3(1, 1, 1)
 bones/10/rotation = Quaternion(-0.038044, 0.224584, -0.127958, 0.965268)
 bones/10/scale = Vector3(1, 1, 1)
-bones/11/rotation = Quaternion(0.0117644, 0.113218, -0.00864575, 0.993463)
-bones/12/position = Vector3(-0.146285, 0.139831, 0.013515)
+bones/11/rotation = Quaternion(0.0118825, 0.0995868, -0.00834757, 0.994923)
+bones/12/position = Vector3(-0.146797, 0.139794, 0.0134935)
 bones/12/rotation = Quaternion(-0.0304477, 0.0136825, 0.40968, 0.911618)
 bones/13/rotation = Quaternion(-0.427288, 0.230488, 0.72847, 0.483355)
 bones/13/scale = Vector3(1, 1, 1)
 bones/14/rotation = Quaternion(-0.0380441, -0.224584, 0.127958, 0.965268)
 bones/14/scale = Vector3(1, 1, 1)
 bones/15/rotation = Quaternion(0.0113777, -0.15604, 0.00957493, 0.987639)
-bones/16/position = Vector3(0.252952, 0.0714719, -0.0420203)
-bones/16/rotation = Quaternion(-0.826436, -0.00520811, -0.0076192, 0.562955)
+bones/16/position = Vector3(0.253029, 0.0559238, -0.0167022)
+bones/16/rotation = Quaternion(-0.789619, -0.00629294, -0.00755601, 0.613518)
 bones/16/scale = Vector3(0.999998, 0.999997, 0.99995)
-bones/17/rotation = Quaternion(0.377422, 0.00399523, 0.00898154, 0.925989)
+bones/17/rotation = Quaternion(0.274269, 0.00299272, 0.00936342, 0.961603)
 bones/17/scale = Vector3(1, 1.00001, 1.00001)
-bones/18/position = Vector3(-0.254714, 0.056476, -0.0701395)
-bones/18/rotation = Quaternion(-0.840833, 0.00931256, 0.00588484, 0.541182)
+bones/18/position = Vector3(-0.254712, 0.0559245, -0.0167298)
+bones/18/rotation = Quaternion(-0.788858, 0.00985174, 0.00555782, 0.614471)
 bones/18/scale = Vector3(0.999998, 0.999997, 0.999951)
-bones/19/rotation = Quaternion(0.438713, -0.00458892, -0.00869319, 0.898573)
+bones/19/rotation = Quaternion(0.273918, -0.00298926, -0.00936451, 0.961703)
 bones/19/scale = Vector3(1, 1.00001, 1.00001)
 bones/21/rotation = Quaternion(-5.59898e-06, 0.702952, 0.711238, -4.82958e-06)
 bones/21/scale = Vector3(1, 1, 1)
@@ -4221,8 +4221,8 @@ parameters/TimeScale/scale = 1.25
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 billboard = 1
 no_depth_test = true
-render_priority = 10
-outline_render_priority = 9
+render_priority = 24
+outline_render_priority = 23
 modulate = Color(1, 0.529412, 0.529412, 1)
 outline_modulate = Color(0.160784, 0.0627451, 0.0627451, 1)
 text = "R2"

@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://ccy7vk8kqx7bl"]
+
+[sub_resource type="GDScript" id="GDScript_akmr0"]
+resource_name = "RestartButton"
+script/source = "extends Button
+
+func _on_pressed():
+	Scene.restart()
+
+
+func _on_mouse_entered():
+	print(\"mouse entered\")
+	pass # Replace with function body.
+"
+
+[node name="HUD" type="Node2D"]
+z_as_relative = false
+
+[node name="RestartButton" type="Button" parent="."]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Restart ↺"
+script = SubResource("GDScript_akmr0")
+
+[connection signal="mouse_entered" from="RestartButton" to="RestartButton" method="_on_mouse_entered"]
+[connection signal="pressed" from="RestartButton" to="RestartButton" method="_on_pressed"]

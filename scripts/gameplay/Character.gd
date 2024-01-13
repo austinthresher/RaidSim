@@ -1,0 +1,234 @@
+extends Node3D
+
+class_name Character
+
+signal died()
+
+static func target_living(c : Character) -> Character:
+	if c.alive:
+		return c
+	var ps = c.get_tree().get_nodes_in_group("players");
+	ps.shuffle()
+	for p in ps:
+		if p.alive:
+			return p
+	return c
+
+static func target_living_position(c : Character) -> Vector3:
+	if is_instance_valid(c) and c is Character:
+		return target_living(c).global_position
+	return Vector3.ZERO
+
+
+enum Job { T1, T2, H1, H2, M1, M2, R1, R2, RANDOM }
+
+const job_models = [
+	preload("res://scenes/jobs/JobWAR.tscn"),
+	preload("res://scenes/jobs/JobDRK.tscn"),
+	preload("res://scenes/jobs/JobAST.tscn"),
+	preload("res://scenes/jobs/JobSGE.tscn"),
+	preload("res://scenes/jobs/JobMNK.tscn"),
+	preload("res://scenes/jobs/JobNIN.tscn"),
+	preload("res://scenes/jobs/JobMCH.tscn"),
+	preload("res://scenes/jobs/JobBLM.tscn")]
+
+@export var job : Job = Job.RANDOM
+# Measured in-game 6.12 yalms / sec using Asylum to measure distance
+const walk_speed : float = 6.12
+const sprint_speed : float = 8 # TODO: Measure sprint speed
+const walk_anim_scale : float = 1.25
+const sprint_anim_scale : float = 1.75
+
+var sprinting : bool = false
+
+# TODO: Make a modular ability system instead of hard-coding these
+const SPRINT_RECAST : float = 60.0
+const ARMS_LENGTH_RECAST : float = 120.0
+var sprint_cooldown : float = 0.0
+var arms_length_cooldown : float = 0.0
+
+var nameplate : Label3D
+var model : MeshInstance3D
+var animation : AnimationTree 
+const ANIM_DELTA = 0.2
+const TURN_DELTA = 0.15
+const MOVE_DELTA = 0.25
+
+var move_dir : Vector2 = Vector2.ZERO
+# All movement is rotated by this angle, used for camera steering on the player
+var move_angle : float = 0
+
+var turn_from : float = 0
+var turn_to : float = 0
+var turn_angle : float = 0
+var turn_timer : float = 1.0
+var move_tween : float = 0
+
+var velocity : Vector2 = Vector2.ZERO
+
+var alive = true
+
+var knockback_velocity : Vector2 = Vector2.ZERO
+var knockback_timer : float = 0.0
+var knockback_resist : bool = false
+
+var statuses : Array[StatusInstance]
+
+const sprint_status = preload("res://assets/resources/statuses/SprintStatus.tres")
+const arms_length_status = preload("res://assets/resources/statuses/ArmsLengthStatus.tres")
+
+@onready var visual_effects : Node3D = %VisualEffects
+
+func _ready():
+	while job == Job.RANDOM:
+		job = Job.values().pick_random()
+	var m = job_models[job].instantiate()
+	model = m.find_child("Body")
+	animation = m.find_child("AnimationTree")
+	nameplate = m.find_child("Nameplate")
+	nameplate.text = str(name)
+	add_child(m)
+
+func use_sprint():
+	if sprint_cooldown == 0.0:
+		sprint_cooldown = SPRINT_RECAST
+		add_status(sprint_status)
+
+func use_arms_length():
+	if arms_length_cooldown == 0.0:
+		arms_length_cooldown = ARMS_LENGTH_RECAST
+		add_status(arms_length_status)
+
+## Instantiates a [StatusInstance] of [Status] and adds it to [member Character.statuses]
+func add_status(status : Status):
+	var si : StatusInstance = StatusInstance.create(status)
+	if si.visual_effect != null: add_visual_effect(si.visual_effect)
+	si.character = self
+	# Call before adding to the the list so new status can check existing ones
+	si.added()
+	statuses.append(si)
+
+## Removes a specific [StatusInstance]
+func remove_status_instance(si : StatusInstance):
+	var idx : int = statuses.find(si)
+	if idx != -1:
+		statuses[idx].removed()
+		statuses.remove_at(idx)
+
+func add_visual_effect(eff : Node3D):
+	visual_effects.add_child(eff)
+
+func facing_angle() -> float:
+	return turn_angle + move_angle
+
+func in_knockback() -> bool:
+	return not (knockback_timer == 0 and knockback_velocity == Vector2.ZERO)
+
+func instant_turn(angle : float):
+	if alive and not in_knockback():
+		move_angle = angle
+		turn_to = 0
+		turn_angle = 0
+		turn_timer = 1.0
+		model.rotation.y = angle
+
+func move(dir : Vector2, angle : float = 0):
+	if dir != Vector2.ZERO:
+		move_angle = angle
+		var was_stopped = velocity == Vector2.ZERO
+		move_dir = dir.normalized()
+		var new_angle = atan2(-move_dir.y, move_dir.x) - PI/2
+		if new_angle != turn_to:
+			if was_stopped:
+				turn_from = turn_angle
+				turn_to = new_angle
+				turn_timer = 0
+			else:
+				turn_to = new_angle
+				turn_angle = new_angle
+				turn_timer = 1
+	else:
+		move_dir = Vector2.ZERO
+
+func knockback(kb_velocity : Vector2, kb_duration : float, can_resist : bool = true):
+	print(self, " : ", knockback_resist)
+	if not knockback_resist or not can_resist:
+		knockback_velocity = kb_velocity
+		knockback_timer = kb_duration
+	
+func die():
+	if alive:
+		alive = false
+		died.emit()
+		Events.event("death", {"who": self})
+		animation.set("parameters/DeathSeek/seek_request", 0.0)
+		nameplate.modulate = Color.DIM_GRAY
+		nameplate.outline_modulate = Color.DIM_GRAY.darkened(0.5)
+	
+func _process(delta):
+	if not alive: return
+	if turn_timer < 1.0:
+		turn_timer += delta * 4
+		if turn_timer >= 1.0:
+			turn_angle = turn_to
+		else:
+			turn_angle = lerp_angle(turn_from, turn_to, ease(turn_timer, -2))
+
+func _update_statuses(delta : float):
+	for s in statuses:
+		s.update(delta)
+		if s.should_remove or not alive: # TODO: Statuses that persist after death
+			call_deferred("remove_status_instance", s)
+
+func _update_cooldowns(delta : float):
+	if sprint_cooldown > 0.0: sprint_cooldown -= delta
+	else: sprint_cooldown = 0.0
+	if arms_length_cooldown > 0.0: arms_length_cooldown -= delta
+	else: arms_length_cooldown = 0.0
+
+func _physics_process(delta : float):
+	_update_statuses(delta)
+	_update_cooldowns(delta)
+	
+	if move_dir == Vector2.ZERO or not sprinting or not alive:
+		model.rotation.x = lerp(model.rotation.x, 0.0, TURN_DELTA)
+	
+	if not alive:
+		animation.set("parameters/KnockbackBlend/blend_amount", 0.0)
+		animation.set("parameters/DeathBlend/blend_amount", 1.0)
+		return
+
+	if in_knockback():
+		if knockback_timer > 0:
+			knockback_timer -= delta
+		else:
+			knockback_timer = 0
+			knockback_velocity *= 0.8
+			if knockback_velocity.length() <= 0.1:
+				knockback_velocity = Vector2.ZERO
+		position.x += knockback_velocity.x * delta
+		position.z += knockback_velocity.y * delta
+		animation.set("parameters/KnockbackBlend/blend_amount", min(1.0, knockback_velocity.length() / 1.0))
+	else:
+		if move_dir:
+			var real_dir = (move_dir * delta).rotated(-move_angle)
+			if sprinting:
+				real_dir *= sprint_speed
+				animation.set("parameters/TimeScale/scale", sprint_anim_scale)
+				model.rotation.x = lerp(model.rotation.x, 0.2, TURN_DELTA)
+			else:
+				real_dir *= walk_speed
+				animation.set("parameters/TimeScale/scale", walk_anim_scale)
+			velocity = lerp(velocity, real_dir, MOVE_DELTA)
+			position.x += velocity.x
+			position.z += velocity.y
+			move_tween = lerp(move_tween, 1.0, ANIM_DELTA)
+		else:
+			if velocity.length() < 0.025:
+				velocity = Vector2.ZERO
+			else:
+				velocity = lerp(velocity, Vector2.ZERO, MOVE_DELTA)
+			move_tween = lerp(move_tween, 0.0, ANIM_DELTA)
+		
+		animation.set("parameters/MoveBlend/blend_amount", move_tween)
+		model.rotation.y = lerp_angle(model.rotation.y, facing_angle(), TURN_DELTA)

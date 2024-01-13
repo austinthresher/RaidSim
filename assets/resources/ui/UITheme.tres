@@ -1,0 +1,18 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://eak05hckfxcy"]
+
+[ext_resource type="Texture2D" uid="uid://d2l34ajaw1kx3" path="res://assets/ui/tooltip.png" id="1_fswjq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3pv0r"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("1_fswjq")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(1, 1, 1, 0.823529)
+
+[resource]
+TooltipPanel/styles/panel = SubResource("StyleBoxTexture_3pv0r")

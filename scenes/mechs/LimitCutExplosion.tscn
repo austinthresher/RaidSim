@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3 uid="uid://di5poa0dafquu"]
+
+[ext_resource type="PackedScene" uid="uid://dfuigh0gtpbca" path="res://scenes/gameplay/RoundEffectZone.tscn" id="1_ure3h"]
+[ext_resource type="Script" path="res://scripts/effects/DieEffect.gd" id="2_5jr14"]
+[ext_resource type="PackedScene" uid="uid://cdo1uelm0r3ia" path="res://scenes/animations/Explosion.tscn" id="2_vym4w"]
+
+[sub_resource type="Resource" id="Resource_4p3iq"]
+script = ExtResource("2_5jr14")
+
+[node name="LimitCutExplosion" type="Node3D"]
+
+[node name="RoundEffectZone" parent="." instance=ExtResource("1_ure3h")]
+radius = 8.0
+effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_4p3iq")])
+
+[node name="Explosion" parent="." instance=ExtResource("2_vym4w")]
+radius = 8.0

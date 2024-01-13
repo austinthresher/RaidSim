@@ -13,7 +13,7 @@ config_version=5
 config/name="Sim"
 run/main_scene="res://scenes/Sim.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
-config/icon="res://assets/icon.svg"
+config/icon="res://assets/textures/icon.svg"
 
 [autoload]
 
@@ -21,14 +21,24 @@ Scene="*res://scripts/autoload/Scene.gd"
 Events="*res://scripts/autoload/Events.gd"
 Util="*res://scripts/autoload/Util.gd"
 
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
 [editor]
 
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
 
-[editor_plugins]
+[gui]
 
-enabled=PackedStringArray("res://addons/script-ide/plugin.cfg")
+timers/button_shortcut_feedback_highlight_time=0.15
+theme/custom="res://assets/resources/ui/UITheme.tres"
+theme/default_font_generate_mipmaps=true
+timers/tooltip_delay_sec=0.0
 
 [input]
 

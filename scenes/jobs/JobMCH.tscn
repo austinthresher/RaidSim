@@ -1,6 +1,6 @@
 [gd_scene load_steps=26 format=3 uid="uid://77pb75wkg2nf"]
 
-[ext_resource type="PackedScene" uid="uid://b3gtk40mh55ev" path="res://assets/jobs/mch.gltf" id="1_fj48e"]
+[ext_resource type="PackedScene" uid="uid://b3gtk40mh55ev" path="res://assets/models/jobs/mch.gltf" id="1_fj48e"]
 [ext_resource type="AnimationNodeBlendTree" uid="uid://2e4mba40lmwn" path="res://scenes/jobs/AnimationTree.tres" id="2_fwmgt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lcdtn"]
@@ -4165,29 +4165,29 @@ _data = {
 transform = Transform3D(-0.5, 0, -4.37114e-08, 0, 0.5, 0, 4.37114e-08, 0, -0.5, 0, 0, 0)
 
 [node name="Skeleton3D" parent="CharacterArmature" index="0"]
-bones/2/position = Vector3(0.00222026, 1.00054, 0.0234304)
-bones/2/rotation = Quaternion(-0.707297, 0.00099413, 0.00101246, 0.706915)
+bones/2/position = Vector3(0.00275426, 0.987136, 0.0438043)
+bones/2/rotation = Quaternion(-0.707276, 0.000879722, 0.000895981, 0.706937)
 bones/3/rotation = Quaternion(0.670296, -1.70481e-07, -2.02645e-07, 0.742094)
 bones/4/rotation = Quaternion(0.0746339, 4.34563e-07, 4.62421e-08, 0.997211)
-bones/6/rotation = Quaternion(-0.0480965, 1.1569e-05, 5.3652e-05, 0.998843)
+bones/6/rotation = Quaternion(-0.0421824, 1.62081e-05, 8.52942e-05, 0.99911)
 bones/7/rotation = Quaternion(-4.00013e-09, -0.000275476, 1.09362e-12, 1)
-bones/8/position = Vector3(0.135557, 0.140676, 0.0135426)
+bones/8/position = Vector3(0.144356, 0.140058, 0.0136217)
 bones/9/rotation = Quaternion(-0.427288, -0.230488, -0.72847, 0.483355)
 bones/10/rotation = Quaternion(-0.038044, 0.224584, -0.127958, 0.965268)
-bones/11/rotation = Quaternion(0.0124959, 0.0237385, -0.00666727, 0.999618)
-bones/12/position = Vector3(-0.135855, 0.140563, 0.0134623)
+bones/11/rotation = Quaternion(0.0122021, 0.0611858, -0.00750129, 0.998024)
+bones/12/position = Vector3(-0.14603, 0.139847, 0.0134728)
 bones/13/rotation = Quaternion(-0.427288, 0.230488, 0.72847, 0.483355)
 bones/14/rotation = Quaternion(-0.038044, -0.224584, 0.127958, 0.965268)
 bones/15/rotation = Quaternion(0.0113777, -0.15604, 0.00957492, 0.987639)
-bones/16/position = Vector3(0.253029, 0.0559238, -0.0167022)
-bones/16/rotation = Quaternion(-0.778294, -0.00800693, -0.00666653, 0.627813)
+bones/16/position = Vector3(0.253023, 0.0571918, -0.0187669)
+bones/16/rotation = Quaternion(-0.793409, -0.00677336, -0.00720725, 0.608609)
 bones/16/scale = Vector3(0.999998, 0.999997, 0.99995)
-bones/17/rotation = Quaternion(0.203329, 0.00230109, 0.00955694, 0.979061)
+bones/17/rotation = Quaternion(0.265558, 0.00290788, 0.00939012, 0.964045)
 bones/17/scale = Vector3(1, 1.00001, 1.00001)
-bones/18/position = Vector3(-0.254712, 0.0559249, -0.0167718)
-bones/18/rotation = Quaternion(-0.778162, 0.00869981, 0.00614541, 0.627974)
+bones/18/position = Vector3(-0.254712, 0.0559279, -0.0170644)
+bones/18/rotation = Quaternion(-0.790288, 0.0093947, 0.00586307, 0.612635)
 bones/18/scale = Vector3(0.999998, 0.999997, 0.999951)
-bones/19/rotation = Quaternion(0.203319, -0.00230095, -0.00955696, 0.979063)
+bones/19/rotation = Quaternion(0.258946, -0.00284343, -0.00940982, 0.965842)
 bones/19/scale = Vector3(1, 1.00001, 1.00001)
 bones/21/rotation = Quaternion(-5.6046e-06, 0.702952, 0.711238, -4.91338e-06)
 
@@ -4216,8 +4216,8 @@ parameters/TimeScale/scale = 1.25
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 billboard = 1
 no_depth_test = true
-render_priority = 10
-outline_render_priority = 9
+render_priority = 20
+outline_render_priority = 19
 modulate = Color(1, 0.529412, 0.529412, 1)
 outline_modulate = Color(0.160784, 0.0627451, 0.0627451, 1)
 text = "R1"

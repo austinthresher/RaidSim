@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cvrjv4hiigdbt"
+path="res://.godot/imported/cone.obj-a61e0bebee8c2444a860adb8d5e67632.mesh"
+
+[deps]
+
+files=["res://.godot/imported/cone.obj-a61e0bebee8c2444a860adb8d5e67632.mesh"]
+
+source_file="res://assets/models/cone.obj"
+dest_files=["res://.godot/imported/cone.obj-a61e0bebee8c2444a860adb8d5e67632.mesh", "res://.godot/imported/cone.obj-a61e0bebee8c2444a860adb8d5e67632.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

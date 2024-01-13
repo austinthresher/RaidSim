@@ -10,11 +10,12 @@ func add(n : Node) -> Node:
 	main.add_child(n)
 	return n
 
-func instantiate_at(s : PackedScene, global_position : Vector3) -> Node:
+func instantiate_at(s : PackedScene, global_position : Vector3) -> Node3D:
 	var n = add(s.instantiate())
 	n.global_position = global_position
 	return n
 
 func restart():
 	main = null
+	Events.reset()
 	get_tree().reload_current_scene()

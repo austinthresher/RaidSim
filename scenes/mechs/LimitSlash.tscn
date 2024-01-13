@@ -1,7 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://d1t4gt3agpktb"]
+[gd_scene load_steps=5 format=3 uid="uid://d1t4gt3agpktb"]
 
 [ext_resource type="PackedScene" uid="uid://cr8mvn8vl61dp" path="res://scenes/animations/Slash90.tscn" id="1_y64ta"]
-[ext_resource type="PackedScene" uid="uid://bhcmqmqhpkqa6" path="res://scenes/ConeEffectZone.tscn" id="2_d4wnp"]
+[ext_resource type="PackedScene" uid="uid://bhcmqmqhpkqa6" path="res://scenes/gameplay/ConeEffectZone.tscn" id="2_d4wnp"]
+[ext_resource type="Script" path="res://scripts/effects/KnockbackEffect.gd" id="3_n6txq"]
+
+[sub_resource type="Resource" id="Resource_1i8d4"]
+script = ExtResource("3_n6txq")
+type = 0
+strength = 12.0
+duration = 0.25
 
 [node name="LimitSlash" type="Node3D"]
 
@@ -9,8 +16,4 @@
 
 [node name="ConeEffectZone" parent="." instance=ExtResource("2_d4wnp")]
 radius = 25.0
-effects = Array[Dictionary]([{
-"duration": 0.25,
-"name": "point_knockback",
-"strength": 12.0
-}])
+effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_1i8d4")])
