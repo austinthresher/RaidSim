@@ -105,6 +105,9 @@ func find_status(unique_name : StringName):
 			return s
 	return null
 
+func has_status(unique_name : StringName) -> bool:
+	return find_status(unique_name) != null
+
 ## Instantiates a [StatusInstance] of [Status] and adds it to [member Character.statuses]
 func add_status(status : Status):
 	var si : StatusInstance = StatusInstance.create(status)
@@ -180,7 +183,7 @@ func knockback(kb_velocity : Vector2, kb_duration : float, can_resist : bool = t
 		knockback_velocity = kb_velocity
 		knockback_timer = kb_duration
 	
-func die():
+func die(cause : String = ""):
 	if alive:
 		alive = false
 		died.emit()
@@ -188,6 +191,10 @@ func die():
 		animation.set("parameters/DeathSeek/seek_request", 0.0)
 		nameplate.modulate = Color.DIM_GRAY
 		nameplate.outline_modulate = Color.DIM_GRAY.darkened(0.5)
+		if not cause.is_empty():
+			Events.log(name + " is defeated by " + cause + ".")
+		else:
+			Events.log(name + " is defeated.")
 	
 func _process(delta):
 	if not alive: return

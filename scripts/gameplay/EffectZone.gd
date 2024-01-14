@@ -7,4 +7,4 @@ func apply(c : Node3D):
 	if not is_instance_valid(c):
 		return
 	for e in effects:
-		e.apply(c, self)
+		e.apply(c, get_parent())

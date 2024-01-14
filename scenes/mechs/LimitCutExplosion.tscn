@@ -6,6 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_4p3iq"]
 script = ExtResource("2_5jr14")
+cause_of_death = "Hawk Blaster"
 
 [node name="LimitCutExplosion" type="Node3D"]
 

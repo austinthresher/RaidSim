@@ -1,9 +1,10 @@
 extends Node
 
+signal fade_and_restart()
+
 const player_scene = preload("res://scenes/gameplay/PlayerCharacter.tscn")
 const bot_scene = preload("res://scenes/gameplay/BotCharacter.tscn")
 @onready var spawn_point : Marker3D = $"../Arena/PlayerSpawn"
-@onready var screen_fade : CanvasModulate = $"../ScreenFade/Color"
 
 func about(pos : Vector3, dist : float = 1.0):
 	return Vector3(pos.x + randf_range(-dist, dist), pos.y, pos.z + randf_range(-dist, dist))
@@ -39,16 +40,12 @@ func _ready():
 
 func any_players_alive():
 	for p in get_tree().get_nodes_in_group("players"):
-		if p.alive:
-			return true
+		if p.alive: return true
 	return false
 
 func restart():
 	set_process(false)
-	await get_tree().create_timer(1.0).timeout
-	var tween = get_tree().create_tween()
-	tween.tween_property(screen_fade, "color", Color.BLACK, 0.25)
-	tween.tween_callback(func(): Scene.restart())
+	fade_and_restart.emit()
 
 func _process(_delta):
 	if not any_players_alive():

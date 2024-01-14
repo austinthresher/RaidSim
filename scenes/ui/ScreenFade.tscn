@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3 uid="uid://c1louq76jr3xr"]
+
+[sub_resource type="GDScript" id="GDScript_nd03d"]
+resource_name = "ScreenFade"
+script/source = "extends CanvasLayer
+
+func _on_fade_and_restart():
+	await get_tree().create_timer(1.0).timeout
+	var tween = get_tree().create_tween()
+	tween.tween_property($Color, \"color\", Color.BLACK, 0.25)
+	tween.tween_callback(func(): Scene.restart())
+"
+
+[sub_resource type="GDScript" id="GDScript_07u86"]
+resource_name = "FadeIn"
+script/source = "extends CanvasModulate
+
+func _ready():
+	set(\"color\", Color.BLACK)
+	get_tree().create_tween().tween_property(self, \"color\", Color(0, 0, 0, 0), 0.1)
+"
+
+[node name="ScreenFade" type="CanvasLayer"]
+layer = 10
+script = SubResource("GDScript_nd03d")
+
+[node name="Container" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Color" type="CanvasModulate" parent="."]
+color = Color(0, 0, 0, 0)
+script = SubResource("GDScript_07u86")

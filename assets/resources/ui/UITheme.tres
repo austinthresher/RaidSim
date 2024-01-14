@@ -1,6 +1,6 @@
 [gd_resource type="Theme" load_steps=3 format=3 uid="uid://eak05hckfxcy"]
 
-[ext_resource type="Texture2D" uid="uid://d2l34ajaw1kx3" path="res://assets/ui/tooltip.png" id="1_fswjq"]
+[ext_resource type="Texture2D" uid="uid://d2l34ajaw1kx3" path="res://assets/ui/hud/tooltip.png" id="1_fswjq"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3pv0r"]
 content_margin_left = 6.0
@@ -15,4 +15,12 @@ texture_margin_bottom = 12.0
 modulate_color = Color(1, 1, 1, 0.823529)
 
 [resource]
+Label/font_sizes/font_size = 20
+TooltipLabel/colors/font_color = Color(1, 1, 1, 1)
+TooltipLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+TooltipLabel/colors/font_shadow_color = Color(0, 0, 0, 0.870588)
+TooltipLabel/constants/outline_size = 1
+TooltipLabel/constants/shadow_offset_x = 2
+TooltipLabel/constants/shadow_offset_y = 2
+TooltipLabel/font_sizes/font_size = 24
 TooltipPanel/styles/panel = SubResource("StyleBoxTexture_3pv0r")

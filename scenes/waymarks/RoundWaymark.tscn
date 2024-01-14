@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dwmhlt1x6av1x" path="res://assets/textures/circle.png" id="1_ppf3q"]
 [ext_resource type="Texture2D" uid="uid://bhrkq32wfcmvx" path="res://assets/textures/marker_edge.png" id="2_7np06"]
-[ext_resource type="FontFile" uid="uid://dx2v3n72vpq6u" path="res://assets/ui/Prisma.ttf" id="3_o2tc7"]
+[ext_resource type="FontFile" uid="uid://dx2v3n72vpq6u" path="res://assets/ui/font/Prisma.ttf" id="3_o2tc7"]
 
 [sub_resource type="GDScript" id="GDScript_nb0ch"]
 resource_name = "Animate"

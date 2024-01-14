@@ -2,19 +2,19 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://ds6xcv7xmbfj3"
-path="res://.godot/imported/partylist.ttf-39bdcc3dded0d0b527b18edc416d61af.fontdata"
+uid="uid://bmco6pvufnrle"
+path="res://.godot/imported/BabelSans-Bold.ttf-f69c198d21198ef674c62a76a7527be2.fontdata"
 
 [deps]
 
-source_file="res://assets/ui/partylist.ttf"
-dest_files=["res://.godot/imported/partylist.ttf-39bdcc3dded0d0b527b18edc416d61af.fontdata"]
+source_file="res://assets/ui/font/unused/BabelSans-Bold.ttf"
+dest_files=["res://.godot/imported/BabelSans-Bold.ttf-f69c198d21198ef674c62a76a7527be2.fontdata"]
 
 [params]
 
 Rendering=null
 antialiasing=1
-generate_mipmaps=false
+generate_mipmaps=true
 multichannel_signed_distance_field=false
 msdf_pixel_range=8
 msdf_size=48
@@ -22,7 +22,7 @@ allow_system_fallback=true
 force_autohinter=false
 hinting=1
 subpixel_positioning=1
-oversampling=0.0
+oversampling=2.0
 Fallbacks=null
 fallbacks=[]
 Compress=null

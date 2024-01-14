@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dx2v3n72vpq6u"
-path="res://.godot/imported/Prisma.ttf-4a29acdcedbd33e6761a50afe080fe9e.fontdata"
+uid="uid://bk57bxn6k1wpp"
+path="res://.godot/imported/LT Amber Regular.otf-0e702d125856da63a7546101ffbaaea4.fontdata"
 
 [deps]
 
-source_file="res://assets/ui/Prisma.ttf"
-dest_files=["res://.godot/imported/Prisma.ttf-4a29acdcedbd33e6761a50afe080fe9e.fontdata"]
+source_file="res://assets/ui/font/LT Amber Regular.otf"
+dest_files=["res://.godot/imported/LT Amber Regular.otf-0e702d125856da63a7546101ffbaaea4.fontdata"]
 
 [params]
 

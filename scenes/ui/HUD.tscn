@@ -1,4 +1,30 @@
-[gd_scene load_steps=2 format=3 uid="uid://ccy7vk8kqx7bl"]
+[gd_scene load_steps=21 format=3 uid="uid://ru7po2mvcwh6"]
+
+[ext_resource type="PackedScene" uid="uid://bokkeve2hoeds" path="res://scenes/ui/PartyEntry.tscn" id="1_bldbm"]
+[ext_resource type="StyleBox" uid="uid://65wses6dgs75" path="res://assets/resources/ui/style_ability_pressed.tres" id="2_wj0yh"]
+[ext_resource type="Texture2D" uid="uid://h7fhghcma24x" path="res://assets/ui/icons/sprint.png" id="3_lj51w"]
+[ext_resource type="FontFile" uid="uid://bg852dowj6pst" path="res://assets/ui/font/TGL_0-1451Eng.ttf" id="4_eyohk"]
+[ext_resource type="Texture2D" uid="uid://cqolrd8klp8cv" path="res://assets/ui/icons/armslength.png" id="5_jdy7o"]
+[ext_resource type="PackedScene" uid="uid://bk82axrcd8m4b" path="res://scenes/ui/StatusEntry.tscn" id="6_ua5og"]
+[ext_resource type="FontFile" uid="uid://dsi3wvmmk8pao" path="res://assets/ui/font/Roboto-Medium.ttf" id="7_y7cbq"]
+
+[sub_resource type="GDScript" id="GDScript_qsolp"]
+resource_name = "HUD"
+script/source = "extends CanvasLayer
+
+@onready var log_lines = %Log.get_children()
+
+func _ready():
+	Events.log_signal.connect(log)
+	for c in log_lines: c.visible = false
+
+func log(message : String):
+	for i in range(log_lines.size()-1):
+		log_lines[i].text = log_lines[i+1].text
+		log_lines[i].visible = log_lines[i+1].visible
+	log_lines.back().text = message
+	log_lines.back().visible = true
+"
 
 [sub_resource type="GDScript" id="GDScript_akmr0"]
 resource_name = "RestartButton"
@@ -6,21 +32,418 @@ script/source = "extends Button
 
 func _on_pressed():
 	Scene.restart()
-
-
-func _on_mouse_entered():
-	print(\"mouse entered\")
-	pass # Replace with function body.
 "
 
-[node name="HUD" type="Node2D"]
-z_as_relative = false
+[sub_resource type="GDScript" id="GDScript_opkvu"]
+resource_name = "PartyList"
+script/source = "extends VBoxContainer
+
+var t1 : Character
+var t2 : Character
+var h1 : Character
+var h2 : Character
+var m1 : Character
+var m2 : Character
+var r1 : Character
+var r2 : Character
+
+func _ready():
+	for c in get_children():
+		c.visible = false
+	call_deferred(\"setup_party_list\")
+
+func setup_party_list():
+	var ps = get_tree().get_nodes_in_group(\"players\")
+	for c in ps:
+		match c.job:
+			Character.Job.T1: t1 = c
+			Character.Job.T2: t2 = c
+			Character.Job.H1: h1 = c
+			Character.Job.H2: h2 = c
+			Character.Job.M1: m1 = c
+			Character.Job.M2: m2 = c
+			Character.Job.R1: r1 = c
+			Character.Job.R2: r2 = c
+	var order = [t1, t2, h1, h2, m1, m2, r1, r2]
+	var local_player = get_tree().get_first_node_in_group(\"local_player\")
+	get_child(0).setup_character(local_player, 1)
+	
+	var idx = 1
+	for c in order:
+		if c == local_player: continue
+		get_child(idx).setup_character(c, idx+1)
+		idx += 1
+	
+	propagate_call(\"set\", [\"visible\", true])
+"
+
+[sub_resource type="GDScript" id="GDScript_pxbx7"]
+resource_name = "Hotbar"
+script/source = "extends HBoxContainer
+
+@onready var sprint_fade = $Sprint/Fade
+@onready var sprint_cooldown = $Sprint/Fade/Cooldown
+@onready var arms_length_fade = $ArmsLength/Fade
+@onready var arms_length_cooldown = $ArmsLength/Fade/Cooldown
+
+func _on_sprint_pressed():
+	get_tree().get_first_node_in_group(\"local_player\").use_sprint()
+
+func _on_arms_length_pressed():
+	get_tree().get_first_node_in_group(\"local_player\").use_arms_length()
+
+func _physics_process(_delta):
+	var c = get_tree().get_first_node_in_group(\"local_player\")
+	if c == null: return
+	sprint_fade.visible = c.sprint_cooldown != 0.0
+	arms_length_fade.visible = c.arms_length_cooldown != 0.0
+	sprint_cooldown.text = str(int(ceil(c.sprint_cooldown)))
+	arms_length_cooldown.text = str(int(ceil(c.arms_length_cooldown)))
+	
+"
+
+[sub_resource type="InputEventKey" id="InputEventKey_biw8c"]
+device = -1
+keycode = 49
+unicode = 49
+
+[sub_resource type="Shortcut" id="Shortcut_o5ral"]
+events = [SubResource("InputEventKey_biw8c")]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ivy66"]
+font = ExtResource("4_eyohk")
+font_size = 48
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 0.905882)
+
+[sub_resource type="LabelSettings" id="LabelSettings_w36ic"]
+font_size = 24
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="InputEventKey" id="InputEventKey_edafr"]
+device = -1
+keycode = 50
+unicode = 50
+
+[sub_resource type="Shortcut" id="Shortcut_daj2h"]
+events = [SubResource("InputEventKey_edafr")]
+
+[sub_resource type="GDScript" id="GDScript_wshq6"]
+resource_name = "BuffList"
+script/source = "extends HBoxContainer
+
+const MAX_STATUSES = 10
+const status_entry = preload(\"res://scenes/ui/StatusEntry.tscn\")
+
+func _ready():
+	for _i in range(MAX_STATUSES):
+		var se = status_entry.instantiate()
+		se.visible = false
+		add_child(se)
+
+func _physics_process(_delta):
+	var c = get_tree().get_first_node_in_group(\"local_player\")
+	if c == null: return
+	var statuses = get_children()
+	var idx = 0
+	for s in c.statuses:
+		if s.status.is_debuff: continue
+		statuses[idx].update(s)
+		idx += 1
+	for i in range(idx, MAX_STATUSES):
+		statuses[i].visible = false
+			
+"
+
+[sub_resource type="GDScript" id="GDScript_f8pc6"]
+resource_name = "Debuffs"
+script/source = "extends HBoxContainer
+
+const MAX_STATUSES = 10
+const status_entry = preload(\"res://scenes/ui/StatusEntry.tscn\")
+
+func _ready():
+	for _i in range(MAX_STATUSES):
+		var se = status_entry.instantiate()
+		se.visible = false
+		add_child(se)
+
+func _physics_process(_delta):
+	var c = get_tree().get_first_node_in_group(\"local_player\")
+	if c == null: return
+	var statuses = get_children()
+	var idx = 0
+	for s in c.statuses:
+		if not s.status.is_debuff: continue
+		statuses[idx].update(s)
+		idx += 1
+	for i in range(idx, MAX_STATUSES):
+		statuses[i].visible = false
+			
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_j2msd"]
+font = ExtResource("7_y7cbq")
+font_size = 24
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.929412)
+
+[node name="HUD" type="CanvasLayer"]
+layer = 2
+script = SubResource("GDScript_qsolp")
 
 [node name="RestartButton" type="Button" parent="."]
-offset_right = 8.0
-offset_bottom = 8.0
+offset_right = 82.0
+offset_bottom = 31.0
+tooltip_text = "Restart the current mechanic"
+focus_mode = 0
 text = "Restart ↺"
 script = SubResource("GDScript_akmr0")
 
-[connection signal="mouse_entered" from="RestartButton" to="RestartButton" method="_on_mouse_entered"]
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PartyList" type="VBoxContainer" parent="."]
+offset_left = 256.0
+offset_top = 200.0
+offset_right = 418.0
+offset_bottom = 464.0
+scale = Vector2(0.75, 0.75)
+theme_override_constants/separation = 0
+script = SubResource("GDScript_opkvu")
+
+[node name="PartyListEntry" parent="PartyList" instance=ExtResource("1_bldbm")]
+layout_mode = 2
+
+[node name="PartyListEntry2" parent="PartyList" instance=ExtResource("1_bldbm")]
+layout_mode = 2
+
+[node name="PartyListEntry3" parent="PartyList" instance=ExtResource("1_bldbm")]
+layout_mode = 2
+
+[node name="PartyListEntry4" parent="PartyList" instance=ExtResource("1_bldbm")]
+layout_mode = 2
+
+[node name="PartyListEntry5" parent="PartyList" instance=ExtResource("1_bldbm")]
+layout_mode = 2
+
+[node name="PartyListEntry6" parent="PartyList" instance=ExtResource("1_bldbm")]
+layout_mode = 2
+
+[node name="PartyListEntry7" parent="PartyList" instance=ExtResource("1_bldbm")]
+layout_mode = 2
+
+[node name="PartyListEntry8" parent="PartyList" instance=ExtResource("1_bldbm")]
+layout_mode = 2
+
+[node name="Hotbar" type="HBoxContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -74.0
+offset_top = -130.0
+offset_right = 74.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.75, 0.75)
+script = SubResource("GDScript_pxbx7")
+
+[node name="Sprint" type="Button" parent="Hotbar"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Sprint
+Increases movement speed.
+Duration: 10s"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/pressed = ExtResource("2_wj0yh")
+shortcut = SubResource("Shortcut_o5ral")
+shortcut_in_tooltip = false
+icon = ExtResource("3_lj51w")
+icon_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="Hotbar/Sprint"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.576471)
+
+[node name="Cooldown" type="Label" parent="Hotbar/Sprint/Fade"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -13.0
+offset_right = 20.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "120"
+label_settings = SubResource("LabelSettings_ivy66")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hotkey" type="Label" parent="Hotbar/Sprint"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -6.0
+offset_right = 42.0
+offset_bottom = 22.0
+text = "1"
+label_settings = SubResource("LabelSettings_w36ic")
+
+[node name="ArmsLength" type="Button" parent="Hotbar"]
+layout_mode = 2
+tooltip_text = "Arm's Length
+Creates a barrier nullifying most knockback and draw-in effects.
+Duration: 6s"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/pressed = ExtResource("2_wj0yh")
+shortcut = SubResource("Shortcut_daj2h")
+shortcut_in_tooltip = false
+icon = ExtResource("5_jdy7o")
+icon_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="Hotbar/ArmsLength"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.576471)
+
+[node name="Cooldown" type="Label" parent="Hotbar/ArmsLength/Fade"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -13.0
+offset_right = 20.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "120"
+label_settings = SubResource("LabelSettings_ivy66")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hotkey" type="Label" parent="Hotbar/ArmsLength"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -6.0
+offset_right = 42.0
+offset_bottom = 22.0
+text = "2"
+label_settings = SubResource("LabelSettings_w36ic")
+
+[node name="Buffs" type="HBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -216.0
+offset_top = 260.0
+offset_right = -184.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_wshq6")
+
+[node name="StatusEntry" parent="Buffs" instance=ExtResource("6_ua5og")]
+layout_mode = 2
+
+[node name="Debuffs" type="HBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 184.0
+offset_top = 260.0
+offset_right = 216.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_f8pc6")
+
+[node name="StatusEntry" parent="Debuffs" instance=ExtResource("6_ua5og")]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+offset_right = 223.0
+grow_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Log" type="VBoxContainer" parent="MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Line1" type="Label" parent="MarginContainer/Log"]
+layout_mode = 2
+text = "This is a line in the text log"
+label_settings = SubResource("LabelSettings_j2msd")
+
+[node name="Line2" type="Label" parent="MarginContainer/Log"]
+layout_mode = 2
+text = "This is a line in the text log"
+label_settings = SubResource("LabelSettings_j2msd")
+
+[node name="Line3" type="Label" parent="MarginContainer/Log"]
+layout_mode = 2
+text = "This is a line in the text log"
+label_settings = SubResource("LabelSettings_j2msd")
+
+[node name="Line4" type="Label" parent="MarginContainer/Log"]
+layout_mode = 2
+text = "This is a line in the text log"
+label_settings = SubResource("LabelSettings_j2msd")
+
+[node name="Line5" type="Label" parent="MarginContainer/Log"]
+layout_mode = 2
+text = "This is a line in the text log"
+label_settings = SubResource("LabelSettings_j2msd")
+
+[node name="Line6" type="Label" parent="MarginContainer/Log"]
+layout_mode = 2
+text = "This is a line in the text log"
+label_settings = SubResource("LabelSettings_j2msd")
+
 [connection signal="pressed" from="RestartButton" to="RestartButton" method="_on_pressed"]
+[connection signal="pressed" from="Hotbar/Sprint" to="Hotbar" method="_on_sprint_pressed"]
+[connection signal="pressed" from="Hotbar/ArmsLength" to="Hotbar" method="_on_arms_length_pressed"]

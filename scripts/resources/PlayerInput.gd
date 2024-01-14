@@ -7,7 +7,7 @@ extends Node3D
 @onready var camera : Camera3D = $CameraArm/Camera3D
 
 const MIN_CAM_DIST = 1
-const MAX_CAM_DIST = 12
+const MAX_CAM_DIST = 15
 @onready var cam_dist : float = camera_arm.spring_length
 
 var old_mouse_pos : Vector2 = Vector2.ZERO

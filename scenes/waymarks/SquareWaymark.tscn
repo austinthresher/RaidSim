@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/textures/square.png" id="1_ncsni"]
 [ext_resource type="Texture2D" uid="uid://c74jnadoira0m" path="res://assets/textures/square_border.png" id="2_6nfs6"]
-[ext_resource type="FontFile" uid="uid://dx2v3n72vpq6u" path="res://assets/ui/Prisma.ttf" id="3_04rci"]
+[ext_resource type="FontFile" uid="uid://dx2v3n72vpq6u" path="res://assets/ui/font/Prisma.ttf" id="3_04rci"]
 [ext_resource type="Texture2D" uid="uid://bhrkq32wfcmvx" path="res://assets/textures/marker_edge.png" id="4_51hd1"]
 
 [sub_resource type="GDScript" id="GDScript_dk6ng"]

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bl5ugj8ddlm2k"
-path="res://.godot/imported/ranged.png-72ceb658ae2fe3a4dba8a8e952a5dd72.ctex"
+path="res://.godot/imported/ranged.png-0db64b87631bb80ba12e68b488b9ccbe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/ranged.png"
-dest_files=["res://.godot/imported/ranged.png-72ceb658ae2fe3a4dba8a8e952a5dd72.ctex"]
+source_file="res://assets/ui/hud/ranged.png"
+dest_files=["res://.godot/imported/ranged.png-0db64b87631bb80ba12e68b488b9ccbe.ctex"]
 
 [params]
 

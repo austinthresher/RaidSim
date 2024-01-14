@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2l34ajaw1kx3"
-path="res://.godot/imported/tooltip.png-34c18043203c6b7b0644df0c5523a5ba.ctex"
+path="res://.godot/imported/tooltip.png-22a9271d584e26e8b4349dfc814ec2ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/tooltip.png"
-dest_files=["res://.godot/imported/tooltip.png-34c18043203c6b7b0644df0c5523a5ba.ctex"]
+source_file="res://assets/ui/hud/tooltip.png"
+dest_files=["res://.godot/imported/tooltip.png-22a9271d584e26e8b4349dfc814ec2ea.ctex"]
 
 [params]
 

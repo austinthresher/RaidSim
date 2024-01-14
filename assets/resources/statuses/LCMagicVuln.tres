@@ -1,8 +1,7 @@
-[gd_resource type="Resource" script_class="Status" load_steps=4 format=3 uid="uid://dely0undoovvo"]
+[gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://dely0undoovvo"]
 
 [ext_resource type="Texture2D" uid="uid://xl2uswhjhejo" path="res://assets/ui/status/magicvuln.png" id="1_3dd4m"]
 [ext_resource type="Script" path="res://scripts/resources/Status.gd" id="1_7nrc2"]
-[ext_resource type="Script" path="res://scripts/statuses/KillIfVuln.gd" id="3_wh2ry"]
 
 [resource]
 script = ExtResource("1_7nrc2")
@@ -15,4 +14,3 @@ duration = 10.0
 hidden = false
 esuna = false
 is_debuff = true
-status_script = ExtResource("3_wh2ry")

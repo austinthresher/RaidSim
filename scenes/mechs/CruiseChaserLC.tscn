@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://dc6wcgw8hgbw8"]
+[gd_scene load_steps=19 format=3 uid="uid://dc6wcgw8hgbw8"]
 
 [ext_resource type="PackedScene" uid="uid://dgonmef8j053w" path="res://assets/models/tea/cruisechaser.gltf" id="1_bgmfb"]
 [ext_resource type="Script" path="res://scripts/mechanics/tea/limitcut/CruiseChaserLC.gd" id="2_2b88d"]
@@ -29,17 +29,24 @@ noise = SubResource("FastNoiseLite_x07qy")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k8t10"]
 albedo_texture = SubResource("NoiseTexture2D_2o8a7")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f672b"]
+blend_mode = 1
+albedo_color = Color(1, 0, 0, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4oia"]
+next_pass = SubResource("StandardMaterial3D_f672b")
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
-albedo_color = Color(1, 0, 0, 0.309804)
+albedo_color = Color(0.862745, 0, 0, 0.309804)
 albedo_texture = ExtResource("3_b1wob")
 metallic = 1.0
 metallic_specular = 1.0
 roughness = 0.38
 emission_enabled = true
-emission = Color(0.984314, 0.160784, 0, 1)
+emission = Color(0.862745, 0.133333, 0, 1)
+clearcoat_enabled = true
+clearcoat_roughness = 1.0
 disable_receive_shadows = true
 grow = true
 grow_amount = 0.01
@@ -53,7 +60,16 @@ roughness = 0.32
 emission_enabled = true
 emission = Color(0.282353, 0.321569, 0.282353, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7bcyl"]
+blend_mode = 1
+albedo_color = Color(1, 0.117647, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+grow = true
+grow_amount = 0.01
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ajp3k"]
+next_pass = SubResource("StandardMaterial3D_7bcyl")
 albedo_color = Color(1, 0, 0, 1)
 metallic_specular = 1.0
 roughness = 0.0

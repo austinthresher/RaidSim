@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dalf42r4kpkw0"
-path="res://.godot/imported/healer.png-2108c00ca72b2616e61ccd47a3beabc5.ctex"
+uid="uid://xir7pp4nabgo"
+path="res://.godot/imported/tank.png-27bf3978baf68668e9441b776e57a271.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/healer.png"
-dest_files=["res://.godot/imported/healer.png-2108c00ca72b2616e61ccd47a3beabc5.ctex"]
+source_file="res://assets/ui/hud/tank.png"
+dest_files=["res://.godot/imported/tank.png-27bf3978baf68668e9441b776e57a271.ctex"]
 
 [params]
 
