@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://dhidb6qq42u1v"]
+[gd_scene load_steps=4 format=3 uid="uid://dhidb6qq42u1v"]
 
 [ext_resource type="Script" path="res://scripts/gameplay/Character.gd" id="1_qa5a2"]
+[ext_resource type="FontVariation" uid="uid://qd2gsai60xct" path="res://assets/resources/ui/NameFont.tres" id="2_ngmaf"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_b0667"]
 radius = 0.01
@@ -14,3 +15,16 @@ script = ExtResource("1_qa5a2")
 shape = SubResource("CylinderShape3D_b0667")
 
 [node name="VisualEffects" type="Node3D" parent="."]
+
+[node name="Nameplate" type="Label3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+billboard = 1
+no_depth_test = true
+render_priority = 10
+outline_render_priority = 9
+modulate = Color(0.615686, 1, 0.529412, 1)
+outline_modulate = Color(0.0627451, 0.160784, 0.0901961, 1)
+text = "Nameplate"
+font = ExtResource("2_ngmaf")
+font_size = 64

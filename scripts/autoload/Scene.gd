@@ -2,6 +2,9 @@ extends Node
 
 var main = null
 
+var show_debug : bool = false
+var bot_instead_of_player = false
+
 func add(n : Node) -> Node:
 	# Autoloads are always before the Scene root, so the Scene root is last
 	if main == null:

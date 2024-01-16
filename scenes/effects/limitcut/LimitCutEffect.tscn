@@ -7,29 +7,29 @@
 resource_name = "Pulse"
 script/source = "extends Node3D
 
-const duration = 7.0
+const duration = 8.0
 const fade_time = 0.25
 var t : float = 0
 
 func _process(delta):
-	t += delta
-	if t > duration:
-		hide()
-		set_process(false)
-		return
+    t += delta
+    if t > duration:
+        hide()
+        set_process(false)
+        return
 
-	var cam : Node3D = get_tree().get_first_node_in_group(\"camera\")
-	if cam:
-		var dir =  global_position - cam.global_position
-		if dir.normalized() != Vector3.UP:
-			transform = transform.looking_at(dir)
+    var cam : Node3D = get_tree().get_first_node_in_group(\"camera\")
+    if cam:
+        var dir =  global_position - cam.global_position
+        if dir.normalized() != Vector3.UP:
+            transform = transform.looking_at(dir)
 
-	var shrink = 1
-	if t > duration-fade_time:
-		shrink = 1.0 - (t - (duration-fade_time)) / fade_time
-	scale.x = (2.0 + sin(t*5) * 0.2) * shrink
-	scale.y = (2.0 + sin(t*5) * 0.2) * shrink
-	scale.z = (2.0 + sin(t*5) * 0.2) * shrink
+    var shrink = 1
+    if t > duration-fade_time:
+        shrink = 1.0 - (t - (duration-fade_time)) / fade_time
+    scale.x = (2.5 + sin(t*5) * 0.2) * shrink
+    scale.y = (2.5 + sin(t*5) * 0.2) * shrink
+    scale.z = (2.5 + sin(t*5) * 0.2) * shrink
 "
 
 [node name="LimitCutEffect" type="Node3D"]

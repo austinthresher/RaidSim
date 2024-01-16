@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bq8da32fvhf22"
-path="res://.godot/imported/LT Amber Ext Medium.otf-922573ec4dad558c9be1cf9753e41796.fontdata"
+path="res://.godot/imported/LT Amber Ext Medium.otf-751e697417715ff3dbc6a0a5c01e604f.fontdata"
 
 [deps]
 
-source_file="res://assets/ui/font/unused/LT Amber Ext Medium.otf"
-dest_files=["res://.godot/imported/LT Amber Ext Medium.otf-922573ec4dad558c9be1cf9753e41796.fontdata"]
+source_file="res://assets/ui/font/LT Amber Ext Medium.otf"
+dest_files=["res://.godot/imported/LT Amber Ext Medium.otf-751e697417715ff3dbc6a0a5c01e604f.fontdata"]
 
 [params]
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://ch638csfmu1fp"]
+[gd_scene load_steps=50 format=3 uid="uid://ch638csfmu1fp"]
 
 [ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/ui/ScreenFade.tscn" id="1_ekw0x"]
 [ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/ui/HUD.tscn" id="1_y50os"]
@@ -14,7 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://cdf2fls1srkuo" path="res://scenes/waymarks/WaymarkB.tscn" id="11_qdk0u"]
 [ext_resource type="PackedScene" uid="uid://c2yfwpmymakfb" path="res://scenes/waymarks/WaymarkC.tscn" id="12_8v1cj"]
 [ext_resource type="PackedScene" uid="uid://byie3w5hml3uh" path="res://scenes/mechs/LimitCutAssigner.tscn" id="14_0s2ol"]
-[ext_resource type="PackedScene" uid="uid://sqjsacjgoj1o" path="res://scenes/debug/DebugMarker.tscn" id="14_0yvl0"]
+[ext_resource type="PackedScene" uid="uid://chx0tnciyplgo" path="res://scenes/gameplay/RoundLocation.tscn" id="15_5ktfg"]
+[ext_resource type="PackedScene" uid="uid://cpvcrhyu0il41" path="res://scenes/gameplay/PointLocation.tscn" id="15_ddofu"]
+[ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/DirectionalLocation.tscn" id="16_6qpyl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u1wrv"]
 sky_top_color = Color(0.4, 0.462745, 0.482353, 1)
@@ -30,22 +32,70 @@ sky_material = SubResource("ProceduralSkyMaterial_u1wrv")
 [sub_resource type="Environment" id="Environment_ij5tv"]
 background_mode = 2
 sky = SubResource("Sky_p0vj2")
-ambient_light_source = 3
-ambient_light_color = Color(0.160784, 0, 0, 1)
-ambient_light_sky_contribution = 0.25
+ambient_light_source = 2
+ambient_light_color = Color(0.941176, 1, 0.988235, 1)
 reflected_light_source = 2
-tonemap_mode = 2
+tonemap_mode = 3
 
-[sub_resource type="Gradient" id="Gradient_t6dam"]
-interpolation_mode = 2
-colors = PackedColorArray(0.43134, 0.43134, 0.43134, 1, 1, 1, 1, 1)
+[sub_resource type="Gradient" id="Gradient_fhm2f"]
+offsets = PackedFloat32Array(0, 0.497758, 0.793722, 1)
+colors = PackedColorArray(0.219501, 0.219501, 0.219501, 1, 0.615686, 0.615686, 0.615686, 0, 0.35, 0.306775, 0.3045, 1, 1, 1, 1, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4hikw"]
+noise_type = 2
+frequency = 0.0331
+fractal_weighted_strength = 0.94
+cellular_distance_function = 3
+cellular_return_type = 0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 10.0
+domain_warp_frequency = -0.005
+domain_warp_fractal_type = 2
+domain_warp_fractal_octaves = 10
+domain_warp_fractal_lacunarity = 5.14
+domain_warp_fractal_gain = 0.935
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b7wik"]
+width = 1024
+height = 1024
+normalize = false
+color_ramp = SubResource("Gradient_fhm2f")
+noise = SubResource("FastNoiseLite_4hikw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1g7gh"]
+render_priority = 1
+blend_mode = 3
+albedo_texture = SubResource("NoiseTexture2D_b7wik")
+metallic_specular = 1.0
+roughness = 0.83
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2auan"]
+seed = 3
+fractal_type = 2
+fractal_lacunarity = 2.145
+fractal_gain = -0.59
+cellular_jitter = 1.78
+cellular_return_type = 0
+domain_warp_type = 2
+domain_warp_amplitude = 10.0
+domain_warp_frequency = 0.135
+domain_warp_fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kiimo"]
+generate_mipmaps = false
+as_normal_map = true
+bump_strength = 2.0
+noise = SubResource("FastNoiseLite_2auan")
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_uusoy"]
 noise_type = 2
-frequency = 0.0156
+frequency = 0.0136
 fractal_type = 2
 fractal_lacunarity = 2.35
 fractal_gain = 0.96
+cellular_distance_function = 1
+cellular_return_type = 0
 domain_warp_type = 1
 domain_warp_amplitude = 14.17
 domain_warp_frequency = -0.965
@@ -54,15 +104,17 @@ domain_warp_fractal_lacunarity = 6.16
 domain_warp_fractal_gain = 1.045
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_orh8j"]
-color_ramp = SubResource("Gradient_t6dam")
+normalize = false
 noise = SubResource("FastNoiseLite_uusoy")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ea8an"]
+next_pass = SubResource("StandardMaterial3D_1g7gh")
 albedo_texture = ExtResource("5_oj0tc")
-metallic = 1.0
-metallic_specular = 1.0
-roughness = 0.71
+metallic = 0.79
+roughness = 0.79
 roughness_texture = SubResource("NoiseTexture2D_orh8j")
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_kiimo")
 detail_blend_mode = 3
 uv1_scale = Vector3(2, 2, 1)
 
@@ -72,7 +124,18 @@ bottom_radius = 1.0
 height = 0.1
 rings = 1
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k6mmw"]
+render_priority = 1
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("3_doao0")
+emission_enabled = true
+emission = Color(0.643137, 0.101961, 0.835294, 1)
+uv1_scale = Vector3(100, 1, 1)
+grow_amount = -0.001
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8ew3"]
+next_pass = SubResource("StandardMaterial3D_k6mmw")
 transparency = 1
 blend_mode = 1
 cull_mode = 2
@@ -90,8 +153,6 @@ backlight_texture = ExtResource("3_doao0")
 refraction_scale = -0.17
 uv1_scale = Vector3(100, 2, 1)
 uv1_offset = Vector3(0, 1, 0)
-uv2_scale = Vector3(100, 2, 1)
-uv2_offset = Vector3(0.5, 0, 0)
 disable_receive_shadows = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_x3pr3"]
@@ -205,25 +266,26 @@ script/source = "extends Node3D
 @onready var South : Node3D = $South
 
 func _ready():
-	rotation.y = [0, PI/4, PI/2, -PI/4].pick_random()
+    rotation.y = [0, PI/4, PI/2, -PI/4].pick_random()
 
 var counter = 0
 func _on_timer_timeout():
-	if counter > 9:
-		return
-	counter += 1
-	#print(\"Explosion \", counter, \": \", Time.get_ticks_msec() / 1000.0)
-	Events.mechanic(\"tea_lc_explosion\")
-	if counter % 5 != 0:
-		Scene.instantiate_at(Explosion, North.global_position)
-		Scene.instantiate_at(Explosion, South.global_position)
-		rotation.y -= PI/4
-	else:
-		Scene.instantiate_at(Explosion, Vector3.ZERO)
-	
+    if counter > 9:
+        return
+    counter += 1
+    #print(\"Explosion \", counter, \": \", Time.get_ticks_msec() / 1000.0)
+    Events.mechanic(\"tea_lc_explosion\")
+    if counter % 5 != 0:
+        Scene.instantiate_at(Explosion, North.global_position)
+        Scene.instantiate_at(Explosion, South.global_position)
+        var tween = get_tree().create_tween()
+        tween.tween_property(self, \"rotation\", rotation + Vector3(0, -PI/4, 0), 0.5)
+    else:
+        Scene.instantiate_at(Explosion, Vector3.ZERO)
+    
 
 func _on_initial_start_timeout():
-	$ExplosionTimer.start()
+    $ExplosionTimer.start()
 "
 
 [sub_resource type="GDScript" id="GDScript_ymwmw"]
@@ -292,6 +354,7 @@ func _on_timeout():
 unique_name_in_owner = true
 
 [node name="HUD" parent="." instance=ExtResource("1_y50os")]
+unique_name_in_owner = true
 
 [node name="Arena" type="Node3D" parent="."]
 transform = Transform3D(16, 0, 0, 0, 1, 0, 0, 0, 16, 0, 0, 0)
@@ -299,54 +362,52 @@ transform = Transform3D(16, 0, 0, 0, 1, 0, 0, 0, 16, 0, 0, 0)
 [node name="Lighting" type="Node3D" parent="Arena"]
 
 [node name="LightAbove" type="OmniLight3D" parent="Arena/Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.0346, 0)
-light_color = Color(0.686275, 0.686275, 0.686275, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.45395, 0)
+light_specular = 0.2
 light_bake_mode = 1
 light_cull_mask = 4294967287
 shadow_enabled = true
-shadow_opacity = 0.8
 shadow_blur = 2.0
-omni_range = 21.946
-omni_attenuation = 2.14355
+omni_range = 30.41
 
 [node name="LightEast" type="OmniLight3D" parent="Arena/Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 2, 0)
-light_color = Color(0.690196, 0.690196, 0.690196, 1)
-light_energy = 16.0
-light_specular = 0.01
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 5, 0)
+light_color = Color(0.870588, 0.831373, 0.819608, 1)
+light_specular = 0.025
+light_bake_mode = 0
 omni_range = 100.0
+omni_attenuation = 0.0457527
+omni_shadow_mode = 0
 
 [node name="LightWest" type="OmniLight3D" parent="Arena/Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 2, 0)
-light_color = Color(0.690196, 0.690196, 0.690196, 1)
-light_energy = 16.0
-light_specular = 0.01
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 5, 0)
+light_color = Color(0.870588, 0.831373, 0.819608, 1)
+light_specular = 0.025
+light_bake_mode = 0
 omni_range = 100.0
+omni_attenuation = 0.0457527
+omni_shadow_mode = 0
 
 [node name="LightSouth" type="OmniLight3D" parent="Arena/Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.1)
-light_color = Color(0.690196, 0.690196, 0.690196, 1)
-light_energy = 16.0
-light_specular = 0.01
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 1.1)
+light_color = Color(0.870588, 0.831373, 0.819608, 1)
+light_specular = 0.025
+light_bake_mode = 0
 omni_range = 100.0
+omni_attenuation = 0.0457527
+omni_shadow_mode = 0
 
 [node name="LightNorth" type="OmniLight3D" parent="Arena/Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -1.1)
-light_color = Color(0.690196, 0.690196, 0.690196, 1)
-light_energy = 16.0
-light_specular = 0.01
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -1.1)
+light_color = Color(0.870588, 0.831373, 0.819608, 1)
+light_specular = 0.025
+light_bake_mode = 0
 omni_range = 100.0
+omni_attenuation = 0.0457527
+omni_shadow_mode = 0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Arena/Lighting"]
 environment = SubResource("Environment_ij5tv")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Arena/Lighting"]
-transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
-light_energy = 0.25
-light_bake_mode = 1
-shadow_enabled = true
-directional_shadow_mode = 1
-directional_shadow_max_distance = 200.0
 
 [node name="PlayerSpawn" type="Marker3D" parent="Arena"]
 transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, 0)
@@ -417,58 +478,29 @@ shape = SubResource("CylinderShape3D_g0r1x")
 [node name="PointsOfInterest" type="Node3D" parent="."]
 script = SubResource("GDScript_cafe5")
 
-[node name="North" type="Node3D" parent="PointsOfInterest"]
+[node name="North" parent="PointsOfInterest" instance=ExtResource("15_ddofu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
 
-[node name="DebugMarker" parent="PointsOfInterest/North" instance=ExtResource("14_0yvl0")]
-visible = false
-modulate = Color(1, 0, 0, 1)
+[node name="Odd" parent="PointsOfInterest/North" instance=ExtResource("16_6qpyl")]
+transform = Transform3D(0.723196, 0, -0.690644, 0, 1, 0, 0.690644, 0, 0.723196, -7.50869, 0, 4.15267)
 
-[node name="Odd" type="Node3D" parent="PointsOfInterest/North"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.68998, 0, 3.61939)
+[node name="Even" parent="PointsOfInterest/North" instance=ExtResource("15_ddofu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.85339, 0, 6.71697)
 
-[node name="DebugMarker" parent="PointsOfInterest/North/Odd" instance=ExtResource("14_0yvl0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.488853, 0, 0.0755959)
-visible = false
-modulate = Color(1, 0, 0, 1)
+[node name="Safe" parent="PointsOfInterest/North" instance=ExtResource("15_5ktfg")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -11.6903, 9.53674e-07, 2.3004)
 
-[node name="Safe" type="Node3D" parent="PointsOfInterest/North"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7882, 9.53674e-07, 1.33184)
-
-[node name="DebugMarker" parent="PointsOfInterest/North/Safe" instance=ExtResource("14_0yvl0")]
-visible = false
-modulate = Color(1, 0, 0, 1)
-
-[node name="Even" type="Node3D" parent="PointsOfInterest/North"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2433, 0, 6.12829)
-
-[node name="DebugMarker" parent="PointsOfInterest/North/Even" instance=ExtResource("14_0yvl0")]
-visible = false
-modulate = Color(1, 0, 0, 1)
-
-[node name="South" type="Node3D" parent="PointsOfInterest"]
+[node name="South" parent="PointsOfInterest" instance=ExtResource("15_ddofu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11)
 
-[node name="DebugMarker" parent="PointsOfInterest/South" instance=ExtResource("14_0yvl0")]
-visible = false
+[node name="Odd" parent="PointsOfInterest/South" instance=ExtResource("16_6qpyl")]
+transform = Transform3D(-0.71358, 0, 0.700572, 0, 1, 0, -0.700572, 0, -0.71358, 7.49836, 0, -3.86009)
 
-[node name="Odd" type="Node3D" parent="PointsOfInterest/South"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.12158, 0, -3.48884)
+[node name="Even" parent="PointsOfInterest/South" instance=ExtResource("15_ddofu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.85306, 0, -6.44699)
 
-[node name="DebugMarker" parent="PointsOfInterest/South/Odd" instance=ExtResource("14_0yvl0")]
-visible = false
-
-[node name="Safe" type="Node3D" parent="PointsOfInterest/South"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6824, 9.53674e-07, -1.53853)
-
-[node name="DebugMarker" parent="PointsOfInterest/South/Safe" instance=ExtResource("14_0yvl0")]
-visible = false
-
-[node name="Even" type="Node3D" parent="PointsOfInterest/South"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.1559, 0, -5.92119)
-
-[node name="DebugMarker" parent="PointsOfInterest/South/Even" instance=ExtResource("14_0yvl0")]
-visible = false
+[node name="Safe" parent="PointsOfInterest/South" instance=ExtResource("15_5ktfg")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 11.6397, 9.53674e-07, -2.32188)
 
 [node name="ExplosionTimer" type="Timer" parent="PointsOfInterest"]
 wait_time = 2.2

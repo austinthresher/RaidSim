@@ -23,8 +23,10 @@ Util="*res://scripts/autoload/Util.gd"
 
 [display]
 
-window/size/viewport_width=1600
-window/size/viewport_height=1000
+window/size/viewport_width=1928
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=1000
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -37,7 +39,7 @@ version_control/autoload_on_startup=true
 
 timers/button_shortcut_feedback_highlight_time=0.15
 theme/custom="res://assets/resources/ui/UITheme.tres"
-theme/custom_font="res://assets/ui/font/unused/LT Amber Ext Medium.otf"
+theme/custom_font="res://assets/ui/font/LT Amber Ext Medium.otf"
 theme/default_font_multichannel_signed_distance_field=true
 theme/default_font_generate_mipmaps=true
 timers/tooltip_delay_sec=0.0

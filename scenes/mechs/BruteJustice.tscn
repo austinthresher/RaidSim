@@ -11,27 +11,27 @@ const Shockwave = preload(\"res://scenes/animations/Shockwave.tscn\")
 @onready var animation = $AnimationPlayer
 
 func _ready():
-	animation.play(\"Jump\")
+    animation.play(\"Jump\")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if position.y > 0:
-		position.y -= delta * 100
-		if position.y <= 0:
-			animation.play(\"Death\", 0.1, 2.0, true)
-			var s = Shockwave.instantiate()
-			s.radius = 15
-			add_child(s)
-			await get_tree().create_timer(0.05).timeout
-			animation.play(\"Dance\", 0.1)
-			var d = Death.instantiate()
-			d.effects.append(DieEffect.new())
-			d.global_position = Vector3.ZERO
-			d.radius = 25
-			add_child(d)
-			
-	else:
-		position.y = 0
+    if position.y > 0:
+        position.y -= delta * 100
+        if position.y <= 0:
+            animation.play(\"Death\", 0.1, 2.0, true)
+            var s = Shockwave.instantiate()
+            s.radius = 15
+            add_child(s)
+            await get_tree().create_timer(0.05).timeout
+            animation.play(\"Dance\", 0.1)
+            var d = Death.instantiate()
+            d.effects.append(DieEffect.new())
+            d.radius = 25
+            Scene.add(d)
+            d.global_position = Vector3.ZERO
+            
+    else:
+        position.y = 0
 "
 
 [node name="BruteJustice" instance=ExtResource("1_vv6t5")]

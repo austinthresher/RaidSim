@@ -1,12 +1,22 @@
-[gd_scene load_steps=3 format=3 uid="uid://bdc26xrbjkrh3"]
+[gd_scene load_steps=5 format=3 uid="uid://bdc26xrbjkrh3"]
 
 [ext_resource type="PackedScene" uid="uid://dhidb6qq42u1v" path="res://scenes/gameplay/Character.tscn" id="1_vjhsm"]
-[ext_resource type="Script" path="res://scripts/gameplay/BotController.gd" id="2_3e0m0"]
+[ext_resource type="Script" path="res://scripts/gameplay/BotLowLevelController.gd" id="2_3e0m0"]
+[ext_resource type="Script" path="res://scripts/gameplay/BotHighLevelController.gd" id="3_egnkl"]
+[ext_resource type="Script" path="res://scripts/gameplay/TEA_LC_Bot.gd" id="4_ewiy3"]
 
 [node name="NewBot" instance=ExtResource("1_vjhsm")]
 
 [node name="VisualEffects" parent="." index="1"]
 unique_name_in_owner = true
 
-[node name="BotController" type="Node3D" parent="." index="2"]
+[node name="BotLowLevelController" type="Node3D" parent="." index="2"]
+unique_name_in_owner = true
 script = ExtResource("2_3e0m0")
+
+[node name="BotHighLevelController" type="Node3D" parent="." index="4"]
+unique_name_in_owner = true
+script = ExtResource("3_egnkl")
+
+[node name="TEA_LC_Bot" type="Node3D" parent="." index="5"]
+script = ExtResource("4_ewiy3")

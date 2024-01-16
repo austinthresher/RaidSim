@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cib41im6ejh00" path="res://assets/ui/hud/partylist.png" id="1_s521m"]
 [ext_resource type="FontFile" uid="uid://ds6xcv7xmbfj3" path="res://assets/ui/font/partylist.ttf" id="2_l8l6w"]
 [ext_resource type="FontFile" uid="uid://b4dq64mlwkkkj" path="res://assets/ui/font/Roboto-BoldCondensed.ttf" id="4_lj5uk"]
-[ext_resource type="FontFile" uid="uid://5g1c13lfykh3" path="res://assets/ui/font/BabelSans.ttf" id="5_hm1kd"]
+[ext_resource type="FontVariation" uid="uid://qd2gsai60xct" path="res://assets/resources/ui/NameFont.tres" id="5_8s47m"]
 
 [sub_resource type="GDScript" id="GDScript_alttt"]
 resource_name = "PartyEntry"
@@ -27,42 +27,46 @@ const status_entry = preload(\"res://scenes/ui/StatusEntry.tscn\")
 var character : Character	
 
 func _ready():
-	for _i in range(MAX_STATUSES):
-		var se = status_entry.instantiate()
-		se.visible = false
-		%Statuses.add_child(se)
+    for _i in range(MAX_STATUSES):
+        var se = status_entry.instantiate()
+        se.visible = false
+        %Statuses.add_child(se)
 
 func setup_character(c : Character, num : int):
-	if c.job in [Character.Job.T1, Character.Job.T2]: 
-		role.texture = role_tank
-	elif c.job in [Character.Job.H1, Character.Job.H2]: 
-		role.texture = role_healer
-	elif c.job in [Character.Job.M1, Character.Job.M2]: 
-		role.texture = role_melee
-	elif c.job in [Character.Job.R1, Character.Job.R2]:
-		role.texture = role_ranged
-	number.text = str(num)
-	player_name.text = str(c.name)
-	character = c
-	character.died.connect(on_death)
+    if c.job in [Character.Job.T1, Character.Job.T2]: 
+        role.texture = role_tank
+    elif c.job in [Character.Job.H1, Character.Job.H2]: 
+        role.texture = role_healer
+    elif c.job in [Character.Job.M1, Character.Job.M2]: 
+        role.texture = role_melee
+    elif c.job in [Character.Job.R1, Character.Job.R2]:
+        role.texture = role_ranged
+    number.text = str(num)
+    player_name.text = str(c.name)
+    character = c
+    character.died.connect(on_death)
 
 func on_death():
-	health_bar.value = 0
-	player_name.label_settings.font_color = Color.DARK_GRAY
-	player_name.label_settings.outline_color = Color.WEB_GRAY.darkened(1.0)
-	player_level.label_settings.font_color = Color.DARK_GRAY
-	player_level.label_settings.outline_color = Color.WEB_GRAY.darkened(1.0)
+    health_bar.value = 0
+    player_name.label_settings.font_color = Color.DARK_GRAY
+    player_name.label_settings.outline_color = Color.WEB_GRAY.darkened(1.0)
+    player_level.label_settings.font_color = Color.DARK_GRAY
+    player_level.label_settings.outline_color = Color.WEB_GRAY.darkened(1.0)
 
 func _physics_process(_delta):
-	if character == null: return
-	var count = character.statuses.size()
-	var statuses = %Statuses.get_children()
-	# TODO: Debuffs first
-	for i in range(MAX_STATUSES):
-		if i >= count:
-			statuses[i].visible = false
-		else:
-			statuses[i].update(character.statuses[i])
+    if character == null: return
+    var statuses = %Statuses.get_children()
+    # TODO: Debuffs first
+    var idx : int = 0
+    for s in character.statuses:
+        if s.status.hidden: continue
+        statuses[idx].update(s)
+        idx += 1
+        if idx >= MAX_STATUSES:
+            break
+    while idx < MAX_STATUSES:
+        statuses[idx].visible = false
+        idx += 1
 "
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b3v1o"]
@@ -85,7 +89,7 @@ shadow_color = Color(0, 0, 0, 0.780392)
 
 [sub_resource type="LabelSettings" id="LabelSettings_kob2d"]
 resource_local_to_scene = true
-font = ExtResource("5_hm1kd")
+font = ExtResource("5_8s47m")
 font_size = 44
 font_color = Color(0.909804, 1, 1, 1)
 outline_size = 5
@@ -136,7 +140,7 @@ layout_mode = 2
 theme_override_constants/margin_left = -16
 theme_override_constants/margin_top = 3
 theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 2
+theme_override_constants/margin_bottom = 4
 
 [node name="GridContainer" type="GridContainer" parent="PlayerPanel/MarginContainer"]
 layout_mode = 2
@@ -152,9 +156,9 @@ theme_override_constants/margin_bottom = 4
 
 [node name="Role" type="TextureRect" parent="PlayerPanel/MarginContainer/GridContainer/RoleMargin"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 texture = ExtResource("1_1rp8j")
-stretch_mode = 5
 
 [node name="MarginContainer" type="MarginContainer" parent="PlayerPanel/MarginContainer/GridContainer"]
 layout_mode = 2
@@ -205,7 +209,7 @@ show_percentage = false
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 2
-theme_override_constants/margin_top = 8
+theme_override_constants/margin_top = 2
 theme_override_constants/margin_bottom = 0
 
 [node name="Statuses" type="HBoxContainer" parent="MarginContainer"]

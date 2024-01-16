@@ -11,7 +11,7 @@ script/source = "extends Node
 
 
 func _on_timeline_event_event(event_name):
-	print(\"event: \", event_name)
+    print(\"event: \", event_name)
 "
 
 [node name="TimelineTest" type="Node"]

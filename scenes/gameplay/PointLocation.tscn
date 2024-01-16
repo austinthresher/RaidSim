@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://cpvcrhyu0il41"]
+
+[ext_resource type="Script" path="res://scripts/misc/DebugVisibility.gd" id="1_fvgyq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2ru4o"]
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+albedo_color = Color(0, 1, 0, 1)
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_51iai"]
+material = SubResource("StandardMaterial3D_2ru4o")
+radius = 0.1
+height = 0.2
+radial_segments = 8
+rings = 4
+
+[node name="PointLocation" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("SphereMesh_51iai")
+script = ExtResource("1_fvgyq")

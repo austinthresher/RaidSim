@@ -1,0 +1,7 @@
+[gd_resource type="FontVariation" load_steps=2 format=3 uid="uid://cltbwny8t3nbt"]
+
+[ext_resource type="FontFile" uid="uid://dl53bddh1sydg" path="res://assets/ui/font/Raleway-Regular.ttf" id="1_k6bxj"]
+
+[resource]
+base_font = ExtResource("1_k6bxj")
+spacing_glyph = 1
