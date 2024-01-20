@@ -7,6 +7,7 @@ var bot_spectate_mode : bool = false
 var randomize : bool = false
 var player_role : XIV.Role = XIV.Role.MELEE
 var player_group : XIV.Group = XIV.Group.G1
+var selected_mech : int = 0
 
 func add(n : Node) -> Node:
     # Autoloads are always before the Scene root, so the Scene root is last

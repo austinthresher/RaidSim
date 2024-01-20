@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_r8jvv"]
 [ext_resource type="Texture2D" uid="uid://5aymqb51kwuj" path="res://assets/textures/tea-ap.png" id="3_jbcbm"]
 [ext_resource type="Script" path="res://scripts/components/Rotate3D.gd" id="4_rxl61"]
-[ext_resource type="PackedScene" uid="uid://d07dibyup7hl1" path="res://scenes/tea/gear.tscn" id="5_8f4n1"]
+[ext_resource type="PackedScene" uid="uid://d07dibyup7hl1" path="res://scenes/tea/animations/Gear.tscn" id="5_8f4n1"]
 [ext_resource type="Texture2D" uid="uid://cs5voaiulxbyv" path="res://assets/textures/deathwall.png" id="6_1bw00"]
 [ext_resource type="PackedScene" uid="uid://bmt28ycby31p8" path="res://scenes/common/waymarks/Waymark1.tscn" id="7_ysgts"]
 [ext_resource type="PackedScene" uid="uid://bufm2p78utsih" path="res://scenes/common/waymarks/Waymark2.tscn" id="8_fhken"]

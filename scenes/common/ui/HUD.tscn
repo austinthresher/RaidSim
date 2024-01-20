@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://ru7po2mvcwh6"]
+[gd_scene load_steps=28 format=3 uid="uid://ru7po2mvcwh6"]
 
 [ext_resource type="PackedScene" uid="uid://bokkeve2hoeds" path="res://scenes/common/ui/PartyEntry.tscn" id="1_bldbm"]
 [ext_resource type="FontFile" uid="uid://bq8da32fvhf22" path="res://assets/ui/font/LT Amber Ext Medium.otf" id="1_cen7y"]
@@ -89,6 +89,26 @@ func _on_item_selected(index):
         Scene.randomize = false
         Scene.player_role = XIV.Role.values()[int(index/2)]
         Scene.player_group = XIV.Group.values()[index % 2]
+"
+
+[sub_resource type="GDScript" id="GDScript_x06vm"]
+resource_name = "MechSelect"
+script/source = "extends OptionButton
+
+var mechs : Array[Array] = [
+    [\"TEA - Limit Cut\", \"res://scenes/TEA_LimitCut.tscn\"],
+    [\"TEA - Time Stop\", \"res://scenes/TEA_TimeStop.tscn\"],
+]
+
+func _ready():
+    for m in mechs:
+        add_item(m[0])
+    selected = Scene.selected_mech
+
+
+func _on_item_selected(index):
+    Scene.selected_mech = index
+    get_tree().change_scene_to_file(mechs[index][1])
 "
 
 [sub_resource type="GDScript" id="GDScript_vnlen"]
@@ -273,13 +293,16 @@ shadow_color = Color(0, 0, 0, 0.929412)
 layer = 2
 script = SubResource("GDScript_qsolp")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 121.0
 offset_bottom = 104.0
 
-[node name="RestartButton" type="Button" parent="VBoxContainer"]
+[node name="QuickMenu" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="HBoxContainer/QuickMenu"]
 layout_mode = 2
 tooltip_text = "Restart the current mechanic"
 focus_mode = 0
@@ -288,7 +311,7 @@ theme_override_font_sizes/font_size = 24
 text = "Restart"
 script = SubResource("GDScript_akmr0")
 
-[node name="WatchBot" type="Button" parent="VBoxContainer"]
+[node name="WatchBot" type="Button" parent="HBoxContainer/QuickMenu"]
 layout_mode = 2
 tooltip_text = "Watch a bot do the mechanic. Click Restart to go back to normal control."
 focus_mode = 0
@@ -297,7 +320,17 @@ theme_override_font_sizes/font_size = 24
 text = "Spectate"
 script = SubResource("GDScript_2wgtj")
 
-[node name="RoleSelect" type="OptionButton" parent="VBoxContainer"]
+[node name="MenuButton" type="Button" parent="HBoxContainer/QuickMenu"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "Menu
+"
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/QuickMenu"]
+layout_mode = 2
+
+[node name="RoleSelect" type="OptionButton" parent="HBoxContainer/QuickMenu"]
 layout_mode = 2
 tooltip_text = "Select the role you would like to be."
 focus_mode = 0
@@ -321,9 +354,19 @@ popup/item_6/text = "Ranged 1"
 popup/item_6/id = 6
 popup/item_7/text = "Ranged 2"
 popup/item_7/id = 7
-popup/item_8/text = "Random"
+popup/item_8/text = "Random Role"
 popup/item_8/id = 8
 script = SubResource("GDScript_52e8f")
+
+[node name="MechSelect" type="OptionButton" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Select the role you would like to be."
+focus_mode = 0
+theme = ExtResource("2_e01ax")
+theme_override_font_sizes/font_size = 24
+allow_reselect = true
+script = SubResource("GDScript_x06vm")
 
 [node name="DebugButton" type="Button" parent="."]
 visible = false
@@ -599,9 +642,10 @@ layout_mode = 2
 text = "This is a line in the text log"
 label_settings = SubResource("LabelSettings_j2msd")
 
-[connection signal="pressed" from="VBoxContainer/RestartButton" to="VBoxContainer/RestartButton" method="_on_pressed"]
-[connection signal="pressed" from="VBoxContainer/WatchBot" to="VBoxContainer/WatchBot" method="_on_pressed"]
-[connection signal="item_selected" from="VBoxContainer/RoleSelect" to="VBoxContainer/RoleSelect" method="_on_item_selected"]
+[connection signal="pressed" from="HBoxContainer/QuickMenu/RestartButton" to="HBoxContainer/QuickMenu/RestartButton" method="_on_pressed"]
+[connection signal="pressed" from="HBoxContainer/QuickMenu/WatchBot" to="HBoxContainer/QuickMenu/WatchBot" method="_on_pressed"]
+[connection signal="item_selected" from="HBoxContainer/QuickMenu/RoleSelect" to="HBoxContainer/QuickMenu/RoleSelect" method="_on_item_selected"]
+[connection signal="item_selected" from="HBoxContainer/MechSelect" to="HBoxContainer/MechSelect" method="_on_item_selected"]
 [connection signal="pressed" from="DebugButton" to="DebugButton" method="_on_pressed"]
 [connection signal="pressed" from="HotbarAnchor/Hotbar/Sprint" to="HotbarAnchor/Hotbar" method="_on_sprint_pressed"]
 [connection signal="pressed" from="HotbarAnchor/Hotbar/ArmsLength" to="HotbarAnchor/Hotbar" method="_on_arms_length_pressed"]
