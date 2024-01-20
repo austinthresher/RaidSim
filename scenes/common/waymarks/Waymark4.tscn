@@ -1,0 +1,81 @@
+[gd_scene load_steps=10 format=3 uid="uid://dc5h1rwd0idcc"]
+
+[ext_resource type="PackedScene" uid="uid://dvspltv7fpm5q" path="res://scenes/common/waymarks/SquareWaymark.tscn" id="1_4fnm0"]
+[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/textures/square.png" id="2_7gi10"]
+[ext_resource type="Texture2D" uid="uid://c74jnadoira0m" path="res://assets/textures/square_border.png" id="3_u537q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vtbtb"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("2_7gi10")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u3nd6"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+albedo_texture = ExtResource("3_u537q")
+metallic_specular = 0.0
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7b8f0"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+albedo_texture = ExtResource("3_u537q")
+metallic_specular = 0.0
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvoac"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+albedo_texture = ExtResource("3_u537q")
+metallic_specular = 0.0
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ds756"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+albedo_texture = ExtResource("3_u537q")
+metallic_specular = 0.0
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vgtc7"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+albedo_texture = ExtResource("3_u537q")
+metallic_specular = 0.0
+disable_receive_shadows = true
+
+[node name="Waymark4" instance=ExtResource("1_4fnm0")]
+letter = "4"
+color = Color(0.631373, 0.435294, 1, 1)
+
+[node name="Base" parent="." index="0"]
+material_override = SubResource("StandardMaterial3D_vtbtb")
+
+[node name="Square1" parent="." index="1"]
+material_override = SubResource("StandardMaterial3D_u3nd6")
+
+[node name="Square2" parent="." index="2"]
+material_override = SubResource("StandardMaterial3D_7b8f0")
+
+[node name="Square3" parent="." index="3"]
+material_override = SubResource("StandardMaterial3D_uvoac")
+
+[node name="Square4" parent="." index="4"]
+material_override = SubResource("StandardMaterial3D_ds756")
+
+[node name="Square5" parent="." index="5"]
+material_override = SubResource("StandardMaterial3D_vgtc7")
+
+[node name="Label" parent="." index="6"]
+text = "4"

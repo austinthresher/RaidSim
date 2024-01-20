@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://f4k07xaatct3"]
+
+[ext_resource type="PackedScene" uid="uid://c4t3c7wpemij2" path="res://scenes/common/waymarks/RoundWaymark.tscn" id="1_l8gpc"]
+
+[node name="WaymarkD" instance=ExtResource("1_l8gpc")]
+letter = "D"
+color = Color(0.631373, 0.435294, 1, 1)
+
+[node name="Label" parent="." index="3"]
+text = "D"

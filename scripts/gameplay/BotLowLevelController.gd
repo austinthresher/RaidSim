@@ -10,7 +10,7 @@ const smooth_dist : float = 1.0
 const speed_scale : float = 1.0 / 60.0
 
 var close_enough : float:
-    get: return max(speed_scale * bot.speed * 3, bot.velocity.length() * 3)
+    get: return max(speed_scale * bot.get_speed() * 3, bot.velocity.length() * 3)
 
 func _direct_move(dest : Vector3):
     var dir = -global_transform.looking_at(dest).basis.z
@@ -63,12 +63,12 @@ func behavior_move_and_face(target : Transform3D):
 
 func behavior_follow_node(what : Node3D):
     if what is RoundLocation:
-        behavior_move_absolute(what.global_position + what.slots[bot.job])
+        behavior_move_absolute(what.global_position + what.slots[bot.thmr_prio])
     elif what is DirectionalLocation:
         behavior_move_and_face(what.global_transform)
     else:
         behavior_move_absolute(what.global_position)
- 
+
 func _physics_process(_delta):
     bot.move(move_dir)
 

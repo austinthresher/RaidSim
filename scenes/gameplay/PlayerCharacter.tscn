@@ -5,8 +5,5 @@
 
 [node name="PlayerCharacter" instance=ExtResource("1_i8wn5")]
 
-[node name="VisualEffects" parent="." index="1"]
-unique_name_in_owner = true
-
 [node name="CameraPivot" parent="." index="2" instance=ExtResource("2_p57mw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

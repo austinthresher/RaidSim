@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Sim"
-run/main_scene="res://scenes/Sim.tscn"
+run/main_scene="res://scenes/TEA_TimeStop.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
 config/icon="res://assets/textures/icon.svg"
 
@@ -19,7 +19,7 @@ config/icon="res://assets/textures/icon.svg"
 
 Scene="*res://scripts/autoload/Scene.gd"
 Events="*res://scripts/autoload/Events.gd"
-Util="*res://scripts/autoload/Util.gd"
+Xiv="*res://scripts/autoload/XIV.gd"
 
 [display]
 
@@ -38,7 +38,7 @@ version_control/autoload_on_startup=true
 [gui]
 
 timers/button_shortcut_feedback_highlight_time=0.15
-theme/custom="res://assets/resources/ui/UITheme.tres"
+theme/custom="res://assets/ui/UITheme.tres"
 theme/custom_font="res://assets/ui/font/LT Amber Ext Medium.otf"
 theme/default_font_multichannel_signed_distance_field=true
 theme/default_font_generate_mipmaps=true

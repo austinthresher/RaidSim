@@ -1,0 +1,23 @@
+## Misc constants / types / etc related to the sim
+class_name XIV extends Node
+
+const JOB_MODELS : Array[PackedScene] = [
+    preload("res://scenes/common/jobs/JobWAR.tscn"),
+    preload("res://scenes/common/jobs/JobDRK.tscn"),
+    preload("res://scenes/common/jobs/JobAST.tscn"),
+    preload("res://scenes/common/jobs/JobSGE.tscn"),
+    preload("res://scenes/common/jobs/JobMNK.tscn"),
+    preload("res://scenes/common/jobs/JobNIN.tscn"),
+    preload("res://scenes/common/jobs/JobMCH.tscn"),
+    preload("res://scenes/common/jobs/JobBLM.tscn"),
+]
+
+enum Group { G1, G2 }
+enum Role { TANK, HEALER, MELEE, RANGED, ENEMY }
+const ROLE_GROUPS : Array[Array] = [
+    ["tank", "support", "melee"],
+    ["healer", "support", "ranged"],
+    ["melee", "dps"],
+    ["ranged", "dps"]
+]
+const THMR_PRIO : Array[Array] = [ [0, 1], [2, 3], [4, 5], [6, 7] ]

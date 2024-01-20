@@ -7,16 +7,13 @@
 
 [node name="NewBot" instance=ExtResource("1_vjhsm")]
 
-[node name="VisualEffects" parent="." index="1"]
-unique_name_in_owner = true
-
 [node name="BotLowLevelController" type="Node3D" parent="." index="2"]
 unique_name_in_owner = true
 script = ExtResource("2_3e0m0")
 
-[node name="BotHighLevelController" type="Node3D" parent="." index="4"]
+[node name="BotHighLevelController" type="Node3D" parent="." index="3"]
 unique_name_in_owner = true
 script = ExtResource("3_egnkl")
 
-[node name="TEA_LC_Bot" type="Node3D" parent="." index="5"]
+[node name="TEA_LC_Bot" type="Node3D" parent="." index="4"]
 script = ExtResource("4_ewiy3")

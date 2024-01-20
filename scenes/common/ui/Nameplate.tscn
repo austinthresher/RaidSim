@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cnaymn5uxcs2d"]
+
+[ext_resource type="FontVariation" uid="uid://qd2gsai60xct" path="res://assets/ui/NameFont.tres" id="1_fax35"]
+[ext_resource type="Script" path="res://scripts/misc/Nameplate.gd" id="2_qdp8b"]
+
+[node name="Nameplate" type="Label3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+billboard = 1
+no_depth_test = true
+render_priority = 10
+outline_render_priority = 9
+modulate = Color(0.615686, 1, 0.529412, 1)
+outline_modulate = Color(0.0627451, 0.160784, 0.0901961, 1)
+text = "Nameplate"
+font = ExtResource("1_fax35")
+font_size = 64
+script = ExtResource("2_qdp8b")

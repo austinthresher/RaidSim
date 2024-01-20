@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwyjsms5aex6u"]
+
+[ext_resource type="PackedScene" uid="uid://di7d8hpye7eui" path="res://scenes/common/effects/limitcut/RedLimitDot.tscn" id="1_i8fu1"]
+
+[node name="Limit4" type="Node3D"]
+
+[node name="RedLimitDot" parent="." instance=ExtResource("1_i8fu1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152089, 0.120644, 0)
+
+[node name="RedLimitDot2" parent="." instance=ExtResource("1_i8fu1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.150011, 0.120644, 0)
+
+[node name="RedLimitDot3" parent="." instance=ExtResource("1_i8fu1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.150011, -0.120414, 0)
+
+[node name="RedLimitDot4" parent="." instance=ExtResource("1_i8fu1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.149692, -0.120414, 0)

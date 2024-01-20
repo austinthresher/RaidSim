@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bdssubi11blsp"]
+
+[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/textures/square.png" id="1_8n1do"]
+
+[resource]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("1_8n1do")
+uv1_scale = Vector3(2, 2, 2)
+disable_receive_shadows = true

@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://d07dibyup7hl1"]
+
+[ext_resource type="PackedScene" uid="uid://dytew0pj3gbfv" path="res://assets/models/tea/gear.gltf" id="1_2p2bg"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6kxjb"]
+noise_type = 2
+frequency = 0.0216
+fractal_type = 2
+cellular_return_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6f21f"]
+in_3d_space = true
+seamless = true
+as_normal_map = true
+noise = SubResource("FastNoiseLite_6kxjb")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ptiij"]
+albedo_color = Color(0.415686, 0.419608, 0.380392, 1)
+metallic = 1.0
+metallic_specular = 1.0
+normal_texture = SubResource("NoiseTexture2D_6f21f")
+
+[node name="Gear" instance=ExtResource("1_2p2bg")]
+
+[node name="Cylinder" parent="." index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_ptiij")
