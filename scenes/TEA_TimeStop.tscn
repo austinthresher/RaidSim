@@ -1,11 +1,11 @@
-[gd_scene load_steps=42 format=3 uid="uid://ch638csfmu1fp"]
+[gd_scene load_steps=43 format=3 uid="uid://ch638csfmu1fp"]
 
 [ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_7r83d"]
 [ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_r8jvv"]
 [ext_resource type="Texture2D" uid="uid://5aymqb51kwuj" path="res://assets/textures/tea-ap.png" id="3_jbcbm"]
 [ext_resource type="Script" path="res://scripts/components/Rotate3D.gd" id="4_rxl61"]
 [ext_resource type="PackedScene" uid="uid://d07dibyup7hl1" path="res://scenes/tea/animations/Gear.tscn" id="5_8f4n1"]
-[ext_resource type="Texture2D" uid="uid://cs5voaiulxbyv" path="res://assets/textures/deathwall.png" id="6_1bw00"]
+[ext_resource type="Material" uid="uid://dem00ma5inf3p" path="res://scenes/tea/assets/death_wall.tres" id="6_eoeaa"]
 [ext_resource type="PackedScene" uid="uid://bmt28ycby31p8" path="res://scenes/common/waymarks/Waymark1.tscn" id="7_ysgts"]
 [ext_resource type="PackedScene" uid="uid://bufm2p78utsih" path="res://scenes/common/waymarks/Waymark2.tscn" id="8_fhken"]
 [ext_resource type="PackedScene" uid="uid://dcdb8r0l5kse" path="res://scenes/common/waymarks/Waymark3.tscn" id="9_1uibw"]
@@ -18,6 +18,9 @@
 [ext_resource type="PackedScene" uid="uid://cpvcrhyu0il41" path="res://scenes/gameplay/PointLocation.tscn" id="16_773gu"]
 [ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/DirectionalLocation.tscn" id="17_kb41s"]
 [ext_resource type="PackedScene" uid="uid://chx0tnciyplgo" path="res://scenes/gameplay/RoundLocation.tscn" id="18_hw2op"]
+[ext_resource type="PackedScene" uid="uid://iumfatlntg2e" path="res://scenes/tea/BruteJustice.tscn" id="19_hjsx0"]
+[ext_resource type="PackedScene" uid="uid://dc6wcgw8hgbw8" path="res://scenes/tea/CruiseChaserLC.tscn" id="20_e3xoe"]
+[ext_resource type="PackedScene" uid="uid://ciynkn8kh4cet" path="res://scenes/tea/AlexPrime.tscn" id="21_rxwue"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vcmyr"]
 sky_top_color = Color(0.721569, 0.717647, 0.592157, 1)
@@ -132,37 +135,6 @@ material = SubResource("StandardMaterial3D_3u333")
 inner_radius = 1.0
 outer_radius = 1.25
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k6mmw"]
-render_priority = 1
-transparency = 1
-cull_mode = 2
-albedo_texture = ExtResource("6_1bw00")
-emission_enabled = true
-emission = Color(0.643137, 0.101961, 0.835294, 1)
-uv1_scale = Vector3(100, 1, 1)
-grow_amount = -0.001
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8ew3"]
-next_pass = SubResource("StandardMaterial3D_k6mmw")
-transparency = 1
-blend_mode = 1
-cull_mode = 2
-specular_mode = 2
-disable_fog = true
-albedo_texture = ExtResource("6_1bw00")
-metallic_specular = 1.0
-roughness = 0.34
-emission = Color(0.709804, 0.00392157, 1, 1)
-emission_energy_multiplier = 0.0
-emission_on_uv2 = true
-backlight_enabled = true
-backlight = Color(1, 1, 1, 1)
-backlight_texture = ExtResource("6_1bw00")
-refraction_scale = -0.17
-uv1_scale = Vector3(100, 2, 1)
-uv1_offset = Vector3(0, 1, 0)
-disable_receive_shadows = true
-
 [sub_resource type="CylinderMesh" id="CylinderMesh_x3pr3"]
 flip_faces = true
 top_radius = 1.001
@@ -198,7 +170,7 @@ radius = 16.0
 resource_name = "Rotation"
 script/source = "extends Node3D
 
-@onready var Explosion = preload(\"res://scenes/tea/mechs/LimitCutExplosion.tscn\")
+@onready var Explosion = preload(\"res://scenes/tea/LimitCutExplosion.tscn\")
 
 @onready var North : Node3D = $North
 @onready var South : Node3D = $South
@@ -237,54 +209,13 @@ unique_name_in_owner = true
 [node name="Arena" type="Node3D" parent="."]
 transform = Transform3D(16, 0, 0, 0, 1, 0, 0, 0, 16, 0, 0, 0)
 
-[node name="Lighting" type="Node3D" parent="Arena"]
-
-[node name="LightAbove" type="OmniLight3D" parent="Arena/Lighting"]
-transform = Transform3D(0.0625, 0, 0, 0, 1, 0, 0, 0, 0.0625, 0, -0.382357, 0)
-light_specular = 0.2
-light_bake_mode = 1
-light_cull_mask = 4294967287
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Arena"]
+transform = Transform3D(0.0624786, -0.00116905, 0.0249276, 0, 0.162135, 0.262299, -0.00163606, -0.0446441, 0.951946, 0, 0, 0)
+light_color = Color(0.94902, 0.945098, 0.945098, 1)
+light_energy = 0.35
 shadow_enabled = true
-shadow_blur = 2.0
-omni_range = 30.41
 
-[node name="LightEast" type="OmniLight3D" parent="Arena/Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 5, 0)
-light_color = Color(0.870588, 0.831373, 0.819608, 1)
-light_specular = 0.025
-light_bake_mode = 0
-omni_range = 100.0
-omni_attenuation = 0.0457527
-omni_shadow_mode = 0
-
-[node name="LightWest" type="OmniLight3D" parent="Arena/Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 5, 0)
-light_color = Color(0.870588, 0.831373, 0.819608, 1)
-light_specular = 0.025
-light_bake_mode = 0
-omni_range = 100.0
-omni_attenuation = 0.0457527
-omni_shadow_mode = 0
-
-[node name="LightSouth" type="OmniLight3D" parent="Arena/Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 1.1)
-light_color = Color(0.870588, 0.831373, 0.819608, 1)
-light_specular = 0.025
-light_bake_mode = 0
-omni_range = 100.0
-omni_attenuation = 0.0457527
-omni_shadow_mode = 0
-
-[node name="LightNorth" type="OmniLight3D" parent="Arena/Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -1.1)
-light_color = Color(0.870588, 0.831373, 0.819608, 1)
-light_specular = 0.025
-light_bake_mode = 0
-omni_range = 100.0
-omni_attenuation = 0.0457527
-omni_shadow_mode = 0
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Arena/Lighting"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Arena"]
 environment = SubResource("Environment_ij5tv")
 
 [node name="PlayerSpawn" type="Marker3D" parent="Arena"]
@@ -292,7 +223,7 @@ transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, 0)
 gizmo_extents = 2.0
 
 [node name="ArenaMesh" type="MeshInstance3D" parent="Arena"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -0.05, 0)
 material_override = SubResource("StandardMaterial3D_sw5wj")
 mesh = SubResource("CylinderMesh_gmcc7")
 skeleton = NodePath("../..")
@@ -357,7 +288,7 @@ mesh = SubResource("TorusMesh_2txlt")
 
 [node name="DeathWallMesh" type="MeshInstance3D" parent="Arena"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-material_override = SubResource("StandardMaterial3D_t8ew3")
+material_override = ExtResource("6_eoeaa")
 transparency = 0.5
 cast_shadow = 0
 gi_mode = 0
@@ -427,6 +358,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.85306, 0, -6.44699)
 
 [node name="Safe" parent="PointsOfInterest/South" instance=ExtResource("18_hw2op")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 11.6397, 9.53674e-07, -2.32188)
+
+[node name="BruteJustice" parent="." instance=ExtResource("19_hjsx0")]
+transform = Transform3D(-2.5, 0, -2.62268e-07, 0, 3.5, 0, 2.18557e-07, 0, -3, 5.25, 0, 0)
+start_animation = "Idle"
+
+[node name="CruiseChaserLC" parent="." instance=ExtResource("20_e3xoe")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -5.25, 0, 0)
+
+[node name="AlexPrime" parent="." instance=ExtResource("21_rxwue")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -11.99)
 
 [connection signal="fade_and_restart" from="Director" to="ScreenFade" method="_on_fade_and_restart"]
 [connection signal="area_exited" from="DeathWall" to="DeathWall" method="_on_area_exited"]

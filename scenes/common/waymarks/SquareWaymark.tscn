@@ -30,7 +30,7 @@ func _ready():
     edges.get_active_material(0).set_albedo(Color(color, 0.25))
     label.text = letter
     label.modulate = color
-    label.outline_modulate = Color(color.lightened(0.5), 0.5)
+    label.outline_modulate = color.lightened(0.5)
     var y = 0
     for s in [s1, s2, s3, s4, s5]:
         s.position.y = y
@@ -73,53 +73,74 @@ rings = 1
 cap_top = false
 cap_bottom = false
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cb555"]
-resource_local_to_scene = true
-transparency = 1
-cull_mode = 2
-depth_draw_mode = 1
-albedo_texture = ExtResource("2_6nfs6")
-metallic_specular = 0.0
-disable_receive_shadows = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8oc26"]
-resource_local_to_scene = true
-transparency = 1
-cull_mode = 2
-depth_draw_mode = 1
-albedo_texture = ExtResource("2_6nfs6")
-metallic_specular = 0.0
-disable_receive_shadows = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xy3g6"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_05imv"]
 resource_local_to_scene = true
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
 albedo_texture = ExtResource("2_6nfs6")
-metallic_specular = 0.0
 disable_receive_shadows = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l4yab"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kk7a2"]
 resource_local_to_scene = true
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
 albedo_texture = ExtResource("2_6nfs6")
-metallic_specular = 0.0
 disable_receive_shadows = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_70s8e"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0c1lp"]
 resource_local_to_scene = true
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
 albedo_texture = ExtResource("2_6nfs6")
-metallic_specular = 0.0
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k4j0b"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
+albedo_texture = ExtResource("2_6nfs6")
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7hfca"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
+albedo_texture = ExtResource("2_6nfs6")
 disable_receive_shadows = true
 
 [node name="SquareWaymark" type="Node3D"]
 script = SubResource("GDScript_dk6ng")
+color = Color(0.937255, 0.305882, 0.27451, 1)
 
 [node name="Base" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
@@ -133,35 +154,34 @@ material_override = SubResource("StandardMaterial3D_12a3x")
 mesh = SubResource("CylinderMesh_w0cxt")
 
 [node name="Square1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-material_override = SubResource("StandardMaterial3D_cb555")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.359912, 0)
+material_override = SubResource("StandardMaterial3D_05imv")
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_ug5h6")
 
 [node name="Square2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-material_override = SubResource("StandardMaterial3D_8oc26")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.722455, 0)
+material_override = SubResource("StandardMaterial3D_kk7a2")
 mesh = SubResource("PlaneMesh_ug5h6")
 
 [node name="Square3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-material_override = SubResource("StandardMaterial3D_xy3g6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05201, 0)
+material_override = SubResource("StandardMaterial3D_0c1lp")
 mesh = SubResource("PlaneMesh_ug5h6")
 
 [node name="Square4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-material_override = SubResource("StandardMaterial3D_l4yab")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38837, 0)
+material_override = SubResource("StandardMaterial3D_k4j0b")
 mesh = SubResource("PlaneMesh_ug5h6")
 
 [node name="Square5" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-material_override = SubResource("StandardMaterial3D_70s8e")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.73655, 0)
+material_override = SubResource("StandardMaterial3D_7hfca")
 mesh = SubResource("PlaneMesh_ug5h6")
 
 [node name="Label" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
 billboard = 2
-alpha_antialiasing_mode = 1
 text = "*"
 font = ExtResource("3_04rci")
 font_size = 256

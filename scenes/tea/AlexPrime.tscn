@@ -1,0 +1,764 @@
+[gd_scene load_steps=14 format=3 uid="uid://ciynkn8kh4cet"]
+
+[ext_resource type="Material" uid="uid://d3nibwbbkw5gm" path="res://scenes/tea/assets/prime_green.tres" id="1_8sqgw"]
+[ext_resource type="Material" uid="uid://busy108b0vfwh" path="res://scenes/tea/assets/prime_metal.tres" id="2_vu27w"]
+
+[sub_resource type="GDScript" id="GDScript_ddpgm"]
+script/source = "extends Node3D
+
+func _ready():
+    $AnimationPlayer.play(\"Idle\")
+"
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_537tw"]
+top_radius = 1.0
+bottom_radius = 2.0
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6e8h1"]
+top_radius = 1.5
+bottom_radius = 1.0
+height = 2.5
+radial_segments = 8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ylap1"]
+radius = 0.75
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_48pb4"]
+bottom_radius = 0.75
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5hmw1"]
+bottom_radius = 0.3
+height = 1.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_omt7t"]
+top_radius = 0.75
+bottom_radius = 0.3
+height = 1.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_vfxys"]
+radius = 1.25
+height = 2.0
+radial_segments = 8
+rings = 8
+
+[sub_resource type="Animation" id="Animation_h0ifn"]
+resource_name = "Idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LowerBody:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.168198, 0, 0), Vector3(-0.201202, 0, 0), Vector3(-0.168198, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LowerBody:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.582964, 2.45757), Vector3(0, 0.582964, 2.45757), Vector3(0, 0.582964, 2.45757)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LowerBody/UpperBody:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.69747, -0.404806), Vector3(0, 1.69747, -0.404806), Vector3(0, 1.69747, -0.404806)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LowerBody/UpperBody:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.414847, 0, 0), Vector3(-0.33252, 0, 0), Vector3(-0.414847, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LowerBody/UpperBody/Head:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.0273493, 0, 0), Vector3(0.0273493, 0, 0), Vector3(0.0273493, 0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LowerBody/UpperBody/Head:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.0293489, 1.45227, -0.165436), Vector3(0.0293489, 1.45227, -0.165436), Vector3(0.0293489, 1.45227, -0.165436)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("LowerBody/UpperBody/RightArm/Hand:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.033536, 0.243099, -1.25723), Vector3(-0.0338604, 0.26718, -1.16034), Vector3(-0.033536, 0.243099, -1.25723)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("LowerBody/UpperBody/RightArm/Hand:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.422737, 0, 0), Vector3(0.207694, 0, 0), Vector3(0.422737, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("LowerBody/UpperBody/RightArm/Forearm:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.05038, -0.629394), Vector3(0.0011766, 0.963309, -0.571985), Vector3(0, 1.05038, -0.629394)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("LowerBody/UpperBody/RightArm/Forearm:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.975639, -0.106465, 0), Vector3(1.03633, -0.116357, -0.0126818), Vector3(0.975639, -0.106465, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("LowerBody/UpperBody/RightArm/UpperArm:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.146, 1.822, 0.171), Vector3(-0.146, 1.822, 0.170998), Vector3(-0.146, 1.822, 0.171)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("LowerBody/UpperBody/RightArm/UpperArm:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.373501, -0.876155, -0.246091), Vector3(0.385048, -0.881465, -0.261092), Vector3(0.373501, -0.876155, -0.246091)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("LowerBody/UpperBody/RightArm/Shoulder:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.441, 3.249, 0.534), Vector3(-0.441, 3.249, 0.534), Vector3(-0.441, 3.249, 0.534)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("LowerBody/UpperBody/RightArm/Shoulder:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -0.338577), Vector3(0, 0, -0.338577), Vector3(0, 0, -0.338577)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("LowerBody/UpperBody/LeftArm/Hand:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.033536, 0.243099, -1.25723), Vector3(-0.0331986, 0.267207, -1.16016), Vector3(-0.033536, 0.243099, -1.25723)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("LowerBody/UpperBody/LeftArm/Hand:rotation")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.422737, 0, 0), Vector3(0.207612, 0.00291302, -0.00032892), Vector3(0.422737, 0, 0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("LowerBody/UpperBody/LeftArm/Forearm:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.05038, -0.629394), Vector3(-0.00121522, 0.963309, -0.571979), Vector3(0, 1.05038, -0.629394)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("LowerBody/UpperBody/LeftArm/Forearm:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.974941, 0.106866, 0), Vector3(1.03562, 0.116752, 0.0127129), Vector3(0.974941, 0.106866, 0)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("LowerBody/UpperBody/LeftArm/UpperArm:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.145698, 1.82241, 0.170895), Vector3(0.145698, 1.82241, 0.170898), Vector3(0.145698, 1.82241, 0.170895)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("LowerBody/UpperBody/LeftArm/UpperArm:rotation")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.373436, -0.0913499, -0.246012), Vector3(0.386905, -0.0920337, -0.247346), Vector3(0.373436, -0.0913499, -0.246012)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("LowerBody/UpperBody/LeftArm/Shoulder:rotation")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -0.338577), Vector3(0, 0, -0.338577), Vector3(0, 0, -0.338577)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("LowerBody/UpperBody/LeftArm/Shoulder:position")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.440649, 3.24887, 0.533526), Vector3(0.440649, 3.24887, 0.533526), Vector3(0.440649, 3.24887, 0.533526)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("LowerBody/UpperBody/LeftArm:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-2.4, -0.834096, -2.62011), Vector3(-2.4, -0.772, -2.656), Vector3(-2.4, -0.834096, -2.62011)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("LowerBody/UpperBody/LeftArm:rotation")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.56807, 2.61139e-08, 0.0139627), Vector3(0.616101, 2.68747e-08, 0.0139627), Vector3(0.56807, 2.61139e-08, 0.0139627)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("LowerBody/UpperBody/RightArm:rotation")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 0.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.568018, -2.01994e-08, -0.0135089), Vector3(0.616049, -2.03833e-08, -0.0135089), Vector3(0.568018, -2.01994e-08, -0.0135089)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("LowerBody/UpperBody/RightArm:position")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(2.4, -0.834096, -2.62011), Vector3(2.4, -0.772, -2.656), Vector3(2.4, -0.834096, -2.62011)]
+}
+
+[sub_resource type="Animation" id="Animation_syn7m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LowerBody:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.201202, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LowerBody:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.582964, 2.45757)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LowerBody/UpperBody:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.69747, -0.404806)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LowerBody/UpperBody:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.414847, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LowerBody/UpperBody/Head:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.0273493, 0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LowerBody/UpperBody/Head:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.0293489, 1.45227, -0.165436)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("LowerBody/UpperBody/RightArm/Hand:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.033536, 0.243099, -1.25723)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("LowerBody/UpperBody/RightArm/Hand:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.422737, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("LowerBody/UpperBody/RightArm/Forearm:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.05038, -0.629394)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("LowerBody/UpperBody/RightArm/Forearm:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.975639, -0.106465, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("LowerBody/UpperBody/RightArm/UpperArm:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.146, 1.822, 0.171)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("LowerBody/UpperBody/RightArm/UpperArm:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.373501, -0.876155, -0.246091)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("LowerBody/UpperBody/RightArm/Shoulder:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.441, 3.249, 0.534)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("LowerBody/UpperBody/RightArm/Shoulder:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -0.338577)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("LowerBody/UpperBody/LeftArm/Hand:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.033536, 0.243099, -1.25723)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("LowerBody/UpperBody/LeftArm/Hand:rotation")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.422737, 0, 0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("LowerBody/UpperBody/LeftArm/Forearm:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.05038, -0.629394)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("LowerBody/UpperBody/LeftArm/Forearm:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.974941, 0.106866, 0)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("LowerBody/UpperBody/LeftArm/UpperArm:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.145698, 1.82241, 0.170895)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("LowerBody/UpperBody/LeftArm/UpperArm:rotation")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.373436, -0.0913499, -0.246012)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("LowerBody/UpperBody/LeftArm/Shoulder:rotation")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -0.338577)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("LowerBody/UpperBody/LeftArm/Shoulder:position")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.440649, 3.24887, 0.533526)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("LowerBody/UpperBody/LeftArm:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-2.4, -0.772, -2.656)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("LowerBody/UpperBody/LeftArm:rotation")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.616101, 2.68747e-08, 0.0139627)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("LowerBody/UpperBody/RightArm:rotation")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.616049, -2.03833e-08, -0.0135089)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("LowerBody/UpperBody/RightArm:position")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(2.4, -0.772, -2.656)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_10rxt"]
+_data = {
+"Idle": SubResource("Animation_h0ifn"),
+"RESET": SubResource("Animation_syn7m")
+}
+
+[node name="AlexPrime" type="Node3D"]
+script = SubResource("GDScript_ddpgm")
+
+[node name="LowerBody" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 1.95965, 0.399694, 0, -0.399694, 1.95965, 0, 0.582964, 2.45757)
+material_override = ExtResource("1_8sqgw")
+mesh = SubResource("CylinderMesh_537tw")
+
+[node name="UpperBody" type="MeshInstance3D" parent="LowerBody"]
+transform = Transform3D(1, 0, 0, 0, 0.915178, 0.40305, 0, -0.40305, 0.915178, 0, 1.69747, -0.404806)
+material_override = ExtResource("2_vu27w")
+mesh = SubResource("CylinderMesh_6e8h1")
+skeleton = NodePath("../..")
+
+[node name="Head" type="MeshInstance3D" parent="LowerBody/UpperBody"]
+transform = Transform3D(1, 0, 0, 0, 0.999626, -0.0273459, 0, 0.0273459, 0.999626, 0.0293489, 1.45227, -0.165436)
+material_override = ExtResource("2_vu27w")
+mesh = SubResource("CapsuleMesh_ylap1")
+skeleton = NodePath("../../..")
+
+[node name="RightArm" type="Node3D" parent="LowerBody/UpperBody"]
+transform = Transform3D(0.999909, 0.0135085, -1.66362e-08, -0.0110252, 0.816093, -0.577815, -0.00780539, 0.577762, 0.816168, 2.4, -0.772, -2.656)
+
+[node name="Hand" type="MeshInstance3D" parent="LowerBody/UpperBody/RightArm"]
+transform = Transform3D(1, 0, 0, 0, 1.23053, -0.345789, 0, 0.553566, 0.768662, -0.033536, 0.243099, -1.25723)
+material_override = ExtResource("2_vu27w")
+mesh = SubResource("CylinderMesh_48pb4")
+skeleton = NodePath("../../../..")
+
+[node name="Forearm" type="MeshInstance3D" parent="LowerBody/UpperBody/RightArm"]
+transform = Transform3D(0.994339, -0.087993, -0.0595758, 0, 0.560639, -0.828061, 0.106264, 0.823372, 0.557465, 0, 1.05038, -0.629394)
+material_override = ExtResource("2_vu27w")
+mesh = SubResource("CylinderMesh_5hmw1")
+skeleton = NodePath("../../../..")
+
+[node name="UpperArm" type="MeshInstance3D" parent="LowerBody/UpperBody/RightArm"]
+transform = Transform3D(0.689117, -0.115943, -0.715315, -0.226819, 0.903005, -0.364877, 0.688238, 0.41369, 0.595978, -0.146, 1.822, 0.171)
+material_override = ExtResource("1_8sqgw")
+mesh = SubResource("CylinderMesh_omt7t")
+skeleton = NodePath("../../../..")
+
+[node name="Shoulder" type="MeshInstance3D" parent="LowerBody/UpperBody/RightArm"]
+transform = Transform3D(0.943228, 0.332145, 0, -0.332145, 0.943228, 0, 0, 0, 1, -0.441, 3.249, 0.534)
+material_override = ExtResource("1_8sqgw")
+mesh = SubResource("SphereMesh_vfxys")
+skeleton = NodePath("../../../..")
+
+[node name="LeftArm" type="Node3D" parent="LowerBody/UpperBody"]
+transform = Transform3D(0.999902, -0.0139622, 2.19335e-08, 0.0113951, 0.816058, -0.577857, 0.00806815, 0.577801, 0.816137, -2.4, -0.772, -2.656)
+
+[node name="Hand" type="MeshInstance3D" parent="LowerBody/UpperBody/LeftArm"]
+transform = Transform3D(0.999999, 0, 0, 0, 1.23053, -0.345789, 0, 0.553565, 0.768661, -0.033536, 0.243099, -1.25723)
+material_override = ExtResource("2_vu27w")
+mesh = SubResource("CylinderMesh_48pb4")
+skeleton = NodePath("../../../..")
+
+[node name="Forearm" type="MeshInstance3D" parent="LowerBody/UpperBody/LeftArm"]
+transform = Transform3D(0.994294, 0.0882816, 0.0598611, 0, 0.561217, -0.827669, -0.106663, 0.822947, 0.558015, 0, 1.05038, -0.629394)
+material_override = ExtResource("2_vu27w")
+mesh = SubResource("CylinderMesh_5hmw1")
+skeleton = NodePath("../../../..")
+
+[node name="UpperArm" type="MeshInstance3D" parent="LowerBody/UpperBody/LeftArm"]
+transform = Transform3D(0.973952, 0.210245, -0.0849358, -0.226753, 0.903046, -0.364817, 7.45058e-09, 0.374574, 0.927197, 0.145698, 1.82241, 0.170895)
+material_override = ExtResource("1_8sqgw")
+mesh = SubResource("CylinderMesh_omt7t")
+skeleton = NodePath("../../../..")
+
+[node name="Shoulder" type="MeshInstance3D" parent="LowerBody/UpperBody/LeftArm"]
+transform = Transform3D(0.943228, 0.332145, 0, -0.332145, 0.943228, 0, 0, 0, 1, 0.440649, 3.24887, 0.533526)
+material_override = ExtResource("1_8sqgw")
+mesh = SubResource("SphereMesh_vfxys")
+skeleton = NodePath("../../../..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_10rxt")
+}

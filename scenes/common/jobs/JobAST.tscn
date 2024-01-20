@@ -1,18 +1,35 @@
-[gd_scene load_steps=24 format=3 uid="uid://cooryjvdiufme"]
+[gd_scene load_steps=26 format=3 uid="uid://cooryjvdiufme"]
 
 [ext_resource type="PackedScene" uid="uid://dwtfmom6p8bxx" path="res://assets/models/jobs/ast.gltf" id="1_gy831"]
 [ext_resource type="AnimationNodeBlendTree" uid="uid://2e4mba40lmwn" path="res://scenes/common/jobs/AnimationTree.tres" id="2_idtgy"]
+[ext_resource type="Material" uid="uid://yjlgdqxpnx3c" path="res://assets/materials/character_skin.tres" id="2_ri64e"]
+[ext_resource type="Material" uid="uid://d4hdnvb2yb1ax" path="res://assets/materials/toon_outline.tres" id="3_ph8am"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sqlyk"]
-cull_mode = 2
-albedo_color = Color(0.113725, 0.360784, 0, 1)
-metallic_specular = 1.0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3y8b4"]
+next_pass = ExtResource("3_ph8am")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.290196, 0.521569, 0.219608, 1)
+disable_receive_shadows = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sy7n3"]
-albedo_color = Color(0.192157, 0.12549, 0.207843, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4hvkm"]
+next_pass = ExtResource("3_ph8am")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.219608, 0.109804, 0.270588, 1)
+disable_receive_shadows = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a3gym"]
-albedo_color = Color(0.27451, 0.2, 0.0980392, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u2cno"]
+next_pass = ExtResource("3_ph8am")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+disable_receive_shadows = true
 
 [sub_resource type="Animation" id="Animation_mo2eq"]
 resource_name = "Death"
@@ -4161,38 +4178,40 @@ _data = {
 transform = Transform3D(-0.5, 0, -4.37114e-08, 0, 0.5, 0, 4.37114e-08, 0, -0.5, 0, 0, 0)
 
 [node name="Skeleton3D" parent="CharacterArmature" index="0"]
-bones/2/position = Vector3(0.00268474, 0.987183, 0.0518739)
-bones/2/rotation = Quaternion(-0.707377, 0.00141291, 0.00143895, 0.706834)
+bones/2/position = Vector3(0.00272949, 0.987784, 0.0428062)
+bones/2/rotation = Quaternion(-0.707271, 0.000857447, 0.000873295, 0.706941)
 bones/3/rotation = Quaternion(0.670296, -1.70481e-07, -2.02645e-07, 0.742094)
 bones/4/rotation = Quaternion(0.0746339, 4.34563e-07, 4.62421e-08, 0.997211)
-bones/6/rotation = Quaternion(-0.0404072, 1.76e-05, 9.47898e-05, 0.999183)
+bones/6/rotation = Quaternion(-0.0424083, 1.60309e-05, 8.40856e-05, 0.9991)
 bones/7/rotation = Quaternion(-4.00013e-09, -0.000275476, 1.09362e-12, 1)
-bones/8/position = Vector3(0.144896, 0.14002, 0.0136265)
+bones/8/position = Vector3(0.1443, 0.140062, 0.0136211)
 bones/9/rotation = Quaternion(-0.427288, -0.230488, -0.72847, 0.483355)
 bones/10/rotation = Quaternion(-0.038044, 0.224584, -0.127958, 0.965268)
-bones/11/rotation = Quaternion(0.0120678, 0.0775987, -0.00786411, 0.996881)
-bones/12/position = Vector3(-0.147327, 0.139756, 0.0134709)
+bones/11/rotation = Quaternion(0.0122182, 0.0591927, -0.00745712, 0.998144)
+bones/12/position = Vector3(-0.14599, 0.13985, 0.0134717)
 bones/13/rotation = Quaternion(-0.427288, 0.230488, 0.72847, 0.483355)
 bones/14/rotation = Quaternion(-0.038044, -0.224584, 0.127958, 0.965268)
 bones/15/rotation = Quaternion(0.0113777, -0.15604, 0.00957492, 0.987639)
-bones/16/position = Vector3(0.253029, 0.0559238, -0.0167022)
-bones/16/rotation = Quaternion(-0.78737, -0.00671409, -0.00736939, 0.6164)
+bones/16/position = Vector3(0.253027, 0.0562802, -0.0172826)
+bones/16/rotation = Quaternion(-0.790808, -0.00685544, -0.00718178, 0.611983)
 bones/16/scale = Vector3(0.999998, 0.999997, 0.99995)
-bones/17/rotation = Quaternion(0.256833, 0.00282289, 0.00941602, 0.966406)
+bones/17/rotation = Quaternion(0.257944, 0.00283371, 0.00941277, 0.96611)
 bones/17/scale = Vector3(1, 1.00001, 1.00001)
-bones/18/position = Vector3(-0.254712, 0.0559245, -0.0167393)
-bones/18/rotation = Quaternion(-0.786762, 0.00956251, 0.00568153, 0.617156)
+bones/18/position = Vector3(-0.254712, 0.0559255, -0.0168328)
+bones/18/rotation = Quaternion(-0.789575, 0.0093694, 0.00587052, 0.613554)
 bones/18/scale = Vector3(0.999998, 0.999997, 0.999951)
-bones/19/rotation = Quaternion(0.256609, -0.00282066, -0.00941667, 0.966465)
+bones/19/rotation = Quaternion(0.255887, -0.00281362, -0.00941878, 0.966657)
 bones/19/scale = Vector3(1, 1.00001, 1.00001)
 bones/21/rotation = Quaternion(-5.6046e-06, 0.702952, 0.711238, -4.91338e-06)
 
 [node name="Body" parent="CharacterArmature/Skeleton3D" index="0"]
-surface_material_override/1 = SubResource("StandardMaterial3D_sqlyk")
-surface_material_override/2 = SubResource("StandardMaterial3D_sy7n3")
-surface_material_override/3 = SubResource("StandardMaterial3D_sqlyk")
-surface_material_override/4 = SubResource("StandardMaterial3D_sqlyk")
-surface_material_override/5 = SubResource("StandardMaterial3D_a3gym")
+surface_material_override/0 = ExtResource("2_ri64e")
+surface_material_override/1 = SubResource("StandardMaterial3D_3y8b4")
+surface_material_override/2 = SubResource("StandardMaterial3D_4hvkm")
+surface_material_override/3 = SubResource("StandardMaterial3D_3y8b4")
+surface_material_override/4 = SubResource("StandardMaterial3D_3y8b4")
+surface_material_override/5 = ExtResource("2_ri64e")
+surface_material_override/6 = SubResource("StandardMaterial3D_u2cno")
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2"]
 libraries = {

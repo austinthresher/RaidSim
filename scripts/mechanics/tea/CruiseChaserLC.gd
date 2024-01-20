@@ -8,8 +8,8 @@ var moving : bool = false
 @onready var model : Node3D = $CharacterArmature
 @onready var animation : AnimationPlayer = $AnimationPlayer
 
-const LimitSlash = preload("res://scenes/tea/mechs/LimitSlash.tscn")
-const LimitDash = preload("res://scenes/tea/mechs/LimitDash.tscn")
+const LimitSlash = preload("res://scenes/tea/LimitSlash.tscn")
+const LimitDash = preload("res://scenes/tea/LimitDash.tscn")
 
 func _ready():
     call_deferred("start")
@@ -21,6 +21,8 @@ func start():
         rotation.y = slash_target.facing_angle()
         global_position = slash_target.global_position - Vector3.FORWARD.rotated(Vector3.UP, rotation.y) * 2
         slash()
+    else:
+        find_child("TimedFree").queue_free()
 
 func slash():
     await get_tree().create_timer(1.0).timeout
@@ -50,7 +52,7 @@ func _process(delta):
         var dir = -basis.z
         dir.y = 0
         position += dir.normalized() * delta * 50
-    model.position.y = sin(t) * 0.2
+    model.position.y = 1 + sin(t) * 0.2
 
 # Just for animating the end of limit cut
 func _physics_process(_delta):

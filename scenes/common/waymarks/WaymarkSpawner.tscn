@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3 uid="uid://cm78g3xaimko5"]
+
+[sub_resource type="GDScript" id="GDScript_cbgw7"]
+resource_name = "WaymarkSpawner"
+script/source = "extends Node3D
+
+const square_waymark = preload(\"res://scenes/common/waymarks/SquareWaymark.tscn\")
+const round_waymark = preload(\"res://scenes/common/waymarks/RoundWaymark.tscn\")
+enum Waymark {
+    WAYMARK_1,
+    WAYMARK_2,
+    WAYMARK_3,
+    WAYMARK_4,
+    WAYMARK_A,
+    WAYMARK_B,
+    WAYMARK_C,
+    WAYMARK_D
+}
+@export var waymark : Waymark = Waymark.WAYMARK_1
+var _colors = [
+    Colors.waymark_red,
+    Colors.waymark_yellow,
+    Colors.waymark_blue,
+    Colors.waymark_purple,
+    Colors.waymark_red,
+    Colors.waymark_yellow,
+    Colors.waymark_blue,
+    Colors.waymark_purple
+]
+var _letter = [ \"1\", \"2\", \"3\", \"4\", \"A\", \"B\", \"C\", \"D\"]
+var _scenes = [
+    square_waymark, square_waymark, square_waymark, square_waymark,
+    round_waymark, round_waymark, round_waymark, round_waymark
+]
+
+func _ready():
+    var w = _scenes[waymark].instantiate()
+    w.letter = _letter[waymark]
+    w.color = _colors[waymark]
+    add_child(w)
+"
+
+[node name="WaymarkSpawner" type="Node3D"]
+script = SubResource("GDScript_cbgw7")

@@ -1,10 +1,8 @@
 [gd_scene load_steps=2 format=3 uid="uid://f4k07xaatct3"]
 
-[ext_resource type="PackedScene" uid="uid://c4t3c7wpemij2" path="res://scenes/common/waymarks/RoundWaymark.tscn" id="1_l8gpc"]
+[ext_resource type="PackedScene" uid="uid://cm78g3xaimko5" path="res://scenes/common/waymarks/WaymarkSpawner.tscn" id="1_ycjcg"]
 
-[node name="WaymarkD" instance=ExtResource("1_l8gpc")]
-letter = "D"
-color = Color(0.631373, 0.435294, 1, 1)
+[node name="WaymarkD" type="Node3D"]
 
-[node name="Label" parent="." index="3"]
-text = "D"
+[node name="WaymarkSpawner" parent="." instance=ExtResource("1_ycjcg")]
+waymark = 7

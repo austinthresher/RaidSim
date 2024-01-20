@@ -41,7 +41,7 @@ func _unhandled_input(event):
             cam_dist -= 0.25
         cam_dist = clamp(cam_dist, MIN_CAM_DIST, MAX_CAM_DIST)
 
-            
+
 func _physics_process(delta):
     camera_arm.spring_length = lerp(camera_arm.spring_length, cam_dist, 0.1)
     if Input.is_action_pressed("tilt_up"):

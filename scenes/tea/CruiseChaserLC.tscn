@@ -1,14 +1,15 @@
 [gd_scene load_steps=10 format=3 uid="uid://dc6wcgw8hgbw8"]
 
-[ext_resource type="PackedScene" uid="uid://dgonmef8j053w" path="res://assets/models/tea/cruisechaser.gltf" id="1_bgmfb"]
-[ext_resource type="Script" path="res://scripts/mechanics/tea/CruiseChaserLC.gd" id="2_2b88d"]
-[ext_resource type="Material" uid="uid://bdssubi11blsp" path="res://assets/materials/RedGlow.tres" id="3_37sbd"]
-[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="5_t8q0v"]
+[ext_resource type="PackedScene" uid="uid://dgonmef8j053w" path="res://assets/models/tea/cruisechaser.gltf" id="1_wsju7"]
+[ext_resource type="Script" path="res://scripts/mechanics/tea/CruiseChaserLC.gd" id="2_02cjf"]
+[ext_resource type="Material" uid="uid://bdssubi11blsp" path="res://assets/materials/RedGlow.tres" id="3_u7wqv"]
+[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="4_28806"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fb828"]
-albedo_color = Color(1, 0, 0, 1)
+albedo_color = Color(0.313726, 0.286275, 0.172549, 1)
+metallic = 0.75
 metallic_specular = 1.0
-roughness = 0.0
+roughness = 0.25
 emission = Color(0.756863, 0.321569, 0.282353, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_x07qy"]
@@ -22,11 +23,11 @@ albedo_texture = SubResource("NoiseTexture2D_2o8a7")
 
 [sub_resource type="SphereMesh" id="SphereMesh_2tqig"]
 
-[node name="CruiseChaserLC" instance=ExtResource("1_bgmfb")]
-script = ExtResource("2_2b88d")
+[node name="CruiseChaserLC" instance=ExtResource("1_wsju7")]
+script = ExtResource("2_02cjf")
 
 [node name="CharacterArmature" parent="." index="0"]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 1, 0)
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 5, 0, 1, 0.20221)
 
 [node name="Skeleton3D" parent="CharacterArmature" index="0"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0.0504317)
@@ -70,9 +71,9 @@ speed_scale = 1.5
 [node name="DashEffect" type="MeshInstance3D" parent="." index="2"]
 transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 4.40165, 0)
 visible = false
-material_override = ExtResource("3_37sbd")
+material_override = ExtResource("3_u7wqv")
 mesh = SubResource("SphereMesh_2tqig")
 
 [node name="TimedFree" type="Node" parent="." index="3"]
-script = ExtResource("5_t8q0v")
+script = ExtResource("4_28806")
 duration = 4.0

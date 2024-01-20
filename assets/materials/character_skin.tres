@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://yjlgdqxpnx3c"]
+
+[ext_resource type="Material" uid="uid://d4hdnvb2yb1ax" path="res://assets/materials/toon_outline.tres" id="1_fomx4"]
+
+[resource]
+next_pass = ExtResource("1_fomx4")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.12549, 0.12549, 0.12549, 1)
+disable_receive_shadows = true
