@@ -261,7 +261,7 @@ func _on_initial_start_timeout():
 resource_name = "CCTimer"
 script/source = "extends Timer
 
-const CC = preload(\"res://scenes/tea/CruiseChaserLC.tscn\")
+const CC = preload(\"res://scenes/tea/CruiseChaser.tscn\")
 const BJ = preload(\"res://scenes/tea/BruteJustice.tscn\")
 
 var counter = 1
@@ -282,7 +282,9 @@ func bj_cc_entrance():
     add_child(cc)
     await get_tree().create_timer(0.5).timeout
     var bj = BJ.instantiate()
+    bj.timestop_entrance = false
     bj.position = Vector3(-3, 20, 0)
+    bj.start_animation = \"Jump\"
     add_child(bj)
 
 func _on_timeout():
@@ -294,7 +296,7 @@ func _on_timeout():
     else:
         start(4.65)
     var ps = get_tree().get_nodes_in_group(\"players\")
-    var cc : CruiseChaserLC
+    var cc
     var target = null
     for p in ps:
         var lc = p.find_child(\"LimitCutEffect\", true, false)

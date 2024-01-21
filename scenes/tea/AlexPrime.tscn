@@ -1,7 +1,6 @@
-[gd_scene load_steps=14 format=3 uid="uid://ciynkn8kh4cet"]
+[gd_scene load_steps=24 format=3 uid="uid://ciynkn8kh4cet"]
 
-[ext_resource type="Material" uid="uid://d3nibwbbkw5gm" path="res://scenes/tea/assets/prime_green.tres" id="1_8sqgw"]
-[ext_resource type="Material" uid="uid://busy108b0vfwh" path="res://scenes/tea/assets/prime_metal.tres" id="2_vu27w"]
+[ext_resource type="Material" uid="uid://d4hdnvb2yb1ax" path="res://assets/materials/toon_outline.tres" id="1_w8yhw"]
 
 [sub_resource type="GDScript" id="GDScript_ddpgm"]
 script/source = "extends Node3D
@@ -10,11 +9,29 @@ func _ready():
     $AnimationPlayer.play(\"Idle\")
 "
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_muyym"]
+next_pass = ExtResource("1_w8yhw")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.282353, 0.34902, 0.27451, 1)
+disable_receive_shadows = true
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_537tw"]
 top_radius = 1.0
 bottom_radius = 2.0
 radial_segments = 8
 rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0433c"]
+next_pass = ExtResource("1_w8yhw")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.32549, 0.32549, 0.32549, 1)
+disable_receive_shadows = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_6e8h1"]
 top_radius = 1.5
@@ -22,29 +39,110 @@ bottom_radius = 1.0
 height = 2.5
 radial_segments = 8
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ieaoa"]
+next_pass = ExtResource("1_w8yhw")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.247059, 0.247059, 0.247059, 1)
+disable_receive_shadows = true
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ylap1"]
 radius = 0.75
 radial_segments = 8
 rings = 1
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fubx4"]
+next_pass = ExtResource("1_w8yhw")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.32549, 0.32549, 0.32549, 1)
+disable_receive_shadows = true
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_48pb4"]
 bottom_radius = 0.75
 height = 1.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5p4xq"]
+next_pass = ExtResource("1_w8yhw")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.32549, 0.32549, 0.32549, 1)
+disable_receive_shadows = true
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_5hmw1"]
 bottom_radius = 0.3
 height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7b3il"]
+next_pass = ExtResource("1_w8yhw")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.282353, 0.34902, 0.27451, 1)
+disable_receive_shadows = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_omt7t"]
 top_radius = 0.75
 bottom_radius = 0.3
 height = 1.5
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pwldg"]
+next_pass = ExtResource("1_w8yhw")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.282353, 0.34902, 0.27451, 1)
+disable_receive_shadows = true
+
 [sub_resource type="SphereMesh" id="SphereMesh_vfxys"]
 radius = 1.25
 height = 2.0
 radial_segments = 8
 rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k67q5"]
+next_pass = ExtResource("1_w8yhw")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.32549, 0.32549, 0.32549, 1)
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1tife"]
+next_pass = ExtResource("1_w8yhw")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.32549, 0.32549, 0.32549, 1)
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5jaas"]
+next_pass = ExtResource("1_w8yhw")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.282353, 0.34902, 0.27451, 1)
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bmgxj"]
+next_pass = ExtResource("1_w8yhw")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.282353, 0.34902, 0.27451, 1)
+disable_receive_shadows = true
 
 [sub_resource type="Animation" id="Animation_h0ifn"]
 resource_name = "Idle"
@@ -689,18 +787,18 @@ script = SubResource("GDScript_ddpgm")
 
 [node name="LowerBody" type="MeshInstance3D" parent="."]
 transform = Transform3D(2, 0, 0, 0, 1.95965, 0.399694, 0, -0.399694, 1.95965, 0, 0.582964, 2.45757)
-material_override = ExtResource("1_8sqgw")
+material_override = SubResource("StandardMaterial3D_muyym")
 mesh = SubResource("CylinderMesh_537tw")
 
 [node name="UpperBody" type="MeshInstance3D" parent="LowerBody"]
 transform = Transform3D(1, 0, 0, 0, 0.915178, 0.40305, 0, -0.40305, 0.915178, 0, 1.69747, -0.404806)
-material_override = ExtResource("2_vu27w")
+material_override = SubResource("StandardMaterial3D_0433c")
 mesh = SubResource("CylinderMesh_6e8h1")
 skeleton = NodePath("../..")
 
 [node name="Head" type="MeshInstance3D" parent="LowerBody/UpperBody"]
 transform = Transform3D(1, 0, 0, 0, 0.999626, -0.0273459, 0, 0.0273459, 0.999626, 0.0293489, 1.45227, -0.165436)
-material_override = ExtResource("2_vu27w")
+material_override = SubResource("StandardMaterial3D_ieaoa")
 mesh = SubResource("CapsuleMesh_ylap1")
 skeleton = NodePath("../../..")
 
@@ -708,53 +806,53 @@ skeleton = NodePath("../../..")
 transform = Transform3D(0.999909, 0.0135085, -1.66362e-08, -0.0110252, 0.816093, -0.577815, -0.00780539, 0.577762, 0.816168, 2.4, -0.772, -2.656)
 
 [node name="Hand" type="MeshInstance3D" parent="LowerBody/UpperBody/RightArm"]
-transform = Transform3D(1, 0, 0, 0, 1.23053, -0.345789, 0, 0.553566, 0.768662, -0.033536, 0.243099, -1.25723)
-material_override = ExtResource("2_vu27w")
+transform = Transform3D(1, 0, 0, 0, 1.23053, -0.34579, 0, 0.553566, 0.768662, -0.033536, 0.243099, -1.25723)
+material_override = SubResource("StandardMaterial3D_fubx4")
 mesh = SubResource("CylinderMesh_48pb4")
 skeleton = NodePath("../../../..")
 
 [node name="Forearm" type="MeshInstance3D" parent="LowerBody/UpperBody/RightArm"]
 transform = Transform3D(0.994339, -0.087993, -0.0595758, 0, 0.560639, -0.828061, 0.106264, 0.823372, 0.557465, 0, 1.05038, -0.629394)
-material_override = ExtResource("2_vu27w")
+material_override = SubResource("StandardMaterial3D_5p4xq")
 mesh = SubResource("CylinderMesh_5hmw1")
 skeleton = NodePath("../../../..")
 
 [node name="UpperArm" type="MeshInstance3D" parent="LowerBody/UpperBody/RightArm"]
 transform = Transform3D(0.689117, -0.115943, -0.715315, -0.226819, 0.903005, -0.364877, 0.688238, 0.41369, 0.595978, -0.146, 1.822, 0.171)
-material_override = ExtResource("1_8sqgw")
+material_override = SubResource("StandardMaterial3D_7b3il")
 mesh = SubResource("CylinderMesh_omt7t")
 skeleton = NodePath("../../../..")
 
 [node name="Shoulder" type="MeshInstance3D" parent="LowerBody/UpperBody/RightArm"]
 transform = Transform3D(0.943228, 0.332145, 0, -0.332145, 0.943228, 0, 0, 0, 1, -0.441, 3.249, 0.534)
-material_override = ExtResource("1_8sqgw")
+material_override = SubResource("StandardMaterial3D_pwldg")
 mesh = SubResource("SphereMesh_vfxys")
 skeleton = NodePath("../../../..")
 
 [node name="LeftArm" type="Node3D" parent="LowerBody/UpperBody"]
-transform = Transform3D(0.999902, -0.0139622, 2.19335e-08, 0.0113951, 0.816058, -0.577857, 0.00806815, 0.577801, 0.816137, -2.4, -0.772, -2.656)
+transform = Transform3D(0.999902, -0.0139622, 2.19334e-08, 0.0113951, 0.816058, -0.577857, 0.00806816, 0.577801, 0.816137, -2.4, -0.772, -2.656)
 
 [node name="Hand" type="MeshInstance3D" parent="LowerBody/UpperBody/LeftArm"]
 transform = Transform3D(0.999999, 0, 0, 0, 1.23053, -0.345789, 0, 0.553565, 0.768661, -0.033536, 0.243099, -1.25723)
-material_override = ExtResource("2_vu27w")
+material_override = SubResource("StandardMaterial3D_k67q5")
 mesh = SubResource("CylinderMesh_48pb4")
 skeleton = NodePath("../../../..")
 
 [node name="Forearm" type="MeshInstance3D" parent="LowerBody/UpperBody/LeftArm"]
-transform = Transform3D(0.994294, 0.0882816, 0.0598611, 0, 0.561217, -0.827669, -0.106663, 0.822947, 0.558015, 0, 1.05038, -0.629394)
-material_override = ExtResource("2_vu27w")
+transform = Transform3D(0.994294, 0.0882814, 0.0598609, 0, 0.561217, -0.827669, -0.106663, 0.822947, 0.558015, 0, 1.05038, -0.629394)
+material_override = SubResource("StandardMaterial3D_1tife")
 mesh = SubResource("CylinderMesh_5hmw1")
 skeleton = NodePath("../../../..")
 
 [node name="UpperArm" type="MeshInstance3D" parent="LowerBody/UpperBody/LeftArm"]
-transform = Transform3D(0.973952, 0.210245, -0.0849358, -0.226753, 0.903046, -0.364817, 7.45058e-09, 0.374574, 0.927197, 0.145698, 1.82241, 0.170895)
-material_override = ExtResource("1_8sqgw")
+transform = Transform3D(0.973952, 0.210245, -0.0849358, -0.226753, 0.903046, -0.364817, 1.49012e-08, 0.374574, 0.927197, 0.145698, 1.82241, 0.170895)
+material_override = SubResource("StandardMaterial3D_5jaas")
 mesh = SubResource("CylinderMesh_omt7t")
 skeleton = NodePath("../../../..")
 
 [node name="Shoulder" type="MeshInstance3D" parent="LowerBody/UpperBody/LeftArm"]
 transform = Transform3D(0.943228, 0.332145, 0, -0.332145, 0.943228, 0, 0, 0, 1, 0.440649, 3.24887, 0.533526)
-material_override = ExtResource("1_8sqgw")
+material_override = SubResource("StandardMaterial3D_bmgxj")
 mesh = SubResource("SphereMesh_vfxys")
 skeleton = NodePath("../../../..")
 

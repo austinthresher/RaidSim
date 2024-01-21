@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://ch638csfmu1fp"]
+[gd_scene load_steps=45 format=3 uid="uid://ch638csfmu1fp"]
 
 [ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_7r83d"]
 [ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_r8jvv"]
@@ -15,12 +15,15 @@
 [ext_resource type="PackedScene" uid="uid://cdf2fls1srkuo" path="res://scenes/common/waymarks/WaymarkB.tscn" id="13_rpjjm"]
 [ext_resource type="PackedScene" uid="uid://c2yfwpmymakfb" path="res://scenes/common/waymarks/WaymarkC.tscn" id="14_hryym"]
 [ext_resource type="Script" path="res://scripts/gameplay/Director.gd" id="15_3oind"]
-[ext_resource type="PackedScene" uid="uid://cpvcrhyu0il41" path="res://scenes/gameplay/PointLocation.tscn" id="16_773gu"]
 [ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/DirectionalLocation.tscn" id="17_kb41s"]
-[ext_resource type="PackedScene" uid="uid://chx0tnciyplgo" path="res://scenes/gameplay/RoundLocation.tscn" id="18_hw2op"]
 [ext_resource type="PackedScene" uid="uid://iumfatlntg2e" path="res://scenes/tea/BruteJustice.tscn" id="19_hjsx0"]
-[ext_resource type="PackedScene" uid="uid://dc6wcgw8hgbw8" path="res://scenes/tea/CruiseChaserLC.tscn" id="20_e3xoe"]
+[ext_resource type="Script" path="res://scripts/timeline/TTSpawnAtNode.gd" id="20_20n35"]
+[ext_resource type="Script" path="res://scripts/timeline/TTSequence.gd" id="20_r3i7h"]
+[ext_resource type="PackedScene" uid="uid://lfgvhgjb7a76" path="res://scenes/tea/animations/AppearFlash.tscn" id="21_ktk5x"]
 [ext_resource type="PackedScene" uid="uid://ciynkn8kh4cet" path="res://scenes/tea/AlexPrime.tscn" id="21_rxwue"]
+[ext_resource type="Script" path="res://scripts/timeline/TTRandomChoice.gd" id="22_8e7x8"]
+[ext_resource type="PackedScene" uid="uid://dc6wcgw8hgbw8" path="res://scenes/tea/CruiseChaser.tscn" id="23_waxt0"]
+[ext_resource type="Script" path="res://scripts/timeline/TTDelay.gd" id="23_x5vhr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vcmyr"]
 sky_top_color = Color(0.721569, 0.717647, 0.592157, 1)
@@ -166,38 +169,6 @@ func _on_area_exited(area):
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_g0r1x"]
 radius = 16.0
 
-[sub_resource type="GDScript" id="GDScript_cafe5"]
-resource_name = "Rotation"
-script/source = "extends Node3D
-
-@onready var Explosion = preload(\"res://scenes/tea/LimitCutExplosion.tscn\")
-
-@onready var North : Node3D = $North
-@onready var South : Node3D = $South
-
-func _ready():
-    rotation.y = [0, PI/4, PI/2, -PI/4].pick_random()
-
-var counter = 0
-func _on_timer_timeout():
-    if counter > 9:
-        return
-    counter += 1
-    #print(\"Explosion \", counter, \": \", Time.get_ticks_msec() / 1000.0)
-    Events.mechanic(\"tea_lc_explosion\")
-    if counter % 5 != 0:
-        Scene.instantiate_at(Explosion, North.global_position)
-        Scene.instantiate_at(Explosion, South.global_position)
-        var tween = get_tree().create_tween()
-        tween.tween_property(self, \"rotation\", rotation + Vector3(0, -PI/4, 0), 0.5)
-    else:
-        Scene.instantiate_at(Explosion, Vector3.ZERO)
-
-
-func _on_initial_start_timeout():
-    $ExplosionTimer.start()
-"
-
 [node name="Main" type="Node3D"]
 
 [node name="ScreenFade" parent="." instance=ExtResource("1_7r83d")]
@@ -206,14 +177,14 @@ unique_name_in_owner = true
 [node name="HUD" parent="." instance=ExtResource("2_r8jvv")]
 unique_name_in_owner = true
 
-[node name="Arena" type="Node3D" parent="."]
-transform = Transform3D(16, 0, 0, 0, 1, 0, 0, 0, 16, 0, 0, 0)
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Arena"]
-transform = Transform3D(0.0624786, -0.00116905, 0.0249276, 0, 0.162135, 0.262299, -0.00163606, -0.0446441, 0.951946, 0, 0, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.999657, -0.025528, 0.00579243, 0, 0.22128, 0.97521, -0.026177, -0.974876, 0.221204, 0, 0, 0)
 light_color = Color(0.94902, 0.945098, 0.945098, 1)
 light_energy = 0.35
 shadow_enabled = true
+
+[node name="Arena" type="Node3D" parent="."]
+transform = Transform3D(16, 0, 0, 0, 1, 0, 0, 0, 16, 0, 0, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Arena"]
 environment = SubResource("Environment_ij5tv")
@@ -333,41 +304,71 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_g0r1x")
 
 [node name="PointsOfInterest" type="Node3D" parent="."]
-script = SubResource("GDScript_cafe5")
 
-[node name="North" parent="PointsOfInterest" instance=ExtResource("16_773gu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
+[node name="AlexSpawn" parent="PointsOfInterest" instance=ExtResource("17_kb41s")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -11.99)
 
-[node name="Odd" parent="PointsOfInterest/North" instance=ExtResource("17_kb41s")]
-transform = Transform3D(0.723196, 0, -0.690644, 0, 1, 0, 0.690644, 0, 0.723196, -7.50869, 0, 4.15267)
+[node name="RightSpawn" parent="PointsOfInterest" instance=ExtResource("17_kb41s")]
+transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 5.25, 0, 0)
 
-[node name="Even" parent="PointsOfInterest/North" instance=ExtResource("16_773gu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.85339, 0, 6.71697)
-
-[node name="Safe" parent="PointsOfInterest/North" instance=ExtResource("18_hw2op")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -11.6903, 9.53674e-07, 2.3004)
-
-[node name="South" parent="PointsOfInterest" instance=ExtResource("16_773gu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11)
-
-[node name="Odd" parent="PointsOfInterest/South" instance=ExtResource("17_kb41s")]
-transform = Transform3D(-0.71358, 0, 0.700572, 0, 1, 0, -0.700572, 0, -0.71358, 7.49836, 0, -3.86009)
-
-[node name="Even" parent="PointsOfInterest/South" instance=ExtResource("16_773gu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.85306, 0, -6.44699)
-
-[node name="Safe" parent="PointsOfInterest/South" instance=ExtResource("18_hw2op")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 11.6397, 9.53674e-07, -2.32188)
-
-[node name="BruteJustice" parent="." instance=ExtResource("19_hjsx0")]
-transform = Transform3D(-2.5, 0, -2.62268e-07, 0, 3.5, 0, 2.18557e-07, 0, -3, 5.25, 0, 0)
-start_animation = "Idle"
-
-[node name="CruiseChaserLC" parent="." instance=ExtResource("20_e3xoe")]
+[node name="LeftSpawn" parent="PointsOfInterest" instance=ExtResource("17_kb41s")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -5.25, 0, 0)
 
-[node name="AlexPrime" parent="." instance=ExtResource("21_rxwue")]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -11.99)
+[node name="Timeline" type="Node" parent="."]
+script = ExtResource("20_r3i7h")
+
+[node name="TTDelay" type="Node" parent="Timeline"]
+script = ExtResource("23_x5vhr")
+duration = 3.0
+
+[node name="AppearFlash Alex" type="Node" parent="Timeline" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+location = NodePath("../../PointsOfInterest/AlexSpawn")
+scene = ExtResource("21_ktk5x")
+
+[node name="Alex Spawn" type="Node" parent="Timeline" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+location = NodePath("../../PointsOfInterest/AlexSpawn")
+scene = ExtResource("21_rxwue")
+
+[node name="TTRandomChoice" type="Node" parent="Timeline"]
+script = ExtResource("22_8e7x8")
+
+[node name="CC Left BJ Right" type="Node" parent="Timeline/TTRandomChoice"]
+script = ExtResource("20_r3i7h")
+
+[node name="AppearFlash Left" type="Node" parent="Timeline/TTRandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+location = NodePath("../../../../PointsOfInterest/LeftSpawn")
+scene = ExtResource("21_ktk5x")
+
+[node name="CC Left" type="Node" parent="Timeline/TTRandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+location = NodePath("../../../../PointsOfInterest/LeftSpawn")
+scene = ExtResource("23_waxt0")
+
+[node name="BJ Right" type="Node" parent="Timeline/TTRandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+location = NodePath("../../../../PointsOfInterest/RightSpawn")
+scene = ExtResource("19_hjsx0")
+
+[node name="CC Right BJ Left" type="Node" parent="Timeline/TTRandomChoice"]
+script = ExtResource("20_r3i7h")
+
+[node name="AppearFlash Right" type="Node" parent="Timeline/TTRandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+location = NodePath("../../../../PointsOfInterest/RightSpawn")
+scene = ExtResource("21_ktk5x")
+
+[node name="CC Right" type="Node" parent="Timeline/TTRandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+location = NodePath("../../../../PointsOfInterest/RightSpawn")
+scene = ExtResource("23_waxt0")
+
+[node name="BJ Left" type="Node" parent="Timeline/TTRandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+location = NodePath("../../../../PointsOfInterest/LeftSpawn")
+scene = ExtResource("19_hjsx0")
 
 [connection signal="fade_and_restart" from="Director" to="ScreenFade" method="_on_fade_and_restart"]
 [connection signal="area_exited" from="DeathWall" to="DeathWall" method="_on_area_exited"]

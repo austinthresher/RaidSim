@@ -11,7 +11,7 @@ shading_mode = 0
 diffuse_mode = 3
 specular_mode = 1
 disable_ambient_light = true
-albedo_color = Color(0.580392, 0.407843, 0.231373, 1)
+albedo_color = Color(0.392157, 0.490196, 0.619608, 1)
 disable_receive_shadows = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y38ks"]
@@ -4188,35 +4188,35 @@ _data = {
 transform = Transform3D(-0.5, 0, -4.37114e-08, 0, 0.5, 0, 4.37114e-08, 0, -0.5, 0, 0, 0)
 
 [node name="Skeleton3D" parent="CharacterArmature" index="0"]
-bones/2/position = Vector3(0.0028819, 0.983763, 0.0490995)
-bones/2/rotation = Quaternion(-0.707298, 0.00099433, 0.00101271, 0.706915)
+bones/2/position = Vector3(0.00237199, 0.996929, 0.0288709)
+bones/2/rotation = Quaternion(-0.707202, 0.000495404, 0.000504565, 0.707011)
 bones/3/rotation = Quaternion(0.670296, -1.70481e-07, -2.02645e-07, 0.742094)
 bones/4/rotation = Quaternion(0.0746339, 4.35027e-07, 4.63128e-08, 0.997211)
-bones/6/rotation = Quaternion(-0.0410196, 1.71198e-05, 9.15145e-05, 0.999158)
+bones/6/rotation = Quaternion(-0.0460686, 1.31599e-05, 6.4503e-05, 0.998938)
 bones/6/scale = Vector3(1, 1, 1)
 bones/7/rotation = Quaternion(-4.00013e-09, -0.000275476, 1.09362e-12, 1)
 bones/7/scale = Vector3(1, 1, 1)
-bones/8/position = Vector3(0.144646, 0.140038, 0.0136243)
+bones/8/position = Vector3(0.139643, 0.140389, 0.0135793)
 bones/8/rotation = Quaternion(-0.0304479, -0.0136819, -0.40968, 0.911618)
 bones/9/rotation = Quaternion(-0.427288, -0.230488, -0.72847, 0.483355)
 bones/10/rotation = Quaternion(-0.0380439, 0.224584, -0.127958, 0.965268)
-bones/11/rotation = Quaternion(0.0121152, 0.071852, -0.00773727, 0.997312)
-bones/12/position = Vector3(-0.146232, 0.139833, 0.0134787)
+bones/11/rotation = Quaternion(0.0124277, 0.0326481, -0.00686649, 0.999366)
+bones/12/position = Vector3(-0.140648, 0.140226, 0.0134643)
 bones/12/scale = Vector3(1, 1, 1)
 bones/13/rotation = Quaternion(-0.427288, 0.230488, 0.72847, 0.483355)
 bones/13/scale = Vector3(1, 1, 1)
 bones/14/rotation = Quaternion(-0.038044, -0.224584, 0.127958, 0.965268)
 bones/15/rotation = Quaternion(0.0113778, -0.15604, 0.00957492, 0.987639)
 bones/15/scale = Vector3(1, 1, 1)
-bones/16/position = Vector3(0.252943, 0.0733507, -0.0450794)
-bones/16/rotation = Quaternion(-0.827248, -0.0059921, -0.00735919, 0.561756)
+bones/16/position = Vector3(0.253029, 0.0559238, -0.0167021)
+bones/16/rotation = Quaternion(-0.78215, -0.00763612, -0.00685561, 0.623006)
 bones/16/scale = Vector3(0.999998, 0.999996, 0.99995)
-bones/17/rotation = Quaternion(0.357516, 0.00380208, 0.009065, 0.933855)
+bones/17/rotation = Quaternion(0.219531, 0.0024592, 0.00951748, 0.975556)
 bones/17/scale = Vector3(1, 1.00001, 0.999996)
-bones/18/position = Vector3(-0.254712, 0.0559785, -0.0219635)
-bones/18/rotation = Quaternion(-0.798259, 0.00945673, 0.00585866, 0.602211)
+bones/18/position = Vector3(-0.254712, 0.0559253, -0.0168136)
+bones/18/rotation = Quaternion(-0.781889, 0.00892544, 0.00603653, 0.623325)
 bones/18/scale = Vector3(0.999998, 0.999997, 0.999951)
-bones/19/rotation = Quaternion(0.287802, -0.00312441, -0.00932029, 0.957639)
+bones/19/rotation = Quaternion(0.219487, -0.00245873, -0.00951759, 0.975566)
 bones/19/scale = Vector3(1, 1.00001, 0.999996)
 bones/21/rotation = Quaternion(-5.6046e-06, 0.702952, 0.711238, -4.91338e-06)
 
