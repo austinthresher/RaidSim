@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://iumfatlntg2e"]
 
 [ext_resource type="PackedScene" uid="uid://b33jxlxkdvfc5" path="res://assets/models/tea/brutejustice.gltf" id="1_vuj64"]
-[ext_resource type="Texture2D" uid="uid://nvanlj3eutyf" path="res://assets/models/tea/Mech_FinnTheFrog_Atlas.png" id="2_dtg2n"]
+[ext_resource type="Texture2D" uid="uid://dx66k5pgrpdb5" path="res://assets/models/tea/brutejustice_Atlas.png" id="2_jjqml"]
 
 [sub_resource type="GDScript" id="GDScript_03rkr"]
 resource_name = "BJEntrance"
@@ -70,10 +70,11 @@ shading_mode = 0
 diffuse_mode = 3
 specular_mode = 2
 disable_ambient_light = true
-albedo_texture = ExtResource("2_dtg2n")
+albedo_texture = ExtResource("2_jjqml")
 
 [node name="BruteJustice" instance=ExtResource("1_vuj64")]
 script = SubResource("GDScript_03rkr")
+start_animation = "Idle"
 
 [node name="RobotArmature" parent="." index="0"]
 transform = Transform3D(-2.5, 0, -4.52987e-07, 0, 3.5, 0, 3.77489e-07, 0, -3, 0, 0, -0.200883)

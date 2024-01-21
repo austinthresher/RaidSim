@@ -3,21 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dx66k5pgrpdb5"
-path.s3tc="res://.godot/imported/brutejustice_Atlas.png-d38ceac4d562074b25eb0cc7e6437ac3.s3tc.ctex"
+path="res://.godot/imported/brutejustice_Atlas.png-d38ceac4d562074b25eb0cc7e6437ac3.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={}
 
 [deps]
 
 source_file="res://assets/models/tea/brutejustice_Atlas.png"
-dest_files=["res://.godot/imported/brutejustice_Atlas.png-d38ceac4d562074b25eb0cc7e6437ac3.s3tc.ctex"]
+dest_files=["res://.godot/imported/brutejustice_Atlas.png-d38ceac4d562074b25eb0cc7e6437ac3.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

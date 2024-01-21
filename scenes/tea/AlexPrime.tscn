@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://ciynkn8kh4cet"]
+[gd_scene load_steps=27 format=3 uid="uid://ciynkn8kh4cet"]
 
 [ext_resource type="Material" uid="uid://d4hdnvb2yb1ax" path="res://assets/materials/toon_outline.tres" id="1_w8yhw"]
 
@@ -143,6 +143,31 @@ specular_mode = 1
 disable_ambient_light = true
 albedo_color = Color(0.282353, 0.34902, 0.27451, 1)
 disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12jba"]
+cull_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+albedo_color = Color(0, 0, 0, 1)
+disable_receive_shadows = true
+grow = true
+grow_amount = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orom1"]
+next_pass = SubResource("StandardMaterial3D_12jba")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.960784, 0.929412, 0.878431, 1)
+disable_receive_shadows = true
+
+[sub_resource type="PrismMesh" id="PrismMesh_tsosf"]
+material = SubResource("StandardMaterial3D_orom1")
+left_to_right = 1.8
+size = Vector3(11.26, 6.93, 0.25)
 
 [sub_resource type="Animation" id="Animation_h0ifn"]
 resource_name = "Idle"
@@ -460,6 +485,54 @@ tracks/25/keys = {
 "update": 0,
 "values": [Vector3(2.4, -0.834096, -2.62011), Vector3(2.4, -0.772, -2.656), Vector3(2.4, -0.834096, -2.62011)]
 }
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("LowerBody/UpperBody/LeftWing:position")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-7.5, 1.39178, 3.44449), Vector3(-7.29174, 1.2215, 3.72212), Vector3(-7.5, 1.39178, 3.44449)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("LowerBody/UpperBody/LeftWing:rotation")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.847432, -2.88421, 2.98942), Vector3(-0.840661, -2.81997, 2.95521), Vector3(-0.847432, -2.88421, 2.98942)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("LowerBody/UpperBody/RightWing:rotation")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.847432, -0.257384, 2.98942), Vector3(0.842295, -0.307382, 2.96275), Vector3(0.847432, -0.257384, 2.98942)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("LowerBody/UpperBody/RightWing:position")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(7.5, 1.39178, 3.44449), Vector3(7.29011, 1.2496, 3.67631), Vector3(7.5, 1.39178, 3.44449)]
+}
 
 [sub_resource type="Animation" id="Animation_syn7m"]
 length = 0.001
@@ -775,6 +848,54 @@ tracks/25/keys = {
 "update": 0,
 "values": [Vector3(2.4, -0.772, -2.656)]
 }
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("LowerBody/UpperBody/LeftWing:position")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-7.5, 1.39178, 3.44449)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("LowerBody/UpperBody/LeftWing:rotation")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.847432, -2.88421, 2.98942)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("LowerBody/UpperBody/RightWing:rotation")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.847432, -0.257384, 2.98942)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("LowerBody/UpperBody/RightWing:position")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(7.5, 1.39178, 3.44449)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_10rxt"]
 _data = {
@@ -855,6 +976,16 @@ transform = Transform3D(0.943228, 0.332145, 0, -0.332145, 0.943228, 0, 0, 0, 1, 
 material_override = SubResource("StandardMaterial3D_bmgxj")
 mesh = SubResource("SphereMesh_vfxys")
 skeleton = NodePath("../../../..")
+
+[node name="LeftWing" type="MeshInstance3D" parent="LowerBody/UpperBody"]
+transform = Transform3D(0.492404, -0.0210047, -0.0842455, 0.0501684, -0.327132, 0.374792, -0.0708631, -0.377552, -0.320054, -7.5, 1.39178, 3.44449)
+mesh = SubResource("PrismMesh_tsosf")
+skeleton = NodePath("../../..")
+
+[node name="RightWing" type="MeshInstance3D" parent="LowerBody/UpperBody"]
+transform = Transform3D(-0.492404, 0.0210048, -0.0842455, 0.0501684, -0.327132, -0.374793, -0.0708632, -0.377552, 0.320054, 7.5, 1.39178, 3.44449)
+mesh = SubResource("PrismMesh_tsosf")
+skeleton = NodePath("../../..")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

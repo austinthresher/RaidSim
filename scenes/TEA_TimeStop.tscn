@@ -306,7 +306,7 @@ shape = SubResource("CylinderShape3D_g0r1x")
 [node name="PointsOfInterest" type="Node3D" parent="."]
 
 [node name="AlexSpawn" parent="PointsOfInterest" instance=ExtResource("17_kb41s")]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -11.99)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -13.6177)
 
 [node name="RightSpawn" parent="PointsOfInterest" instance=ExtResource("17_kb41s")]
 transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 5.25, 0, 0)
@@ -317,7 +317,7 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -5.25,
 [node name="Timeline" type="Node" parent="."]
 script = ExtResource("20_r3i7h")
 
-[node name="TTDelay" type="Node" parent="Timeline"]
+[node name="Delay" type="Node" parent="Timeline"]
 script = ExtResource("23_x5vhr")
 duration = 3.0
 
@@ -331,41 +331,41 @@ script = ExtResource("20_20n35")
 location = NodePath("../../PointsOfInterest/AlexSpawn")
 scene = ExtResource("21_rxwue")
 
-[node name="TTRandomChoice" type="Node" parent="Timeline"]
+[node name="RandomChoice" type="Node" parent="Timeline"]
 script = ExtResource("22_8e7x8")
 
-[node name="CC Left BJ Right" type="Node" parent="Timeline/TTRandomChoice"]
+[node name="CC Left BJ Right" type="Node" parent="Timeline/RandomChoice"]
 script = ExtResource("20_r3i7h")
 
-[node name="AppearFlash Left" type="Node" parent="Timeline/TTRandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
+[node name="AppearFlash Left" type="Node" parent="Timeline/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 location = NodePath("../../../../PointsOfInterest/LeftSpawn")
 scene = ExtResource("21_ktk5x")
 
-[node name="CC Left" type="Node" parent="Timeline/TTRandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
+[node name="CC Left" type="Node" parent="Timeline/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 location = NodePath("../../../../PointsOfInterest/LeftSpawn")
 scene = ExtResource("23_waxt0")
 
-[node name="BJ Right" type="Node" parent="Timeline/TTRandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
+[node name="BJ Right" type="Node" parent="Timeline/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 location = NodePath("../../../../PointsOfInterest/RightSpawn")
 scene = ExtResource("19_hjsx0")
 
-[node name="CC Right BJ Left" type="Node" parent="Timeline/TTRandomChoice"]
+[node name="CC Right BJ Left" type="Node" parent="Timeline/RandomChoice"]
 script = ExtResource("20_r3i7h")
 
-[node name="AppearFlash Right" type="Node" parent="Timeline/TTRandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
+[node name="AppearFlash Right" type="Node" parent="Timeline/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 location = NodePath("../../../../PointsOfInterest/RightSpawn")
 scene = ExtResource("21_ktk5x")
 
-[node name="CC Right" type="Node" parent="Timeline/TTRandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
+[node name="CC Right" type="Node" parent="Timeline/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 location = NodePath("../../../../PointsOfInterest/RightSpawn")
 scene = ExtResource("23_waxt0")
 
-[node name="BJ Left" type="Node" parent="Timeline/TTRandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
+[node name="BJ Left" type="Node" parent="Timeline/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 location = NodePath("../../../../PointsOfInterest/LeftSpawn")
 scene = ExtResource("19_hjsx0")
