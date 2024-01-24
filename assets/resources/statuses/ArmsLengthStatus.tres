@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Status" load_steps=4 format=3 uid="uid://5mitgnn54f8s"]
 
-[ext_resource type="Texture2D" uid="uid://dc2aec3xhxan1" path="res://assets/ui/status/armslength.png" id="1_ao1m6"]
+[ext_resource type="Texture2D" uid="uid://dc2aec3xhxan1" path="res://assets/ui/status/arms_length.png" id="1_ao1m6"]
 [ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_yrtbm"]
 
 [sub_resource type="GDScript" id="GDScript_cgcm3"]

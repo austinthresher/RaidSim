@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc2aec3xhxan1"
-path="res://.godot/imported/armslength.png-3ecb16598ee25b745493926e04596ab7.ctex"
+uid="uid://dbnl1etfqppd2"
+path="res://.godot/imported/phys_vuln.png-cdf4db0d687e0be8e51f17c2da43be45.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/status/armslength.png"
-dest_files=["res://.godot/imported/armslength.png-3ecb16598ee25b745493926e04596ab7.ctex"]
+source_file="res://assets/ui/status/phys_vuln.png"
+dest_files=["res://.godot/imported/phys_vuln.png-cdf4db0d687e0be8e51f17c2da43be45.ctex"]
 
 [params]
 

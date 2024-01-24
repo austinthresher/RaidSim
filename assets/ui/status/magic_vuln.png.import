@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xl2uswhjhejo"
-path="res://.godot/imported/magicvuln.png-a247fd43ee599159b5b66111f80fc8a0.ctex"
+path="res://.godot/imported/magic_vuln.png-915837ad41561ba2cebc980333490788.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/status/magicvuln.png"
-dest_files=["res://.godot/imported/magicvuln.png-a247fd43ee599159b5b66111f80fc8a0.ctex"]
+source_file="res://assets/ui/status/magic_vuln.png"
+dest_files=["res://.godot/imported/magic_vuln.png-915837ad41561ba2cebc980333490788.ctex"]
 
 [params]
 

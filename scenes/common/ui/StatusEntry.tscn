@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://bk82axrcd8m4b"]
 
-[ext_resource type="Texture2D" uid="uid://xl2uswhjhejo" path="res://assets/ui/status/magicvuln.png" id="1_1eden"]
+[ext_resource type="Texture2D" uid="uid://xl2uswhjhejo" path="res://assets/ui/status/magic_vuln.png" id="1_1eden"]
 [ext_resource type="FontFile" uid="uid://wmu3thpyxbak" path="res://assets/ui/font/Gidole-Regular.ttf" id="2_7p3ax"]
 
 [sub_resource type="GDScript" id="GDScript_lk3xy"]

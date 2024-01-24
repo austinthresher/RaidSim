@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://dely0undoovvo"]
 
-[ext_resource type="Texture2D" uid="uid://xl2uswhjhejo" path="res://assets/ui/status/magicvuln.png" id="1_3dd4m"]
+[ext_resource type="Texture2D" uid="uid://xl2uswhjhejo" path="res://assets/ui/status/magic_vuln.png" id="1_3dd4m"]
 [ext_resource type="Script" path="res://scripts/resources/Status.gd" id="1_7nrc2"]
 
 [resource]

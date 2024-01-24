@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbnl1etfqppd2"
-path="res://.godot/imported/physvuln.png-b9e473a1960bbd20c00ca3058be42d38.ctex"
+uid="uid://bgurl54opcryf"
+path="res://.godot/imported/enigma_codex.png-760de15abdbf12ca30217e7be20742fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/status/physvuln.png"
-dest_files=["res://.godot/imported/physvuln.png-b9e473a1960bbd20c00ca3058be42d38.ctex"]
+source_file="res://assets/ui/status/enigma_codex.png"
+dest_files=["res://.godot/imported/enigma_codex.png-760de15abdbf12ca30217e7be20742fb.ctex"]
 
 [params]
 

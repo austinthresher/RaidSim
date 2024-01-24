@@ -11,23 +11,9 @@ script/source = "extends Node3D
 
 const Death = preload(\"res://scenes/gameplay/RoundEffectZone.tscn\")
 const Shockwave = preload(\"res://scenes/tea/animations/Shockwave.tscn\")
-@onready var animation = $AnimationPlayer
 
 # Don't do the J-Kick stuff when entering for Time Stop
 var timestop_entrance : bool = true
-
-func _ready():
-    #if timestop_entrance:
-        #var t = create_tween()
-        #t.tween_property(self, \"rotation\", Vector3(0, PI*4, 0), 0.4)
-        #t.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
-        #t.tween_property(self, \"rotation\", Vector3(0, PI*9, 0), 0.9)
-        #await get_tree().create_timer(0.9).timeout
-        #animation.play(\"Idle\", 0.2)
-    #else:
-    if not timestop_entrance:
-        animation.play(start_animation)
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
