@@ -96,8 +96,8 @@ resource_name = "MechSelect"
 script/source = "extends OptionButton
 
 var mechs : Array[Array] = [
-    [\"TEA - Limit Cut\", \"res://scenes/TEA_LimitCut.tscn\"],
-    [\"TEA - Time Stop\", \"res://scenes/TEA_TimeStop.tscn\"],
+    [\"TEA - Limit Cut (oldbin / 1256)\", \"res://scenes/TEA_LimitCut.tscn\"],
+    [\"TEA - Time Stop (oldbin)\", \"res://scenes/TEA_TimeStop.tscn\"],
 ]
 
 func _ready():

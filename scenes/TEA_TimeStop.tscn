@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3 uid="uid://ch638csfmu1fp"]
+[gd_scene load_steps=48 format=3 uid="uid://ch638csfmu1fp"]
 
 [ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_7r83d"]
 [ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_r8jvv"]
@@ -24,6 +24,9 @@
 [ext_resource type="Script" path="res://scripts/timeline/TTRandomChoice.gd" id="22_8e7x8"]
 [ext_resource type="PackedScene" uid="uid://dc6wcgw8hgbw8" path="res://scenes/tea/CruiseChaser.tscn" id="23_waxt0"]
 [ext_resource type="Script" path="res://scripts/timeline/TTDelay.gd" id="23_x5vhr"]
+[ext_resource type="Script" path="res://scripts/timeline/TTParallel.gd" id="25_2ftnp"]
+[ext_resource type="Script" path="res://scripts/timeline/TTMoveRelative.gd" id="25_oxfcu"]
+[ext_resource type="Script" path="res://scripts/timeline/TTRotate.gd" id="27_eat0b"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vcmyr"]
 sky_top_color = Color(0.721569, 0.717647, 0.592157, 1)
@@ -81,9 +84,8 @@ normalize = false
 noise = SubResource("FastNoiseLite_uusoy")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sw5wj"]
-transparency = 2
-alpha_scissor_threshold = 0.934
-alpha_antialiasing_mode = 0
+render_priority = -5
+transparency = 1
 albedo_texture = ExtResource("3_jbcbm")
 metallic = 0.79
 roughness = 0.79
@@ -138,6 +140,19 @@ material = SubResource("StandardMaterial3D_3u333")
 inner_radius = 1.0
 outer_radius = 1.25
 
+[sub_resource type="GDScript" id="GDScript_jtu7f"]
+resource_name = "DeathWall"
+script/source = "extends Area3D
+
+func _on_area_exited(area):
+    var p = area.get_parent()
+    if p is Character:
+        p.die(\"the Wall\")
+"
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g0r1x"]
+radius = 16.0
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_x3pr3"]
 flip_faces = true
 top_radius = 1.001
@@ -155,20 +170,6 @@ func _process(delta):
 	rotation.y += delta * 0.01
 "
 
-[sub_resource type="GDScript" id="GDScript_jtu7f"]
-resource_name = "DeathWall"
-script/source = "extends Area3D
-
-
-func _on_area_exited(area):
-    var p = area.get_parent()
-    if p is Character:
-        p.die(\"the Wall\")
-"
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_g0r1x"]
-radius = 16.0
-
 [node name="Main" type="Node3D"]
 
 [node name="ScreenFade" parent="." instance=ExtResource("1_7r83d")]
@@ -183,114 +184,103 @@ light_color = Color(0.94902, 0.945098, 0.945098, 1)
 light_energy = 0.35
 shadow_enabled = true
 
-[node name="Arena" type="Node3D" parent="."]
-transform = Transform3D(16, 0, 0, 0, 1, 0, 0, 0, 16, 0, 0, 0)
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Arena"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ij5tv")
 
-[node name="PlayerSpawn" type="Marker3D" parent="Arena"]
-transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, 0)
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1.14286, 0, 0, 0, 1, 0, 0, 0, 1.14286, 0, 0, 0)
 gizmo_extents = 2.0
 
-[node name="ArenaMesh" type="MeshInstance3D" parent="Arena"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -0.05, 0)
+[node name="ArenaMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(-16, 0, -1.39876e-06, 0, 1, 0, 1.39876e-06, 0, -16, 0, -0.05, 0)
 material_override = SubResource("StandardMaterial3D_sw5wj")
 mesh = SubResource("CylinderMesh_gmcc7")
-skeleton = NodePath("../..")
 
-[node name="Propeller" type="Node3D" parent="Arena/ArenaMesh"]
+[node name="Propeller" type="Node3D" parent="ArenaMesh"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.38476, 0)
 
-[node name="Rotate3D" type="Node3D" parent="Arena/ArenaMesh/Propeller"]
+[node name="Rotate3D" type="Node3D" parent="ArenaMesh/Propeller"]
 transform = Transform3D(0.0625, 0, 0, 0, 1, 0, 0, 0, 0.0625, 0, 2.65202, 0)
 script = ExtResource("4_rxl61")
 
-[node name="Blade1" type="MeshInstance3D" parent="Arena/ArenaMesh/Propeller"]
+[node name="Blade1" type="MeshInstance3D" parent="ArenaMesh/Propeller"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0.4)
 mesh = SubResource("PrismMesh_jqxtr")
-skeleton = NodePath("../../..")
+skeleton = NodePath("")
 
-[node name="Blade2" type="MeshInstance3D" parent="Arena/ArenaMesh/Propeller"]
+[node name="Blade2" type="MeshInstance3D" parent="ArenaMesh/Propeller"]
 transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 0.4, 0, 0)
 mesh = SubResource("PrismMesh_jqxtr")
-skeleton = NodePath("../../..")
+skeleton = NodePath("")
 
-[node name="Blade3" type="MeshInstance3D" parent="Arena/ArenaMesh/Propeller"]
+[node name="Blade3" type="MeshInstance3D" parent="ArenaMesh/Propeller"]
 transform = Transform3D(-1, 8.74228e-08, 3.82137e-15, 0, -4.37114e-08, 1, 8.74228e-08, 1, 4.37114e-08, 0, 0, -0.4)
 mesh = SubResource("PrismMesh_jqxtr")
-skeleton = NodePath("../../..")
+skeleton = NodePath("")
 
-[node name="Blade4" type="MeshInstance3D" parent="Arena/ArenaMesh/Propeller"]
+[node name="Blade4" type="MeshInstance3D" parent="ArenaMesh/Propeller"]
 transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, -0.4, 0, 0)
 mesh = SubResource("PrismMesh_jqxtr")
-skeleton = NodePath("../../..")
+skeleton = NodePath("")
 
-[node name="Gear1" parent="Arena/ArenaMesh" instance=ExtResource("5_8f4n1")]
+[node name="Gear1" parent="ArenaMesh" instance=ExtResource("5_8f4n1")]
 transform = Transform3D(0.22, 0, 0, 0, 3, 0, 0, 0, 0.22, 0.372, -0.360112, 0.163)
 
-[node name="Rotate3D" type="Node" parent="Arena/ArenaMesh/Gear1"]
+[node name="Rotate3D" type="Node" parent="ArenaMesh/Gear1"]
 script = ExtResource("4_rxl61")
 rotation_speed = Vector3(0, 2, 0)
 
-[node name="Gear2" parent="Arena/ArenaMesh" instance=ExtResource("5_8f4n1")]
+[node name="Gear2" parent="ArenaMesh" instance=ExtResource("5_8f4n1")]
 transform = Transform3D(0.5, 0, 0, 0, 4, 0, 0, 0, 0.5, -0.212592, -1.40194, 0.318353)
 
-[node name="Rotate3D" type="Node" parent="Arena/ArenaMesh/Gear2"]
+[node name="Rotate3D" type="Node" parent="ArenaMesh/Gear2"]
 script = ExtResource("4_rxl61")
 rotation_speed = Vector3(0, -2, 0)
 
-[node name="Gear3" parent="Arena/ArenaMesh" instance=ExtResource("5_8f4n1")]
+[node name="Gear3" parent="ArenaMesh" instance=ExtResource("5_8f4n1")]
 transform = Transform3D(0.3, 0, 0, 0, 4, 0, 0, 0, 0.3, 0.661242, -0.563512, -0.66111)
 
-[node name="Rotate3D" type="Node" parent="Arena/ArenaMesh/Gear3"]
+[node name="Rotate3D" type="Node" parent="ArenaMesh/Gear3"]
 script = ExtResource("4_rxl61")
 
-[node name="Gear4" parent="Arena/ArenaMesh" instance=ExtResource("5_8f4n1")]
+[node name="Gear4" parent="ArenaMesh" instance=ExtResource("5_8f4n1")]
 transform = Transform3D(0.5, 0, 0, 0, 4, 0, 0, 0, 0.5, -0.18535, -3.51301, -0.259386)
 
-[node name="Rotate3D" type="Node" parent="Arena/ArenaMesh/Gear4"]
+[node name="Rotate3D" type="Node" parent="ArenaMesh/Gear4"]
 script = ExtResource("4_rxl61")
 rotation_speed = Vector3(0, 0.75, 0)
 
-[node name="OutsideArena" type="MeshInstance3D" parent="Arena"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.162931, 0)
+[node name="OutsideArena" type="MeshInstance3D" parent="ArenaMesh"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, -0.112931, 0)
 mesh = SubResource("TorusMesh_2txlt")
+skeleton = NodePath("")
 
-[node name="DeathWallMesh" type="MeshInstance3D" parent="Arena"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-material_override = ExtResource("6_eoeaa")
-transparency = 0.5
-cast_shadow = 0
-gi_mode = 0
-mesh = SubResource("CylinderMesh_x3pr3")
-skeleton = NodePath("../ArenaMesh")
-script = SubResource("GDScript_mcey0")
+[node name="Waymarks" type="Node3D" parent="."]
+transform = Transform3D(16, 0, 0, 0, 1, 0, 0, 0, 16, 0, 0, 0)
 
-[node name="Waymarks" type="Node3D" parent="Arena"]
-
-[node name="Waymark1" parent="Arena/Waymarks" instance=ExtResource("7_ysgts")]
+[node name="Waymark1" parent="Waymarks" instance=ExtResource("7_ysgts")]
 transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.392857, 0, 0)
 
-[node name="Waymark2" parent="Arena/Waymarks" instance=ExtResource("8_fhken")]
+[node name="Waymark2" parent="Waymarks" instance=ExtResource("8_fhken")]
 transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.707143, 0, 0)
 
-[node name="Waymark3" parent="Arena/Waymarks" instance=ExtResource("9_1uibw")]
+[node name="Waymark3" parent="Waymarks" instance=ExtResource("9_1uibw")]
 transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, 0.392857)
 
-[node name="Waymark4" parent="Arena/Waymarks" instance=ExtResource("10_dfa83")]
+[node name="Waymark4" parent="Waymarks" instance=ExtResource("10_dfa83")]
 transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.392857, 0, 0.392857)
 
-[node name="WaymarkA" parent="Arena/Waymarks" instance=ExtResource("11_vne3b")]
+[node name="WaymarkA" parent="Waymarks" instance=ExtResource("11_vne3b")]
 transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, -0.660714)
 
-[node name="WaymarkD" parent="Arena/Waymarks" instance=ExtResource("12_jtx5j")]
+[node name="WaymarkD" parent="Waymarks" instance=ExtResource("12_jtx5j")]
 transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, -0.696429, 0, 0)
 
-[node name="WaymarkB" parent="Arena/Waymarks" instance=ExtResource("13_rpjjm")]
+[node name="WaymarkB" parent="Waymarks" instance=ExtResource("13_rpjjm")]
 transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.613009, 9.53674e-07, -0.426351)
 
-[node name="WaymarkC" parent="Arena/Waymarks" instance=ExtResource("14_hryym")]
+[node name="WaymarkC" parent="Waymarks" instance=ExtResource("14_hryym")]
 transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, 0.678571)
 
 [node name="Director" type="Node" parent="."]
@@ -302,6 +292,16 @@ script = SubResource("GDScript_jtu7f")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DeathWall"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_g0r1x")
+
+[node name="DeathWallMesh" type="MeshInstance3D" parent="DeathWall"]
+transform = Transform3D(16, 0, 0, 0, 1, 0, 0, 0, 16, 0, 0.4, 0)
+material_override = ExtResource("6_eoeaa")
+transparency = 0.5
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("CylinderMesh_x3pr3")
+skeleton = NodePath("../../ArenaMesh")
+script = SubResource("GDScript_mcey0")
 
 [node name="PointsOfInterest" type="Node3D" parent="."]
 
@@ -323,13 +323,13 @@ duration = 3.0
 
 [node name="AppearFlash Alex" type="Node" parent="Timeline" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
-location = NodePath("../../PointsOfInterest/AlexSpawn")
 scene = ExtResource("21_ktk5x")
+location = NodePath("../../PointsOfInterest/AlexSpawn")
 
 [node name="Alex Spawn" type="Node" parent="Timeline" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
-location = NodePath("../../PointsOfInterest/AlexSpawn")
 scene = ExtResource("21_rxwue")
+location = NodePath("../../PointsOfInterest/AlexSpawn")
 
 [node name="RandomChoice" type="Node" parent="Timeline"]
 script = ExtResource("22_8e7x8")
@@ -339,36 +339,68 @@ script = ExtResource("20_r3i7h")
 
 [node name="AppearFlash Left" type="Node" parent="Timeline/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
-location = NodePath("../../../../PointsOfInterest/LeftSpawn")
 scene = ExtResource("21_ktk5x")
+location = NodePath("../../../../PointsOfInterest/LeftSpawn")
 
 [node name="CC Left" type="Node" parent="Timeline/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
-location = NodePath("../../../../PointsOfInterest/LeftSpawn")
 scene = ExtResource("23_waxt0")
+location = NodePath("../../../../PointsOfInterest/LeftSpawn")
 
 [node name="BJ Right" type="Node" parent="Timeline/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
-location = NodePath("../../../../PointsOfInterest/RightSpawn")
 scene = ExtResource("19_hjsx0")
+group = "bj"
+location = NodePath("../../../../PointsOfInterest/RightSpawn")
+offset = Vector3(0, 35, 0)
 
 [node name="CC Right BJ Left" type="Node" parent="Timeline/RandomChoice"]
 script = ExtResource("20_r3i7h")
 
 [node name="AppearFlash Right" type="Node" parent="Timeline/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
-location = NodePath("../../../../PointsOfInterest/RightSpawn")
 scene = ExtResource("21_ktk5x")
+location = NodePath("../../../../PointsOfInterest/RightSpawn")
 
 [node name="CC Right" type="Node" parent="Timeline/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
-location = NodePath("../../../../PointsOfInterest/RightSpawn")
 scene = ExtResource("23_waxt0")
+location = NodePath("../../../../PointsOfInterest/RightSpawn")
 
 [node name="BJ Left" type="Node" parent="Timeline/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
-location = NodePath("../../../../PointsOfInterest/LeftSpawn")
 scene = ExtResource("19_hjsx0")
+group = "bj"
+location = NodePath("../../../../PointsOfInterest/LeftSpawn")
+offset = Vector3(0, 35, 0)
+
+[node name="BJSpinEntrance" type="Node" parent="Timeline"]
+script = ExtResource("25_2ftnp")
+
+[node name="BJ Gravity" type="Node" parent="Timeline/BJSpinEntrance"]
+script = ExtResource("25_oxfcu")
+group_to_move = "bj"
+relative_destination = Vector3(0, -35, 0)
+duration = 0.4
+transition_type = 3
+ease_type = 1
+
+[node name="BJ Spin" type="Node" parent="Timeline/BJSpinEntrance"]
+script = ExtResource("20_r3i7h")
+
+[node name="TTRotate" type="Node" parent="Timeline/BJSpinEntrance/BJ Spin"]
+script = ExtResource("27_eat0b")
+group_to_rotate = "bj"
+rotate_by = 360.0
+duration = 0.25
+
+[node name="Stop Spinning" type="Node" parent="Timeline/BJSpinEntrance/BJ Spin"]
+script = ExtResource("27_eat0b")
+group_to_rotate = "bj"
+rotate_by = 360.0
+duration = 0.5
+transition_type = 1
+ease_type = 1
 
 [connection signal="fade_and_restart" from="Director" to="ScreenFade" method="_on_fade_and_restart"]
 [connection signal="area_exited" from="DeathWall" to="DeathWall" method="_on_area_exited"]

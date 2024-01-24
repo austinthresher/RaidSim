@@ -3,7 +3,6 @@ extends Node
 var debug = true
 
 signal event_signal(ev_name : String, data : Dictionary)
-signal mechanic_signal(mch_name : String, data : Dictionary)
 signal log_signal(message : String)
 
 var start_time : float
@@ -15,13 +14,9 @@ func _ready():
 func reset():
     start_time = Time.get_ticks_msec()
 
-func event(ev_name : String, data : Dictionary = {}):
+func notify(ev_name : String, data : Dictionary = {}):
     log_debug("event", ev_name, data)
-    mechanic_signal.emit(ev_name, data)
-
-func mechanic(mch_name : String, data : Dictionary = {}):
-    log_debug("mech", mch_name, data)
-    mechanic_signal.emit(mch_name, data)
+    event_signal.emit(ev_name, data)
 
 func log(message : String):
     log_debug("log", message)

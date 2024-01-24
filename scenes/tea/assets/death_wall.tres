@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cs5voaiulxbyv" path="res://assets/textures/deathwall.png" id="1_haqhu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k6mmw"]
-render_priority = -1
+render_priority = -2
 transparency = 1
 cull_mode = 2
 depth_draw_mode = 2
@@ -15,7 +15,7 @@ uv1_scale = Vector3(100, 1, 1)
 grow_amount = -0.001
 
 [resource]
-render_priority = -2
+render_priority = -3
 next_pass = SubResource("StandardMaterial3D_k6mmw")
 transparency = 1
 blend_mode = 1

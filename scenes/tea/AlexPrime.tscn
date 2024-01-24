@@ -166,8 +166,8 @@ disable_receive_shadows = true
 
 [sub_resource type="PrismMesh" id="PrismMesh_tsosf"]
 material = SubResource("StandardMaterial3D_orom1")
-left_to_right = 1.8
-size = Vector3(11.26, 6.93, 0.25)
+left_to_right = 1.5
+size = Vector3(12.68, 7.02, 2.235)
 
 [sub_resource type="Animation" id="Animation_h0ifn"]
 resource_name = "Idle"
@@ -907,7 +907,7 @@ _data = {
 script = SubResource("GDScript_ddpgm")
 
 [node name="LowerBody" type="MeshInstance3D" parent="."]
-transform = Transform3D(2, 0, 0, 0, 1.95965, 0.399694, 0, -0.399694, 1.95965, 0, 0.582964, 2.45757)
+transform = Transform3D(1.5, 0, 0, 0, 1.46974, 0.299771, 0, -0.299771, 1.46974, 0, 0.582964, 2.45757)
 material_override = SubResource("StandardMaterial3D_muyym")
 mesh = SubResource("CylinderMesh_537tw")
 
@@ -978,12 +978,12 @@ mesh = SubResource("SphereMesh_vfxys")
 skeleton = NodePath("../../../..")
 
 [node name="LeftWing" type="MeshInstance3D" parent="LowerBody/UpperBody"]
-transform = Transform3D(0.492404, -0.0210047, -0.0842455, 0.0501684, -0.327132, 0.374792, -0.0708631, -0.377552, -0.320054, -7.5, 1.39178, 3.44449)
+transform = Transform3D(0.492404, -0.0210045, -0.0842448, 0.0501682, -0.327132, 0.374792, -0.0708626, -0.377552, -0.320054, -7.5, 1.39178, 3.44449)
 mesh = SubResource("PrismMesh_tsosf")
 skeleton = NodePath("../../..")
 
 [node name="RightWing" type="MeshInstance3D" parent="LowerBody/UpperBody"]
-transform = Transform3D(-0.492404, 0.0210048, -0.0842455, 0.0501684, -0.327132, -0.374793, -0.0708632, -0.377552, 0.320054, 7.5, 1.39178, 3.44449)
+transform = Transform3D(-0.492404, 0.021005, -0.0842454, 0.0501682, -0.327132, -0.374793, -0.0708633, -0.377552, 0.320054, 7.5, 1.39178, 3.44449)
 mesh = SubResource("PrismMesh_tsosf")
 skeleton = NodePath("../../..")
 

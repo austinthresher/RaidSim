@@ -63,7 +63,7 @@ func behavior_move_and_face(target : Transform3D):
 
 func behavior_follow_node(what : Node3D):
     if what is RoundLocation:
-        behavior_move_absolute(what.global_position + what.slots[bot.thmr_prio])
+        behavior_move_absolute(what.slots[bot.thmr_prio].global_position)
     elif what is DirectionalLocation:
         behavior_move_and_face(what.global_transform)
     else:

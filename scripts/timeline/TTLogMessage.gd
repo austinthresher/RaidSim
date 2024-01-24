@@ -2,6 +2,6 @@ class_name TTLogMessage extends TimelineTree
 
 @export var message : String
 
-func started():
+func when_started():
     Events.log(message)
     finish()

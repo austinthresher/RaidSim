@@ -21,10 +21,10 @@ func group_one(n : int):
 
 func _ready():
     character.status_added.connect(on_status_added)
-    Events.mechanic_signal.connect(on_mechanic)
+    Events.event_signal.connect(on_event)
 
-func on_mechanic(mch_name : String, _data : Dictionary):
-    match mch_name:
+func on_event(ev_name : String, _data : Dictionary):
+    match ev_name:
         "tea_lc_explosion":
             explosion_counter += 1
             var timing = arms_length_timing[lc_number-1]
@@ -56,7 +56,7 @@ func on_status_added(si : StatusInstance):
 
     var poi : Node3D = get_tree().root.find_child("PointsOfInterest", true, false)
     const move_time = 2.2
-    
+
     control.behavior_queue.clear()
     control.behavior_queue.push_back({name="idle", duration=0.5})
     control.behavior_queue.push_back({name="spread", duration=1.5, amount=2.5})
@@ -81,7 +81,7 @@ func on_status_added(si : StatusInstance):
     else:
         first = "Safe"
         second = "Even"
-    
+
     control.follow(rel.find_child("Even"), move_time)
     match lc_number:
         1:
@@ -108,5 +108,5 @@ func on_status_added(si : StatusInstance):
         8:
             control.follow(rel.find_child(first), move_time * 5)
             control.follow(rel.find_child(second), move_time * 3)
-    
+
     control.goto(poi, 2.0)

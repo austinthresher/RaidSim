@@ -3,10 +3,10 @@ class_name TTDelay extends TimelineTree
 @export var duration : float
 var _remaining : float = 0
 
-func started():
+func when_started():
     _remaining = duration
 
-func running(delta : float):
+func when_running(delta : float):
     if _remaining > 0:
         _remaining -= delta
     else:

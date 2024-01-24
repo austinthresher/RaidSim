@@ -38,7 +38,6 @@ var style : Style:
 
 func _ready():
     if get_parent() is Entity:
-        print(get_parent())
         get_parent().entity_setup.connect(_on_entity_setup)
         get_parent().died.connect(_on_died)
     else:

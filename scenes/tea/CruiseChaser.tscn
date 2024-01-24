@@ -26,7 +26,7 @@ func _ready():
 func start():
     animation.play(\"Idle_Sword\")
     if slash_target:
-        Events.mechanic(\"tea_lc_cc_appear\")
+        Events.notify(\"tea_lc_cc_appear\")
         rotation.y = slash_target.facing_angle()
         global_position = slash_target.global_position - Vector3.FORWARD.rotated(Vector3.UP, rotation.y) * 2
         slash()
@@ -38,7 +38,7 @@ func slash():
     animation.play(\"Sword_Slash\", -1, 1.5)
     transform = transform.looking_at(Character.target_living_position(slash_target))
     Scene.instantiate_at(LimitSlash, global_position).rotation.y = rotation.y
-    Events.mechanic(\"tea_lc_cc_slash\")
+    Events.notify(\"tea_lc_cc_slash\")
     await get_tree().create_timer(1.325).timeout
     animation.play(\"Idle_Sword\")
     dash()
@@ -51,7 +51,7 @@ func dash():
     d.global_transform = global_transform
     $DashEffect.visible = true
     moving = true
-    Events.mechanic(\"tea_lc_cc_dash\")
+    Events.notify(\"tea_lc_cc_dash\")
     rotation.x = -PI/5
 
 var t : float = 0
@@ -83,33 +83,31 @@ disable_receive_shadows = true
 script = SubResource("GDScript_gxqxq")
 
 [node name="CharacterArmature" parent="." index="0"]
-transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 5, 0, 1, 0.20221)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 1, 0.20221)
 
 [node name="Skeleton3D" parent="CharacterArmature" index="0"]
+unique_name_in_owner = true
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0.0504317)
-bones/1/position = Vector3(0.000317227, 0.600073, 0.0770858)
-bones/1/rotation = Quaternion(-2.03294e-10, 0.23553, 1.39698e-09, 0.971867)
+bones/1/position = Vector3(0.0260337, 0.592562, 0.0545761)
+bones/1/rotation = Quaternion(0.0160671, 0.235048, -0.0463862, 0.970743)
+bones/2/rotation = Quaternion(0.000474975, 0.000474975, 0.000474975, 0.997475)
 bones/3/rotation = Quaternion(-0.0289508, 4.36578e-07, -1.83067e-08, 0.999581)
-bones/4/rotation = Quaternion(0.0538, -0.236978, 0.0193328, 0.969831)
-bones/5/rotation = Quaternion(0.110354, 8.27152e-10, -7.24526e-08, 0.993892)
-bones/6/rotation = Quaternion(0.177889, 1.41633e-06, 1.2098e-07, 0.984051)
-bones/7/rotation = Quaternion(-0.0255108, -0.00027528, 0.000120572, 0.999674)
+bones/4/rotation = Quaternion(0.0538, -0.236978, 0.0193327, 0.969831)
+bones/5/rotation = Quaternion(0.110354, 2.24724e-11, -6.70514e-08, 0.993892)
+bones/7/rotation = Quaternion(-0.0255107, -0.000275281, 0.000120571, 0.999674)
 bones/8/rotation = Quaternion(0.455516, 0.839962, 0.109005, -0.27402)
 bones/9/rotation = Quaternion(0.676818, -0.405348, -0.383493, -0.480149)
-bones/10/rotation = Quaternion(-0.119356, -0.0367248, -0.126041, 0.984134)
+bones/10/rotation = Quaternion(-0.119356, -0.0367248, -0.12604, 0.984134)
 bones/11/rotation = Quaternion(0.00255057, 0.0167971, -0.0248683, 0.999546)
 bones/12/rotation = Quaternion(-0.455516, 0.839962, 0.109005, 0.274019)
-bones/13/rotation = Quaternion(-0.629334, -0.308838, -0.43537, 0.564811)
+bones/13/rotation = Quaternion(-0.610085, -0.135726, -0.15782, 0.764505)
 bones/14/rotation = Quaternion(-0.216918, -0.181213, 0.26972, 0.920521)
-bones/15/rotation = Quaternion(0.00196379, -0.020558, -0.00395021, 0.999779)
-bones/17/rotation = Quaternion(-0.337757, -0.0978523, 0.920044, -0.172813)
-bones/18/rotation = Quaternion(0.179172, 0.681362, -0.157518, 0.691977)
-bones/19/rotation = Quaternion(0.587707, 0.163762, 0.771578, 0.180138)
-bones/20/rotation = Quaternion(0.250337, -0.661496, 0.220082, 0.671802)
-bones/21/rotation = Quaternion(0.614414, 0.348044, -0.346153, 0.617689)
+bones/17/rotation = Quaternion(-0.601092, 0.33779, 0.677447, -0.256226)
+bones/18/rotation = Quaternion(0.256378, 0.659474, -0.225393, 0.669748)
+bones/19/rotation = Quaternion(0.342864, 0.16294, 0.869192, 0.316859)
+bones/20/rotation = Quaternion(0.231359, -0.667499, 0.203398, 0.677899)
 bones/22/rotation = Quaternion(-0.00267377, 3.38553e-05, -9.05216e-08, 0.999996)
 bones/23/rotation = Quaternion(0.704033, 0.0409685, -0.04079, 0.70781)
-bones/24/rotation = Quaternion(-0.00267377, -3.40937e-05, 9.11591e-08, 0.999996)
 
 [node name="Cube_000" parent="CharacterArmature/Skeleton3D" index="0"]
 surface_material_override/0 = SubResource("StandardMaterial3D_jpmxm")

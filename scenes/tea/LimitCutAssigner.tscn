@@ -20,7 +20,7 @@ func _on_timeout():
     nums.shuffle()
     for p in get_tree().get_nodes_in_group(\"players\"):
         p.add_status(nums.pop_back())
-    Events.mechanic(\"tea_lc_numbers\")
+    Events.notify(\"tea_lc_numbers\")
 "
 
 [node name="LimitCutAssigner" type="Timer"]

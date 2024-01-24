@@ -1,6 +1,6 @@
 class_name TTParallel extends TimelineTree
 
-func running(delta : float):
+func when_running(delta : float):
     var still_going : bool = false
     for c in get_children():
         match c.state:

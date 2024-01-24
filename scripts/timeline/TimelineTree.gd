@@ -13,17 +13,14 @@ func _process(delta):
     match state:
         State.IDLE:
             _state = State.RUNNING
-            started()
+            when_started()
         State.RUNNING:
-            running(delta)
+            when_running(delta)
         State.FINISHED:
-            finished()
+            when_finished()
             set_process(false)
 
-## To be called when the node has completed.
-## Not to be confused with finished(), which is meant to be overriden.
-## This is separate so that multiple calls to finish() still only call
-## finished() once.
+## To be called by child classes when the node has completed.
 func finish():
     _state = State.FINISHED
 
@@ -35,11 +32,11 @@ func restart():
     _state = State.IDLE
     start()
 
-func started():
+func when_started():
     pass
 
-func running(_delta : float):
+func when_running(_delta : float):
     pass
 
-func finished():
+func when_finished():
     pass

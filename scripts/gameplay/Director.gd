@@ -8,7 +8,7 @@ const player_input = preload("res://scenes/gameplay/PlayerInput.tscn")
 
 @export var bot_spectate_mode : bool = false
 
-@onready var spawn_point : Marker3D = $"../Arena/PlayerSpawn"
+@onready var spawn_point : Marker3D = %PlayerSpawn
 
 func about(pos : Vector3, dist : float = 1.0):
     return Vector3(pos.x + randf_range(-dist, dist), pos.y, pos.z + randf_range(-dist, dist))

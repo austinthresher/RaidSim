@@ -37,6 +37,12 @@ const ANIM_DELTA = 0.2
 const sprint_status = preload("res://assets/resources/statuses/SprintStatus.tres")
 const arms_length_status = preload("res://assets/resources/statuses/ArmsLengthStatus.tres")
 
+## Unused right now, might try to correctly rotate body later
+var skeleton : Skeleton3D
+var leg_pivot : int
+var body_pivot : int
+
+
 var thmr_prio : int:
     get:
         return XIV.THMR_PRIO[role][group]
@@ -55,6 +61,9 @@ func initialize(ch_name : String, job_model : PackedScene, ch_role : XIV.Role, c
     var m = job_model.instantiate()
     model = m.find_child("Body")
     animation = m.find_child("AnimationTree")
+    skeleton = m.find_child("Skeleton3D", true, false)
+    leg_pivot = skeleton.find_bone("Torso")
+    body_pivot = skeleton.find_bone("Bone")
     add_child(m)
     self.died.connect(_on_died)
     for g in XIV.ROLE_GROUPS[role]:
@@ -78,6 +87,9 @@ func _update_cooldowns(delta : float) -> void:
     else: sprint_cooldown = 0.0
     if arms_length_cooldown > 0.0: arms_length_cooldown -= delta
     else: arms_length_cooldown = 0.0
+
+
+var tt : float = 0
 
 func update(delta : float) -> void:
     _update_cooldowns(delta)

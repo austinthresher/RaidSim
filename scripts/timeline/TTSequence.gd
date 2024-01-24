@@ -7,12 +7,12 @@ class_name TTSequence extends TimelineTree
 var _child_queue : Array[Node]
 var _delay_timer : float = 0.0
 
-func started():
-    _child_queue = get_children()
+func when_started():
+    _child_queue = get_children().duplicate()
     if random_order:
         _child_queue.shuffle()
 
-func running(delta : float):
+func when_running(delta : float):
     if _child_queue.is_empty():
         finish()
         return
@@ -24,7 +24,7 @@ func running(delta : float):
         State.IDLE:
             active.start()
         State.RUNNING:
-            active.running(delta)
+            active.when_running(delta)
         State.FINISHED:
             _child_queue.pop_front()
             _delay_timer = delay_between_steps

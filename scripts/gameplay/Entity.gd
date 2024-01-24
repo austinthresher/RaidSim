@@ -133,14 +133,14 @@ func move(dir : Vector2, angle : float = 0):
         move_dir = Vector2.ZERO
 
 func die(cause : String = ""):
-    if alive:
+    if alive and Scene.running:
         alive = false
         died.emit()
-        Events.event("death", {"who": self})
+        Events.notify("death", {"who": self})
         if not cause.is_empty():
-            Events.log(name + " is defeated by " + cause + ".")
+            Events.notify(name + " is defeated by " + cause + ".")
         else:
-            Events.log(name + " is defeated.")
+            Events.notify(name + " is defeated.")
 
 func knockback(kb_velocity : Vector2, kb_duration : float, can_resist : bool = true):
     if not knockback_resist or not can_resist:
