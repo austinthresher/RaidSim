@@ -1,4 +1,4 @@
-[gd_scene load_steps=93 format=3 uid="uid://ch638csfmu1fp"]
+[gd_scene load_steps=91 format=3 uid="uid://ch638csfmu1fp"]
 
 [ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_7r83d"]
 [ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_r8jvv"]
@@ -30,8 +30,6 @@
 [ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="25_sevmv"]
 [ext_resource type="Script" path="res://scripts/timeline/TTRotate.gd" id="27_eat0b"]
 [ext_resource type="Script" path="res://scripts/timeline/TTPlayAnimation.gd" id="28_p7pav"]
-[ext_resource type="Script" path="res://scripts/timeline/TTWaitForEvent.gd" id="31_c7jxu"]
-[ext_resource type="Script" path="res://scripts/timeline/TTEvent.gd" id="32_73nyt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vcmyr"]
 sky_top_color = Color(0.721569, 0.717647, 0.592157, 1)
@@ -5386,10 +5384,6 @@ group_to_rotate = "bj"
 rotate_by = 360.0
 duration = 0.25
 
-[node name="TTWaitForEvent" type="Node" parent="Timeline/BJSpinEntrance/BJ Spin"]
-script = ExtResource("31_c7jxu")
-event_name = "test_event"
-
 [node name="Stop Spinning" type="Node" parent="Timeline/BJSpinEntrance/BJ Spin"]
 script = ExtResource("27_eat0b")
 group_to_rotate = "bj"
@@ -5397,17 +5391,6 @@ rotate_by = 360.0
 duration = 0.5
 transition_type = 1
 ease_type = 1
-
-[node name="TTSequence" type="Node" parent="Timeline/BJSpinEntrance"]
-script = ExtResource("20_r3i7h")
-
-[node name="TTDelay" type="Node" parent="Timeline/BJSpinEntrance/TTSequence"]
-script = ExtResource("23_x5vhr")
-duration = 5.0
-
-[node name="Node" type="Node" parent="Timeline/BJSpinEntrance/TTSequence"]
-script = ExtResource("32_73nyt")
-event_name = "test_event"
 
 [connection signal="fade_and_restart" from="Director" to="ScreenFade" method="_on_fade_and_restart"]
 [connection signal="area_exited" from="DeathWall" to="DeathWall" method="_on_area_exited"]
