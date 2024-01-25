@@ -22,12 +22,12 @@ func _process(delta):
         position.y -= delta * 100
         if position.y <= 0:
             if not timestop_entrance:
-                animation.play(\"Death\", 0.1, 2.0, true)
+                #animation.play(\"Death\", 0.1, 2.0, true)
                 var s = Shockwave.instantiate()
                 s.radius = 15
                 add_child(s)
                 await get_tree().create_timer(0.05).timeout
-                animation.play(\"Dance\", 0.1)
+                #animation.play(\"Dance\", 0.1)
                 var d = Death.instantiate()
                 d.effects.append(DieEffect.new())
                 d.radius = 25
