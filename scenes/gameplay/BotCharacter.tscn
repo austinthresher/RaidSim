@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dhidb6qq42u1v" path="res://scenes/gameplay/Character.tscn" id="1_vjhsm"]
 [ext_resource type="Script" path="res://scripts/gameplay/BotLowLevelController.gd" id="2_3e0m0"]
 [ext_resource type="Script" path="res://scripts/gameplay/BotHighLevelController.gd" id="3_egnkl"]
-[ext_resource type="Script" path="res://scripts/gameplay/TEA_LC_Bot.gd" id="4_ewiy3"]
+[ext_resource type="Script" path="res://scripts/ai/TEA_LimitCut_AI.gd" id="4_2f7gp"]
 
 [node name="NewBot" instance=ExtResource("1_vjhsm")]
 
@@ -16,4 +16,4 @@ unique_name_in_owner = true
 script = ExtResource("3_egnkl")
 
 [node name="TEA_LC_Bot" type="Node3D" parent="." index="4"]
-script = ExtResource("4_ewiy3")
+script = ExtResource("4_2f7gp")

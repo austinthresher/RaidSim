@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Status" load_steps=4 format=3 uid="uid://bswd5ga56cyca"]
+
+[ext_resource type="Texture2D" uid="uid://bnr0v8vkgt1c0" path="res://assets/ui/status/sprint.png" id="1_4guw6"]
+[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_od4he"]
+
+[sub_resource type="GDScript" id="GDScript_ukepo"]
+script/source = "func added(c : Character, _si : StatusInstance):
+	c.sprinting = true
+
+func removed(c : Character, _si : StatusInstance):
+	c.sprinting = false"
+
+[resource]
+script = ExtResource("2_od4he")
+display_name = "Sprint"
+icon = ExtResource("1_4guw6")
+tooltip = "Movement speed is increased."
+unique_name = &"sprint"
+multiple_behavior = 0
+duration = 10.0
+hide_duration = false
+hidden = null
+esuna = null
+is_debuff = false
+status_script = SubResource("GDScript_ukepo")

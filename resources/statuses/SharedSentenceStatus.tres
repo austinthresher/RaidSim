@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://y8roi45uxe0n"]
+
+[ext_resource type="Texture2D" uid="uid://cd7w6i1g8voly" path="res://assets/ui/status/shared_sentence.png" id="1_5t1s8"]
+[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_gf6ky"]
+
+[resource]
+script = ExtResource("2_gf6ky")
+display_name = "Shared Sentence"
+icon = ExtResource("1_5t1s8")
+tooltip = "You are convicted for a crime committed by you and your peers."
+unique_name = &"shared_sentence"
+multiple_behavior = 0
+duration = 10.0
+hide_duration = true
+hidden = false
+esuna = false
+is_debuff = true

@@ -19,11 +19,16 @@ var timer : float:
     get:
         return float($Timer.text)
 
+
+
 func update(s : StatusInstance):
     icon = s.status.icon
-    timer = s.remaining
     tooltip_text = s.status.display_name + \"\\n\" + s.status.tooltip
     visible = true
+    if s.status.duration <= 0 or s.status.hide_duration:
+        $Timer.text = \" \"
+    else:
+        timer = s.remaining
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_we2py"]

@@ -1,17 +1,19 @@
-[gd_scene load_steps=12 format=3 uid="uid://d1t4gt3agpktb"]
+[gd_scene load_steps=13 format=3 uid="uid://d1t4gt3agpktb"]
 
 [ext_resource type="PackedScene" uid="uid://cr8mvn8vl61dp" path="res://scenes/tea/animations/Slash90.tscn" id="1_y64ta"]
 [ext_resource type="PackedScene" uid="uid://bhcmqmqhpkqa6" path="res://scenes/gameplay/ConeEffectZone.tscn" id="2_d4wnp"]
 [ext_resource type="Script" path="res://scripts/effects/DieIfStatusFoundEffect.gd" id="3_8lbs0"]
 [ext_resource type="Script" path="res://scripts/effects/KnockbackEffect.gd" id="3_n6txq"]
 [ext_resource type="Script" path="res://scripts/effects/GiveStatusEffect.gd" id="4_laweu"]
-[ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://assets/resources/statuses/LCMagicVulnStatus.tres" id="5_ajqjt"]
-[ext_resource type="Resource" uid="uid://csinsd8tascxu" path="res://assets/resources/statuses/LCPhysVulnStatus.tres" id="6_yelno"]
+[ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://resources/statuses/LCMagicVulnStatus.tres" id="5_ajqjt"]
+[ext_resource type="Resource" uid="uid://csinsd8tascxu" path="res://resources/statuses/LCPhysVulnStatus.tres" id="6_yelno"]
+[ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="7_w26m2"]
 
 [sub_resource type="Resource" id="Resource_2skdt"]
 script = ExtResource("3_8lbs0")
 status_unique_name = &"phys_vuln"
 cause_of_death = "Alpha Sword"
+snapshot_delay = 0.2
 
 [sub_resource type="Resource" id="Resource_1i8d4"]
 script = ExtResource("3_n6txq")
@@ -19,20 +21,27 @@ type = 0
 strength = 12.0
 duration = 0.25
 can_resist = true
+snapshot_delay = 0.2
 
 [sub_resource type="Resource" id="Resource_fuw2e"]
 script = ExtResource("4_laweu")
 status = ExtResource("5_ajqjt")
+snapshot_delay = 0.2
 
 [sub_resource type="Resource" id="Resource_b6p07"]
 script = ExtResource("4_laweu")
 status = ExtResource("6_yelno")
+snapshot_delay = 0.2
 
 [node name="LimitSlash" type="Node3D"]
-
-[node name="Slash90" parent="." instance=ExtResource("1_y64ta")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
 [node name="ConeEffectZone" parent="." instance=ExtResource("2_d4wnp")]
 radius = 25.0
 effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_2skdt"), SubResource("Resource_1i8d4"), SubResource("Resource_fuw2e"), SubResource("Resource_b6p07")])
+
+[node name="DelayActive" type="Node3D" parent="."]
+script = ExtResource("7_w26m2")
+delay = 0.2
+
+[node name="Slash90" parent="DelayActive" instance=ExtResource("1_y64ta")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)

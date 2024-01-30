@@ -1,39 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://bhcmqmqhpkqa6"]
+[gd_scene load_steps=4 format=3 uid="uid://bhcmqmqhpkqa6"]
 
-[sub_resource type="GDScript" id="GDScript_n85ta"]
-resource_name = "ConeEffectZone"
-script/source = "extends EffectZone
-
-@export var radius : float = 1.0
-@export var arc_degrees : float = 90
-
-@onready var arc : float = deg_to_rad(arc_degrees)
-@onready var shape : CollisionShape3D = $CollisionShape3D
-
-func _ready():
-	shape.shape.radius = radius
-
-var timer = 1
-func _physics_process(_delta):
-	if timer:
-		timer -= 1
-	else:
-		queue_free()
-
-func _on_area_entered(area):
-	var v1 : Vector3 = area.global_position - global_position
-	var v2 : Vector3 = -global_transform.basis.z
-	var a : float = v1.angle_to(v2)
-	if abs(a) < arc/2:
-		apply(area.get_parent())
-"
+[ext_resource type="Script" path="res://scripts/gameplay/effect_zones/ConeEffectZone.gd" id="1_1tpcc"]
+[ext_resource type="PackedScene" uid="uid://dyvfreg4l0k8w" path="res://scenes/gameplay/SnapshotPreview.tscn" id="2_nmbs3"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ot1ik"]
 
 [node name="ConeEffectZone" type="Area3D"]
-script = SubResource("GDScript_n85ta")
+script = ExtResource("1_1tpcc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("SphereShape3D_ot1ik")
 
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[node name="SnapshotPreview" parent="." instance=ExtResource("2_nmbs3")]

@@ -5,7 +5,11 @@ signal entity_setup(entity_name : String, style : Nameplate.Style)
 signal status_added(status : StatusInstance)
 signal status_removed(status : StatusInstance)
 
-const DEFAULT_SPEED = 6.12
+# previously was 6.12, re-measured from game footage
+const DEFAULT_SPEED = 6.0
+
+## Used for nameplate height and tether position
+const DEFAULT_HEIGHT = 1.0
 const TURN_DELTA = 0.15
 const MOVE_DELTA = 0.25
 
@@ -18,6 +22,8 @@ var turn_to : float = 0
 var turn_angle : float = 0
 var turn_timer : float = 1.0
 var move_tween : float = 0
+
+var height : float = DEFAULT_HEIGHT
 
 ## Used to simulate analog movement / slowing down near a point
 var move_scale : float = 1.0
@@ -80,12 +86,18 @@ func add_status(status : Status, even_if_dead : bool = false):
             _add_status_instance(si)
 
 func _add_status_instance(si : StatusInstance):
-    si.character = self
+    si.entity = self
     si.added()
     if si.visual_effect != null: add_visual_effect(si.visual_effect)
     if alive:
         status_added.emit(si)
     statuses.append(si)
+
+## Removes a [StatusInstance] by unique_name if it's present
+func remove_status(unique_name : StringName, show_notification : bool = true):
+    var s = find_status(unique_name)
+    if s:
+        remove_status_instance(s, show_notification)
 
 ## Removes a specific [StatusInstance]
 func remove_status_instance(si : StatusInstance, show_notification : bool = true):
@@ -133,19 +145,19 @@ func move(dir : Vector2, angle : float = 0):
         move_dir = Vector2.ZERO
 
 func die(cause : String = ""):
-    if alive and Scene.running:
+    if alive:
         alive = false
         died.emit()
         Events.notify("death", {"who": self})
         if not cause.is_empty():
-            Events.notify(name + " is defeated by " + cause + ".")
+            Events.log(name + " is defeated by " + cause + ".")
         else:
-            Events.notify(name + " is defeated.")
+            Events.log(name + " is defeated.")
 
-func knockback(kb_velocity : Vector2, kb_duration : float, can_resist : bool = true):
-    if not knockback_resist or not can_resist:
-        knockback_velocity = kb_velocity
-        knockback_timer = kb_duration
+## Knockback resist is handled when the effect is applied, this ignores it
+func knockback(kb_velocity : Vector2, kb_duration : float):
+    knockback_velocity = kb_velocity
+    knockback_timer = kb_duration
 
 func _process(delta):
     if not alive: return

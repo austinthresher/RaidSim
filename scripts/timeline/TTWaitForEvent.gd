@@ -7,9 +7,11 @@ var _event_happened : bool = false
 func _ready():
     super()
     Events.event_signal.connect(_on_event)
+    assert_no_children()
 
 func _on_event(ev_name : String, _data : Dictionary):
-    _event_happened = true
+    if ev_name == event_name:
+        _event_happened = true
 
 func when_running(_delta : float):
     if _event_happened:

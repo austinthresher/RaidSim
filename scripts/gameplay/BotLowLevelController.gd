@@ -27,7 +27,7 @@ func _smooth_move(dest : Vector3):
 
 func _face_dir(target : Transform3D):
     var dir = -target.basis.z
-    if bot.forward.dot(dir) < 0.9:
+    if bot.forward.dot(dir) < 0.95:
         move_dir = Vector2(dir.x, dir.z) * 0.25
 
 func behavior_idle():
@@ -48,7 +48,7 @@ func behavior_spread(amount : float):
 func behavior_move_absolute(where : Vector3):
     var dist : float = global_position.distance_to(where)
     #if dist > smooth_dist:
-    #    _smooth_move(where)
+        #_smooth_move(where)
     #el
     if dist > close_enough:
         _direct_move(where)
@@ -56,7 +56,7 @@ func behavior_move_absolute(where : Vector3):
         move_dir = Vector2.ZERO
 
 func behavior_move_and_face(target : Transform3D):
-    behavior_move_absolute(target.origin)
+    behavior_move_absolute(target.translated_local(Vector3.BACK*0.5).origin)
     if move_dir == Vector2.ZERO:
         _face_dir(target)
 

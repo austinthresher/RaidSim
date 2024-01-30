@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://vl2e058um4c1"]
+
+[sub_resource type="GDScript" id="GDScript_a2k0s"]
+script/source = "extends Node3D
+
+func _ready():
+    add_child(MeshBuilder.donut(5.0, 2.0))
+"
+
+[node name="Node3D" type="Node3D"]
+script = SubResource("GDScript_a2k0s")

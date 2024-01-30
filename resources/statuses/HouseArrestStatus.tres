@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Status" load_steps=5 format=3 uid="uid://cubk8gx62cx6a"]
+
+[ext_resource type="Texture2D" uid="uid://t6skroeilcx" path="res://assets/ui/status/house_arrest.png" id="1_02722"]
+[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_v1y1h"]
+[ext_resource type="Script" path="res://scripts/gameplay/statuses/TetherConnector.gd" id="3_whbmn"]
+[ext_resource type="PackedScene" uid="uid://cbxj2mq6o42wj" path="res://scenes/markers/NearTether.tscn" id="4_euvue"]
+
+[resource]
+script = ExtResource("2_v1y1h")
+display_name = "House Arrest"
+icon = ExtResource("1_02722")
+tooltip = "You are ordered to remain bound to another party."
+unique_name = &"house_arrest"
+multiple_behavior = 0
+duration = 0.0
+hide_duration = true
+hidden = false
+esuna = false
+is_debuff = true
+visual_effect = ExtResource("4_euvue")
+status_script = ExtResource("3_whbmn")

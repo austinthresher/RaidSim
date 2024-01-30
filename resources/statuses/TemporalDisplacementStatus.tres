@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://r7w5td6bck1k"]
+
+[ext_resource type="Texture2D" uid="uid://c4l1g5ryitnq7" path="res://assets/ui/status/temporal_displacement.png" id="1_qdn7y"]
+[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_5ixds"]
+
+[resource]
+script = ExtResource("2_5ixds")
+display_name = "Temporal Displacement"
+icon = ExtResource("1_qdn7y")
+tooltip = "Time is stopped."
+unique_name = &"shared_sentence"
+multiple_behavior = 0
+duration = 0.11
+hide_duration = true
+hidden = false
+esuna = false
+is_debuff = true

@@ -7,6 +7,7 @@ const bot_scene = preload("res://scenes/gameplay/BotCharacter.tscn")
 const player_input = preload("res://scenes/gameplay/PlayerInput.tscn")
 
 @export var bot_spectate_mode : bool = false
+@export var solo_instance : bool = false
 
 @onready var spawn_point : Marker3D = %PlayerSpawn
 
@@ -50,6 +51,8 @@ func _ready():
     p.status_removed.connect(%HUD.on_status_removed)
     add_child(p)
     p.initialize(names[role_idx], XIV.JOB_MODELS[role_idx], roles[role_idx], groups[role_idx])
+    if solo_instance:
+        return
     role_assignment.shuffle()
     for n in role_assignment:
         var b = bot_scene.instantiate()
@@ -57,8 +60,6 @@ func _ready():
         b.add_to_group("players")
         add_child(b)
         b.initialize(names[n], XIV.JOB_MODELS[n], roles[n], groups[n])
-
-
 
 func any_players_alive():
     for p in get_tree().get_nodes_in_group("players"):

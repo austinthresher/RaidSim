@@ -8,6 +8,7 @@ class_name TTPlayAnimation extends TimelineTree
 @export var from_end : bool = false
 
 func when_started():
+    assert_no_children()
     var targets = get_tree().get_nodes_in_group(group_to_animate)
     for target : Node3D in targets:
         var a = target.find_child("AnimationPlayer", true, false)

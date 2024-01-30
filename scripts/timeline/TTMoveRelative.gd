@@ -12,6 +12,7 @@ class_name TTMoveRelative extends TimelineTree
 var _tweens : Array[Tween]
 
 func when_started():
+    assert_no_children()
     var targets = get_tree().get_nodes_in_group(group_to_move)
     for target : Node3D in targets:
         var t = target.create_tween()

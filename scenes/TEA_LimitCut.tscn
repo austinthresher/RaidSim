@@ -1,6 +1,7 @@
-[gd_scene load_steps=48 format=3 uid="uid://cmqdw1q8psx3j"]
+[gd_scene load_steps=71 format=3 uid="uid://cmqdw1q8psx3j"]
 
 [ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_uhacp"]
+[ext_resource type="Script" path="res://scripts/misc/DebugFrameByFrame.gd" id="1_uhwhd"]
 [ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_5y2ak"]
 [ext_resource type="Texture2D" uid="uid://refq08i1gtm7" path="res://assets/textures/tea-limitcut.png" id="3_horhl"]
 [ext_resource type="Material" uid="uid://dem00ma5inf3p" path="res://scenes/tea/assets/death_wall.tres" id="4_dd8kx"]
@@ -13,10 +14,32 @@
 [ext_resource type="PackedScene" uid="uid://cdf2fls1srkuo" path="res://scenes/common/waymarks/WaymarkB.tscn" id="11_eqwsy"]
 [ext_resource type="PackedScene" uid="uid://c2yfwpmymakfb" path="res://scenes/common/waymarks/WaymarkC.tscn" id="12_i624c"]
 [ext_resource type="Script" path="res://scripts/gameplay/Director.gd" id="13_4wtfj"]
-[ext_resource type="PackedScene" uid="uid://byie3w5hml3uh" path="res://scenes/tea/LimitCutAssigner.tscn" id="14_tabet"]
 [ext_resource type="PackedScene" uid="uid://cpvcrhyu0il41" path="res://scenes/gameplay/PointLocation.tscn" id="15_8l7io"]
 [ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/DirectionalLocation.tscn" id="16_nmrvm"]
 [ext_resource type="PackedScene" uid="uid://chx0tnciyplgo" path="res://scenes/gameplay/RoundLocation.tscn" id="17_clbub"]
+[ext_resource type="Script" path="res://scripts/timeline/TTParallel.gd" id="18_ixxam"]
+[ext_resource type="Script" path="res://scripts/timeline/TTSequence.gd" id="18_t8kkc"]
+[ext_resource type="Script" path="res://scripts/timeline/TTWaitForEvent.gd" id="19_7k7jd"]
+[ext_resource type="Script" path="res://scripts/timeline/TTDelay.gd" id="20_e4ip6"]
+[ext_resource type="Script" path="res://scripts/timeline/TTSpawnAtNode.gd" id="21_gh418"]
+[ext_resource type="Script" path="res://scripts/timeline/TTAssignStatuses.gd" id="21_r7vva"]
+[ext_resource type="Script" path="res://scripts/timeline/TTRepeat.gd" id="21_vlsko"]
+[ext_resource type="PackedScene" uid="uid://iumfatlntg2e" path="res://scenes/tea/BruteJustice.tscn" id="22_14x2g"]
+[ext_resource type="PackedScene" uid="uid://dc6wcgw8hgbw8" path="res://scenes/tea/CruiseChaser.tscn" id="22_akioa"]
+[ext_resource type="Script" path="res://scripts/timeline/TTEvent.gd" id="22_pg6rk"]
+[ext_resource type="Resource" uid="uid://bv7dmveriap1x" path="res://resources/statuses/limitcut/LC1Status.tres" id="22_q85jd"]
+[ext_resource type="Script" path="res://scripts/timeline/TTRotate.gd" id="23_2f15q"]
+[ext_resource type="PackedScene" uid="uid://di5poa0dafquu" path="res://scenes/tea/LimitCutExplosion.tscn" id="23_gpw4k"]
+[ext_resource type="Resource" uid="uid://cfsge68dqwo63" path="res://resources/statuses/limitcut/LC2Status.tres" id="23_rbahc"]
+[ext_resource type="Script" path="res://scripts/timeline/TTPlayAnimation.gd" id="24_afexp"]
+[ext_resource type="Resource" uid="uid://u1t0667b3kmu" path="res://resources/statuses/limitcut/LC3Status.tres" id="24_gv7c3"]
+[ext_resource type="PackedScene" uid="uid://cu1vdak0n10cc" path="res://scenes/tea/JKick.tscn" id="25_5ey5n"]
+[ext_resource type="Resource" uid="uid://ca5840aaif7v8" path="res://resources/statuses/limitcut/LC4Status.tres" id="25_6e4ab"]
+[ext_resource type="Script" path="res://scripts/timeline/TTMoveRelative.gd" id="25_ofsxi"]
+[ext_resource type="Resource" uid="uid://b3ix56nb2jaq7" path="res://resources/statuses/limitcut/LC5Status.tres" id="26_1fqgw"]
+[ext_resource type="Resource" uid="uid://dmx0vdw6qgfw" path="res://resources/statuses/limitcut/LC6Status.tres" id="27_gsqg3"]
+[ext_resource type="Resource" uid="uid://dxdqi8mwah5bv" path="res://resources/statuses/limitcut/LC7Status.tres" id="28_xj7tw"]
+[ext_resource type="Resource" uid="uid://c4bjspliua6nl" path="res://resources/statuses/limitcut/LC8Status.tres" id="29_oyavy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u1wrv"]
 sky_top_color = Color(0.4, 0.462745, 0.482353, 1)
@@ -242,7 +265,6 @@ func _on_timer_timeout():
     if counter > 9:
         return
     counter += 1
-    #print(\"Explosion \", counter, \": \", Time.get_ticks_msec() / 1000.0)
     Events.notify(\"tea_lc_explosion\")
     if counter % 5 != 0:
         Scene.instantiate_at(Explosion, North.global_position)
@@ -254,7 +276,8 @@ func _on_timer_timeout():
 
 
 func _on_initial_start_timeout():
-    $ExplosionTimer.start()
+    pass
+    #$ExplosionTimer.start()
 "
 
 [sub_resource type="GDScript" id="GDScript_ymwmw"]
@@ -262,7 +285,6 @@ resource_name = "CCTimer"
 script/source = "extends Timer
 
 const CC = preload(\"res://scenes/tea/CruiseChaser.tscn\")
-const BJ = preload(\"res://scenes/tea/BruteJustice.tscn\")
 
 var counter = 1
 
@@ -273,26 +295,18 @@ func _ready():
 
 
 func _on_initial_start_timeout():
-    start(7.8)
+    start(7.8 + 0.2) # offset for snapshot ti ming
 
 func bj_cc_entrance():
     var cc = CC.instantiate()
     cc.position = Vector3(4, 5, 0)
     cc.rotation.y = PI
     add_child(cc)
-    await get_tree().create_timer(0.5).timeout
-    var bj = BJ.instantiate()
-    bj.timestop_entrance = false
-    bj.position = Vector3(-4, 20, 0)
-    bj.rotation_degrees.y = 180
-    bj.start_animation = \"Jump\"
-    add_child(bj)
 
 func _on_timeout():
     if counter == 9:
         Events.notify(\"tea_lc_finish\")
         stop()
-        bj_cc_entrance()
         return
     else:
         start(4.65)
@@ -321,6 +335,9 @@ func _on_timeout():
 "
 
 [node name="Main" type="Node3D"]
+
+[node name="DebugFrameByFrame" type="Node" parent="."]
+script = ExtResource("1_uhwhd")
 
 [node name="ScreenFade" parent="." instance=ExtResource("1_uhacp")]
 unique_name_in_owner = true
@@ -446,9 +463,7 @@ mesh = SubResource("CylinderMesh_x3pr3")
 skeleton = NodePath("../../ArenaMesh")
 script = SubResource("GDScript_mcey0")
 
-[node name="LimitCutAssigner" parent="." instance=ExtResource("14_tabet")]
-
-[node name="PointsOfInterest" type="Node3D" parent="."]
+[node name="PointsOfInterest" type="Node3D" parent="." groups=["poi"]]
 script = SubResource("GDScript_cafe5")
 
 [node name="North" parent="PointsOfInterest" instance=ExtResource("15_8l7io")]
@@ -458,7 +473,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
 transform = Transform3D(0.723196, 0, -0.690644, 0, 1, 0, 0.690644, 0, 0.723196, -7.50869, 0, 4.15267)
 
 [node name="Even" parent="PointsOfInterest/North" instance=ExtResource("15_8l7io")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.85339, 0, 6.71697)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.84313, 0, 8.15041)
 
 [node name="Safe" parent="PointsOfInterest/North" instance=ExtResource("17_clbub")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -11.6903, 9.53674e-07, 2.3004)
@@ -470,7 +485,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11)
 transform = Transform3D(-0.71358, 0, 0.700572, 0, 1, 0, -0.700572, 0, -0.71358, 7.49836, 0, -3.86009)
 
 [node name="Even" parent="PointsOfInterest/South" instance=ExtResource("15_8l7io")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.85306, 0, -6.44699)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.88384, 0, -7.82654)
 
 [node name="Safe" parent="PointsOfInterest/South" instance=ExtResource("17_clbub")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 11.6397, 9.53674e-07, -2.32188)
@@ -488,6 +503,189 @@ autostart = true
 
 [node name="DebugSpawner" type="Timer" parent="."]
 script = SubResource("GDScript_grub4")
+
+[node name="TTParallel" type="Node" parent="."]
+script = ExtResource("18_ixxam")
+
+[node name="Limit Cut" type="Node" parent="TTParallel"]
+script = ExtResource("18_t8kkc")
+delay_between_steps = null
+random_order = null
+
+[node name="Initial Delay" type="Node" parent="TTParallel/Limit Cut"]
+script = ExtResource("20_e4ip6")
+duration = 1.0
+
+[node name="TTAssignStatuses" type="Node" parent="TTParallel/Limit Cut"]
+script = ExtResource("21_r7vva")
+reassign_when_invalid = false
+slot1_group = "players"
+slot1_status = ExtResource("22_q85jd")
+slot2_group = "players"
+slot2_status = ExtResource("23_rbahc")
+slot3_group = "players"
+slot3_status = ExtResource("24_gv7c3")
+slot4_group = "players"
+slot4_status = ExtResource("25_6e4ab")
+slot5_group = "players"
+slot5_status = ExtResource("26_1fqgw")
+slot6_group = "players"
+slot6_status = ExtResource("27_gsqg3")
+slot7_group = "players"
+slot7_status = ExtResource("28_xj7tw")
+slot8_group = "players"
+slot8_status = ExtResource("29_oyavy")
+
+[node name="tea_lc_numbers" type="Node" parent="TTParallel/Limit Cut"]
+script = ExtResource("22_pg6rk")
+event_name = "tea_lc_numbers"
+
+[node name="After Numbers Delay" type="Node" parent="TTParallel/Limit Cut"]
+script = ExtResource("20_e4ip6")
+duration = 2.4
+
+[node name="TTParallel" type="Node" parent="TTParallel/Limit Cut"]
+script = ExtResource("18_ixxam")
+
+[node name="ExpRepeat" type="Node" parent="TTParallel/Limit Cut/TTParallel"]
+script = ExtResource("21_vlsko")
+repetitions = 2
+
+[node name="ExplosionSequence" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat"]
+script = ExtResource("18_t8kkc")
+delay_between_steps = null
+random_order = null
+
+[node name="RepeatDual" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence"]
+script = ExtResource("21_vlsko")
+repetitions = 4
+
+[node name="DualExplosionSequence" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual"]
+script = ExtResource("18_t8kkc")
+delay_between_steps = null
+random_order = null
+
+[node name="NorthExplosion" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence" node_paths=PackedStringArray("location")]
+script = ExtResource("21_gh418")
+scene = ExtResource("23_gpw4k")
+location = NodePath("../../../../../../../../PointsOfInterest/North")
+
+[node name="SouthExplosion" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence" node_paths=PackedStringArray("location")]
+script = ExtResource("21_gh418")
+scene = ExtResource("23_gpw4k")
+location = NodePath("../../../../../../../../PointsOfInterest/South")
+
+[node name="snapshot delay" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence"]
+script = ExtResource("20_e4ip6")
+duration = 0.2
+
+[node name="tea_lc_explosion" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence"]
+script = ExtResource("22_pg6rk")
+event_name = "tea_lc_explosion"
+
+[node name="TTRotate" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence"]
+script = ExtResource("23_2f15q")
+group_to_rotate = "poi"
+rotate_by = -45.0
+duration = 0.5
+block_until_finished = false
+
+[node name="DualExplosionDelay" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence"]
+script = ExtResource("20_e4ip6")
+duration = 2.0
+
+[node name="SingleExplosionSequence" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence"]
+script = ExtResource("18_t8kkc")
+delay_between_steps = null
+random_order = null
+
+[node name="CenterExplosion" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence" node_paths=PackedStringArray("location")]
+script = ExtResource("21_gh418")
+scene = ExtResource("23_gpw4k")
+location = NodePath("../../../../../../../PointsOfInterest")
+
+[node name="snapshot delay" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence"]
+script = ExtResource("20_e4ip6")
+duration = 0.2
+
+[node name="tea_lc_explosion" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence"]
+script = ExtResource("22_pg6rk")
+event_name = "tea_lc_explosion"
+
+[node name="SingleExplosionDelay" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence"]
+script = ExtResource("20_e4ip6")
+duration = 2.0
+
+[node name="CC BJ Entrance" type="Node" parent="TTParallel"]
+script = ExtResource("18_t8kkc")
+delay_between_steps = null
+random_order = null
+
+[node name="TTWaitForEvent" type="Node" parent="TTParallel/CC BJ Entrance"]
+script = ExtResource("19_7k7jd")
+event_name = "tea_lc_finish"
+
+[node name="TTDelay" type="Node" parent="TTParallel/CC BJ Entrance"]
+script = ExtResource("20_e4ip6")
+duration = 0.5
+
+[node name="CC Spawn" type="Node" parent="TTParallel/CC BJ Entrance" node_paths=PackedStringArray("location")]
+script = ExtResource("21_gh418")
+scene = ExtResource("22_akioa")
+group = "cc"
+location = NodePath("../../../PointsOfInterest")
+offset = Vector3(4, 5, 0)
+
+[node name="BJ Spawn" type="Node" parent="TTParallel/CC BJ Entrance" node_paths=PackedStringArray("location")]
+script = ExtResource("21_gh418")
+scene = ExtResource("22_14x2g")
+group = "bj"
+location = NodePath("../../../PointsOfInterest")
+offset = Vector3(-4, 20, 0)
+
+[node name="BJ Rotate" type="Node" parent="TTParallel/CC BJ Entrance"]
+script = ExtResource("23_2f15q")
+group_to_rotate = "bj"
+rotate_by = 180.0
+
+[node name="CC Rotate" type="Node" parent="TTParallel/CC BJ Entrance"]
+script = ExtResource("23_2f15q")
+group_to_rotate = "cc"
+rotate_by = 180.0
+
+[node name="TTPlayAnimation3" type="Node" parent="TTParallel/CC BJ Entrance"]
+script = ExtResource("24_afexp")
+group_to_animate = "bj"
+animation_name = "Jump"
+
+[node name="TTMoveRelative" type="Node" parent="TTParallel/CC BJ Entrance"]
+script = ExtResource("25_ofsxi")
+group_to_move = "bj"
+relative_destination = Vector3(0, -20, 0)
+duration = 0.2
+
+[node name="TTPlayAnimation" type="Node" parent="TTParallel/CC BJ Entrance"]
+script = ExtResource("24_afexp")
+group_to_animate = "bj"
+animation_name = "Death"
+custom_blend = 0.2
+custom_speed = 2.0
+from_end = true
+
+[node name="TTDelay2" type="Node" parent="TTParallel/CC BJ Entrance"]
+script = ExtResource("20_e4ip6")
+duration = 0.02
+
+[node name="TTPlayAnimation2" type="Node" parent="TTParallel/CC BJ Entrance"]
+script = ExtResource("24_afexp")
+group_to_animate = "bj"
+animation_name = "Dance"
+loop_mode = 1
+custom_blend = 0.1
+
+[node name="TTSpawnAtNode" type="Node" parent="TTParallel/CC BJ Entrance"]
+script = ExtResource("21_gh418")
+scene = ExtResource("25_5ey5n")
 
 [connection signal="fade_and_restart" from="Director" to="ScreenFade" method="_on_fade_and_restart"]
 [connection signal="area_exited" from="DeathWall" to="DeathWall" method="_on_area_exited"]

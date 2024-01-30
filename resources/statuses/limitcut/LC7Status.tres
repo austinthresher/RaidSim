@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Status" load_steps=4 format=3 uid="uid://dxdqi8mwah5bv"]
+
+[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="1_4cie3"]
+[ext_resource type="PackedScene" uid="uid://dmt2kogqxwo0d" path="res://scenes/markers/limitcut/LimitCutEffect.tscn" id="2_hlsqr"]
+
+[sub_resource type="GDScript" id="GDScript_rsqhw"]
+script/source = "func added(_c : Character, si : StatusInstance):
+    si.visual_effect.number = 7
+"
+
+[resource]
+script = ExtResource("1_4cie3")
+display_name = "Limit Cut 7"
+tooltip = ""
+unique_name = &"limitcut7"
+multiple_behavior = 0
+duration = 1.0
+hide_duration = false
+hidden = true
+esuna = false
+is_debuff = true
+visual_effect = ExtResource("2_hlsqr")
+status_script = SubResource("GDScript_rsqhw")

@@ -1,0 +1,90 @@
+[gd_scene load_steps=14 format=3 uid="uid://byxr3pnua56g2"]
+
+[ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_yeemg"]
+[ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_qyqat"]
+[ext_resource type="Texture2D" uid="uid://clwxida7ae8rg" path="res://assets/textures/grid.png" id="3_12t58"]
+[ext_resource type="Script" path="res://scripts/gameplay/Director.gd" id="4_u21pp"]
+[ext_resource type="PackedScene" uid="uid://bfexexrr3qloa" path="res://scenes/common/waymarks/WaymarkA.tscn" id="5_8y363"]
+[ext_resource type="PackedScene" uid="uid://cdf2fls1srkuo" path="res://scenes/common/waymarks/WaymarkB.tscn" id="6_b5cgm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u1wrv"]
+sky_top_color = Color(0.4, 0.462745, 0.482353, 1)
+sky_horizon_color = Color(0.109804, 0.129412, 0.14902, 1)
+sky_curve = 0.15529
+ground_bottom_color = Color(0.0666667, 0.0666667, 0.0784314, 1)
+ground_horizon_color = Color(0.121569, 0.137255, 0.14902, 1)
+ground_curve = 0.0114869
+
+[sub_resource type="Sky" id="Sky_p0vj2"]
+sky_material = SubResource("ProceduralSkyMaterial_u1wrv")
+
+[sub_resource type="Environment" id="Environment_ij5tv"]
+background_mode = 2
+sky = SubResource("Sky_p0vj2")
+ambient_light_source = 2
+ambient_light_color = Color(0.941176, 1, 0.988235, 1)
+reflected_light_source = 2
+tonemap_mode = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w1ioj"]
+diffuse_mode = 2
+disable_ambient_light = true
+albedo_texture = ExtResource("3_12t58")
+metallic = 0.5
+uv1_triplanar = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3tgh0"]
+size = Vector2(50, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_608ix"]
+cull_mode = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kvgqp"]
+material = SubResource("StandardMaterial3D_608ix")
+top_radius = 15.0
+bottom_radius = 15.0
+height = 1.0
+cap_top = false
+cap_bottom = false
+
+[node name="Main" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.074979, 0.941718, -0.327941, 0, 0.328867, 0.944376, 0.997185, 0.0708084, -0.0246581, 0, 0, 0)
+light_color = Color(0.854902, 0.854902, 0.854902, 1)
+light_energy = 0.75
+shadow_enabled = true
+
+[node name="ScreenFade" parent="." instance=ExtResource("1_yeemg")]
+unique_name_in_owner = true
+
+[node name="HUD" parent="." instance=ExtResource("2_qyqat")]
+unique_name_in_owner = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ij5tv")
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1.14286, 0, 0, 0, 1, 0, 0, 0, 1.14286, 0, 0, 0)
+gizmo_extents = 2.0
+
+[node name="ArenaMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+material_override = SubResource("StandardMaterial3D_w1ioj")
+mesh = SubResource("PlaneMesh_3tgh0")
+
+[node name="Director" type="Node" parent="."]
+script = ExtResource("4_u21pp")
+solo_instance = true
+
+[node name="WaymarkA" parent="." instance=ExtResource("5_8y363")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -14)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_kvgqp")
+
+[node name="WaymarkB" parent="." instance=ExtResource("6_b5cgm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 14)
+
+[connection signal="fade_and_restart" from="Director" to="ScreenFade" method="_on_fade_and_restart"]

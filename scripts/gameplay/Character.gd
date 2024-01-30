@@ -19,7 +19,7 @@ var role : XIV.Role
 var group : XIV.Group  # Light party
 
 const walk_speed : float = DEFAULT_SPEED
-const sprint_speed : float = 8 # TODO: Measure sprint speed
+const sprint_speed : float = walk_speed * 1.30
 const walk_anim_scale : float = 1.25
 const sprint_anim_scale : float = 1.75
 
@@ -34,8 +34,8 @@ var arms_length_cooldown : float = 0.0
 var animation : AnimationTree
 const ANIM_DELTA = 0.2
 
-const sprint_status = preload("res://assets/resources/statuses/SprintStatus.tres")
-const arms_length_status = preload("res://assets/resources/statuses/ArmsLengthStatus.tres")
+const sprint_status = preload("res://resources/statuses/SprintStatus.tres")
+const arms_length_status = preload("res://resources/statuses/ArmsLengthStatus.tres")
 
 ## Unused right now, might try to correctly rotate body later
 var skeleton : Skeleton3D
@@ -57,6 +57,7 @@ func initialize(ch_name : String, job_model : PackedScene, ch_role : XIV.Role, c
     display_name = ch_name
     role = ch_role
     group = ch_group
+    height = 0.75
     self.entity_setup.emit(display_name, role_to_nameplate[ch_role])
     var m = job_model.instantiate()
     model = m.find_child("Body")

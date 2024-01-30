@@ -1,8 +1,8 @@
-[gd_scene load_steps=28 format=3 uid="uid://ru7po2mvcwh6"]
+[gd_scene load_steps=29 format=3 uid="uid://ru7po2mvcwh6"]
 
 [ext_resource type="PackedScene" uid="uid://bokkeve2hoeds" path="res://scenes/common/ui/PartyEntry.tscn" id="1_bldbm"]
 [ext_resource type="FontFile" uid="uid://bq8da32fvhf22" path="res://assets/ui/font/LT Amber Ext Medium.otf" id="1_cen7y"]
-[ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://assets/resources/statuses/LCMagicVulnStatus.tres" id="1_njxms"]
+[ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://resources/statuses/LCMagicVulnStatus.tres" id="1_njxms"]
 [ext_resource type="Theme" uid="uid://eak05hckfxcy" path="res://assets/ui/UITheme.tres" id="2_e01ax"]
 [ext_resource type="Texture2D" uid="uid://h7fhghcma24x" path="res://assets/ui/icons/sprint.png" id="3_lj51w"]
 [ext_resource type="FontFile" uid="uid://bg852dowj6pst" path="res://assets/ui/font/TGL_0-1451Eng.ttf" id="4_eyohk"]
@@ -10,6 +10,7 @@
 [ext_resource type="StyleBox" uid="uid://65wses6dgs75" path="res://assets/ui/style_ability_pressed.tres" id="5_mv840"]
 [ext_resource type="PackedScene" uid="uid://bk82axrcd8m4b" path="res://scenes/common/ui/StatusEntry.tscn" id="6_ua5og"]
 [ext_resource type="FontFile" uid="uid://dsi3wvmmk8pao" path="res://assets/ui/font/Roboto-Medium.ttf" id="7_y7cbq"]
+[ext_resource type="PackedScene" uid="uid://doih1ced7h0vt" path="res://scenes/common/ui/EnemyEntry.tscn" id="11_sbvmb"]
 
 [sub_resource type="GDScript" id="GDScript_qsolp"]
 resource_name = "HUD"
@@ -134,14 +135,14 @@ func _ready():
 
 func setup_party_list():
 
-    var t1 : Character
-    var t2 : Character
-    var h1 : Character
-    var h2 : Character
-    var m1 : Character
-    var m2 : Character
-    var r1 : Character
-    var r2 : Character
+    var t1 : Character = null
+    var t2 : Character = null
+    var h1 : Character = null
+    var h2 : Character = null
+    var m1 : Character = null
+    var m2 : Character = null
+    var r1 : Character = null
+    var r2 : Character = null
     var ps = get_tree().get_nodes_in_group(\"players\")
     for c in ps:
         match c.role:
@@ -160,14 +161,15 @@ func setup_party_list():
     var order = [t1, t2, h1, h2, m1, m2, r1, r2]
     var local_player = get_tree().get_first_node_in_group(\"local_player\")
     get_child(0).setup_character(local_player, 1)
+    get_child(0).visible = true
 
     var idx = 1
     for c in order:
         if c == local_player: continue
-        get_child(idx).setup_character(c, idx+1)
+        if c != null:
+            get_child(idx).setup_character(c, idx+1)
+            get_child(idx).visible = true
         idx += 1
-
-    propagate_call(\"set\", [\"visible\", true])
 "
 
 [sub_resource type="GDScript" id="GDScript_pxbx7"]
@@ -399,15 +401,19 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="PartyList" type="VBoxContainer" parent="."]
-offset_left = 256.0
-offset_top = 200.0
-offset_right = 418.0
-offset_bottom = 464.0
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 31.0
+offset_top = -348.0
+offset_right = 398.0
+offset_bottom = 252.0
+grow_vertical = 2
 scale = Vector2(0.75, 0.75)
 theme_override_constants/separation = 0
 script = SubResource("GDScript_opkvu")
 
-[node name="PartyListEntry" parent="PartyList" instance=ExtResource("1_bldbm")]
+[node name="PartyListEntry1" parent="PartyList" instance=ExtResource("1_bldbm")]
 layout_mode = 2
 
 [node name="PartyListEntry2" parent="PartyList" instance=ExtResource("1_bldbm")]
@@ -641,6 +647,38 @@ label_settings = SubResource("LabelSettings_j2msd")
 layout_mode = 2
 text = "This is a line in the text log"
 label_settings = SubResource("LabelSettings_j2msd")
+
+[node name="EnemyList" type="VBoxContainer" parent="."]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -436.0
+offset_top = 174.0
+offset_right = -396.0
+offset_bottom = 469.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 59
+
+[node name="PartyListEntry1" parent="EnemyList" instance=ExtResource("11_sbvmb")]
+layout_mode = 2
+
+[node name="PartyListEntry2" parent="EnemyList" instance=ExtResource("11_sbvmb")]
+layout_mode = 2
+
+[node name="PartyListEntry3" parent="EnemyList" instance=ExtResource("11_sbvmb")]
+layout_mode = 2
+
+[node name="PartyListEntry4" parent="EnemyList" instance=ExtResource("11_sbvmb")]
+layout_mode = 2
+
+[node name="PartyListEntry5" parent="EnemyList" instance=ExtResource("11_sbvmb")]
+layout_mode = 2
+
+[node name="PartyListEntry6" parent="EnemyList" instance=ExtResource("11_sbvmb")]
+layout_mode = 2
 
 [connection signal="pressed" from="HBoxContainer/QuickMenu/RestartButton" to="HBoxContainer/QuickMenu/RestartButton" method="_on_pressed"]
 [connection signal="pressed" from="HBoxContainer/QuickMenu/WatchBot" to="HBoxContainer/QuickMenu/WatchBot" method="_on_pressed"]

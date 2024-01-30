@@ -1,10 +1,10 @@
 class_name Status extends Resource
 
 enum MultipleBehavior { ## How to resolve multiple applications of a [Status]
-	IGNORE, 	## Do nothing if the status is already present
-	ADD,		## Add another independant instance of the status
-	OVERWRITE, 	## Overwrite the existing status with the new instance
-	STACK		## Increase the stack count of the existing status
+    IGNORE, 	## Do nothing if the status is already present
+    ADD,		## Add another independant instance of the status
+    OVERWRITE, 	## Overwrite the existing status with the new instance
+    STACK		## Increase the stack count of the existing status
 }
 
 ## The human-readable name displayed in UI elements.
@@ -30,6 +30,9 @@ enum MultipleBehavior { ## How to resolve multiple applications of a [Status]
 ## automatically.
 @export var duration : float = 0.0
 
+## Allows a status to still have a duration, but appear as if it does not.
+@export var hide_duration : bool = false
+
 ## A hidden [Status] is not shown to the player in the status tray, party list,
 ## or log. [member Status.visual_effect] will still be applied (e.g. Limit Cut numbers).
 @export var hidden : bool = false
@@ -40,24 +43,32 @@ enum MultipleBehavior { ## How to resolve multiple applications of a [Status]
 ## Debuffs are shown first in the party list
 @export var is_debuff : bool = false
 
-## This scene will be added to a [Character] when they gain this [Status].
+## This scene will be added to an [Entity] when they gain this [Status].
 ## It will not be removed automatically.
 ## The root node is assumed to be a [Node3D].
 @export var visual_effect : PackedScene
 
+## Instantiate this scene when the status times out
+@export var spawn_on_expiration : PackedScene
+
+## Instantiate this scene if the status is removed another way
+@export var spawn_on_other_removal : PackedScene
+
 ## Custom behavior to execute for each [StatusInstance] of this [Status].
 ## The following methods will be detected and called:[br][br]
-## [code]added(char, status_instance)[/code][br]
-## Called when the [StatusInstance] is initially added to a [Character].[br][br]
-## [code]removed(char, status_instance)[/code][br]
-## Called when the [StatusInstance] is removed from a [Character] by any means.[br][br]
-## [code]expired(char, status_instance)[/code][br]
+## [code]added(entity, status_instance)[/code][br]
+## Called when the [StatusInstance] is initially added to an [Entity].[br][br]
+## [code]removed(entity, status_instance)[/code][br]
+## Called when the [StatusInstance] is removed from an [Entity] for a reason other than expiring.[br][br]
+## [code]removed_other(entity, status_instance)[/code][br]
+## Called when the [StatusInstance] is removed from an [Entity] by any means.[br][br]
+## [code]expired(entity, status_instance)[/code][br]
 ## Called when the [StatusInstance] is removed because [member StatusInstance.remaining]
 ## was reduced to [code]0[/code][br][br]
-## [code]tick(char, status_instance)[/code][br]
-## Called at regular intervals while a [Character] is affected by this [StatusInstance],
+## [code]tick(entity, status_instance)[/code][br]
+## Called at regular intervals while a [Entity] is affected by this [StatusInstance],
 ## roughly 10 times per second.[br][br]
-## [code]should_remove(char, status_instance) -> bool[/code][br]
+## [code]should_remove(entity, status_instance) -> bool[/code][br]
 ## Can be called at any time. Should return [code]true[/code] if the [StatusInstance]
-## should be removed from the [Character].
+## should be removed from the [Entity].
 @export var status_script : GDScript

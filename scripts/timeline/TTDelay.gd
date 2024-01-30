@@ -4,6 +4,7 @@ class_name TTDelay extends TimelineTree
 var _remaining : float = 0
 
 func when_started():
+    assert_no_children()
     _remaining = duration
 
 func when_running(delta : float):

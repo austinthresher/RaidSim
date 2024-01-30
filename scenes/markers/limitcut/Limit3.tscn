@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cxhq8frbmkckf"]
+
+[ext_resource type="PackedScene" uid="uid://bgjj6b3d5g0jy" path="res://scenes/markers/limitcut/BlueLimitDot.tscn" id="1_tqreb"]
+
+[node name="Limit3" type="Node3D"]
+
+[node name="BlueLimitDot" parent="." instance=ExtResource("1_tqreb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.08, 0)
+
+[node name="BlueLimitDot3" parent="." instance=ExtResource("1_tqreb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.08, 0)
+
+[node name="BlueLimitDot2" parent="." instance=ExtResource("1_tqreb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)

@@ -85,6 +85,7 @@ cap_top = false
 cap_bottom = false
 
 [node name="RoundWaymark" type="Node3D"]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
 script = SubResource("GDScript_nb0ch")
 color = Color(1, 0.219608, 0.360784, 1)
 

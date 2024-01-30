@@ -22,7 +22,7 @@ func log(message : String):
     log_debug("log", message)
     log_signal.emit(message)
 
-func log_debug(type : String, dbg_name : String, data : Dictionary = {}):
+func log_debug(type : String, dbg_name : String="debug", data : Dictionary = {}):
     if not debug: return
     var t = (Time.get_ticks_msec() - start_time) / 1000.0
     if data.is_empty():

@@ -11,6 +11,8 @@ func when_started():
     _child_queue = get_children().duplicate()
     if random_order:
         _child_queue.shuffle()
+    for c in _child_queue:
+        c.reset()
 
 func when_running(delta : float):
     if _child_queue.is_empty():
@@ -20,12 +22,11 @@ func when_running(delta : float):
         _delay_timer -= delta
         return
     var active = _child_queue.front()
-    match active.state:
-        State.IDLE:
-            active.start()
-        State.RUNNING:
-            active.when_running(delta)
-        State.FINISHED:
-            _child_queue.pop_front()
-            _delay_timer = delay_between_steps
+    if active.state == State.IDLE:
+        active.start()
+    if active.state == State.FINISHED:
+        active.force_finished()
+        _delay_timer = delay_between_steps
+        _child_queue.pop_front()
+        when_running(0)
 

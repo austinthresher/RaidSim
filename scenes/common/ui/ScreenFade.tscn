@@ -5,10 +5,10 @@ resource_name = "ScreenFade"
 script/source = "extends CanvasLayer
 
 func _on_fade_and_restart():
-	await get_tree().create_timer(1.0).timeout
-	var tween = get_tree().create_tween()
-	tween.tween_property($Color, \"color\", Color.BLACK, 0.25)
-	tween.tween_callback(func(): Scene.restart())
+    await get_tree().create_timer(1.0).timeout
+    var tween = get_tree().create_tween()
+    tween.tween_property($Color, \"color\", Color.BLACK, 0.25)
+    tween.tween_callback(func(): Scene.restart())
 "
 
 [sub_resource type="GDScript" id="GDScript_07u86"]

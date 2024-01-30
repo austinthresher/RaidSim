@@ -7,7 +7,7 @@ var behavior_queue : Array = []
 
 # Used to snapshot the position of a node when we move to it as a target
 var destination : Vector3 = Vector3.ZERO
-    
+
 func reaction_time():
     pass
     #await get_tree().create_timer(randf() * 0.3).timeout
@@ -20,7 +20,7 @@ func behavior_changed(new_behavior : Dictionary):
     else:
         destination = Vector3.ZERO
     reaction_time()
-    
+
 func immediately():
     var new_behavior = behavior_queue.pop_back()
     behavior_queue.push_front(new_behavior)
@@ -43,7 +43,7 @@ func next_behavior(delta) -> bool:
 func _process(delta):
     if not next_behavior(delta):
         reaction_time()
-        controller.behavior_idle()
+        controller.behavior_spread(2.0)
         return
     var active = behavior_queue.front()
     match active.name:

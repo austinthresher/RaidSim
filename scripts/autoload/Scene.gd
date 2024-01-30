@@ -2,20 +2,12 @@ extends Node
 
 var main = null
 
-var show_debug : bool = false
+var show_debug : bool = true
 var bot_spectate_mode : bool = false
 var randomize : bool = false
 var player_role : XIV.Role = XIV.Role.MELEE
 var player_group : XIV.Group = XIV.Group.G1
 var selected_mech : int = 0
-
-var _running : bool = false
-var running : bool:
-    get:
-        return _running
-
-func _ready():
-    _running = true
 
 func add(n : Node) -> Node:
     # Autoloads are always before the Scene root, so the Scene root is last
@@ -37,6 +29,8 @@ func instantiate_at(s : PackedScene, global_position : Vector3) -> Node3D:
 
 func restart():
     main = null
-    _running = false
     Events.reset()
     get_tree().reload_current_scene()
+
+func delay(duration : float):
+    await get_tree().create_timer(duration).timeout

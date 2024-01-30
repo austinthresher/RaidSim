@@ -1,0 +1,89 @@
+[gd_scene load_steps=7 format=3 uid="uid://d2jflpp5r26ot"]
+
+[ext_resource type="Script" path="res://scripts/misc/AnimatedVisual.gd" id="1_i5nbk"]
+[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="2_b65kj"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_j6yfd"]
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="Animation" id="Animation_jvfee"]
+resource_name = "Appear"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.25, 0), Vector3(0, 5, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 0.25, 1), Vector3(0.5, 5, 0.5), Vector3(0.1, 5, 0.1)]
+}
+
+[sub_resource type="Animation" id="Animation_yg0sx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.25, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 0.25, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8xqln"]
+_data = {
+"Appear": SubResource("Animation_jvfee"),
+"RESET": SubResource("Animation_yg0sx")
+}
+
+[node name="PillarFlash" type="Node3D"]
+script = ExtResource("1_i5nbk")
+second_color = Color(0.796078, 0.796078, 0.796078, 1)
+final_color = Color(0.74902, 0.74902, 0.74902, 0)
+blend_mode = 1
+cull_mode = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.25, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("CylinderMesh_j6yfd")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_8xqln")
+}
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("2_b65kj")
+duration = 0.5

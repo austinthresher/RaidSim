@@ -1,0 +1,62 @@
+[gd_scene load_steps=6 format=3 uid="uid://lfgvhgjb7a76"]
+
+[ext_resource type="Script" path="res://scripts/misc/AnimatedVisual.gd" id="1_bye0j"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_4att2"]
+radius = 0.1
+height = 0.2
+radial_segments = 8
+rings = 8
+
+[sub_resource type="Animation" id="Animation_jvfee"]
+resource_name = "Appear"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(100, 100, 100), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_yg0sx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(50, 50, 50)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8xqln"]
+_data = {
+"Appear": SubResource("Animation_jvfee"),
+"RESET": SubResource("Animation_yg0sx")
+}
+
+[node name="RoundFlash" type="Node3D"]
+script = ExtResource("1_bye0j")
+initial_color = Color(0.913725, 0.913725, 0.913725, 1)
+first_color = Color(0.831373, 0.831373, 0.831373, 0.776471)
+second_color = Color(0.784314, 0.784314, 0.784314, 0.466667)
+final_color = Color(0.796078, 0.796078, 0.796078, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, 0, 3, 0)
+mesh = SubResource("SphereMesh_4att2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_8xqln")
+}

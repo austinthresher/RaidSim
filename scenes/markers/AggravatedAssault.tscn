@@ -1,0 +1,116 @@
+[gd_scene load_steps=11 format=3 uid="uid://bav3jom86evwt"]
+
+[ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="1_7j8ee"]
+[ext_resource type="Texture2D" uid="uid://cc3iwhv3so5rg" path="res://assets/textures/gear.png" id="1_cfmos"]
+[ext_resource type="Script" path="res://scripts/components/Tween3Rotation3D.gd" id="2_8rssw"]
+[ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="2_lfxaw"]
+[ext_resource type="PackedScene" uid="uid://d2jflpp5r26ot" path="res://scenes/tea/animations/PillarFlash.tscn" id="4_010q0"]
+[ext_resource type="PackedScene" uid="uid://lfgvhgjb7a76" path="res://scenes/tea/animations/RoundFlash.tscn" id="4_r7bq3"]
+[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="6_jvwj2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1tlbw"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+albedo_texture = ExtResource("1_cfmos")
+heightmap_scale = -0.744
+heightmap_texture = ExtResource("1_cfmos")
+disable_receive_shadows = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sklpk"]
+
+[sub_resource type="GDScript" id="GDScript_pl2wl"]
+resource_name = "Gear2"
+script/source = "extends MeshInstance3D
+
+func _ready():
+    var t1 = create_tween()
+    t1.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+    t1.tween_property(self, \"rotation_degrees\", Vector3(0, -720, 0), 1.0)
+    scale = Vector3(0.1, 0.1, 0.1)
+    var t2 = create_tween()
+    t2.set_trans(Tween.TRANS_SINE)
+    t2.tween_property(self, \"scale\", Vector3.ONE * 0.5, 0.2)
+    t2.tween_property(self, \"scale\", Vector3.ONE * 0.5, 0.5)
+    t2.tween_property(self, \"scale\", Vector3.ZERO, 0.3)
+"
+
+[node name="AggravatedAssault" type="Node3D"]
+
+[node name="GearScale" type="Node3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+script = ExtResource("1_7j8ee")
+third_target_scale = Vector3(0, 0, 0)
+first_duration = 0.2
+second_duration = 0.5
+third_duration = 0.3
+
+[node name="Gear1Rotation" type="Node3D" parent="GearScale"]
+script = ExtResource("2_8rssw")
+first_target_rotation_degrees = Vector3(0, 360, 0)
+first_duration = 1.0
+first_transition_type = 1
+first_ease_type = 1
+
+[node name="Gear1" type="MeshInstance3D" parent="GearScale/Gear1Rotation"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.156657, 0)
+material_override = SubResource("StandardMaterial3D_1tlbw")
+mesh = SubResource("PlaneMesh_sklpk")
+skeleton = NodePath("../../..")
+
+[node name="Gear2Rotation" type="Node3D" parent="GearScale"]
+script = ExtResource("2_8rssw")
+first_target_rotation_degrees = Vector3(0, -360, 0)
+first_duration = 1.0
+first_transition_type = 1
+first_ease_type = 1
+
+[node name="Gear2" type="MeshInstance3D" parent="GearScale/Gear2Rotation"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1.75, 0)
+material_override = SubResource("StandardMaterial3D_1tlbw")
+mesh = SubResource("PlaneMesh_sklpk")
+skeleton = NodePath("../../..")
+script = SubResource("GDScript_pl2wl")
+
+[node name="DelayActive" type="Node3D" parent="."]
+script = ExtResource("2_lfxaw")
+delay = 0.15
+
+[node name="PillarFlash" parent="DelayActive" instance=ExtResource("4_010q0")]
+initial_color = Color(0.913725, 0.843137, 0.913725, 0.345098)
+first_color = Color(0.960784, 0.803922, 0.94902, 1)
+second_color = Color(0.266667, 0.0156863, 0.266667, 0.866667)
+final_color = Color(0, 0, 0, 0)
+blend_mode = 0
+
+[node name="RoundFlash" parent="DelayActive" instance=ExtResource("4_r7bq3")]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
+duration_scale = 0.5
+animation_transition_type = 10
+animation_ease_type = 0
+initial_color = Color(0.913725, 0.843137, 0.913725, 0.8)
+first_color = Color(0.960784, 0.803922, 0.94902, 1)
+second_color = Color(0.266667, 0.0156863, 0.266667, 0.866667)
+final_color = Color(0, 0, 0, 0)
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("6_jvwj2")
+
+[node name="Tween3Scale3D" type="Node3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+script = ExtResource("1_7j8ee")
+first_duration = 0.25
+
+[node name="IntialFlash" parent="Tween3Scale3D" instance=ExtResource("4_r7bq3")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+duration_scale = 2.0
+animation_transition_type = 1
+animation_ease_type = 1
+initial_color = Color(0.909804, 0.909804, 0.909804, 0.47451)
+first_color = Color(0.960784, 0.960784, 0.960784, 0.917647)
+second_color = Color(0.270588, 0.270588, 0.270588, 0.47451)
+final_color = Color(0, 0, 0, 0)
+blend_mode = 1

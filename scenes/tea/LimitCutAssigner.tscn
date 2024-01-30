@@ -5,14 +5,14 @@ resource_name = "LimitCutAssigner"
 script/source = "extends Node
 
 const LCStatuses = [
-    preload(\"res://assets/resources/statuses/limitcut/LC1Status.tres\"),
-    preload(\"res://assets/resources/statuses/limitcut/LC2Status.tres\"),
-    preload(\"res://assets/resources/statuses/limitcut/LC3Status.tres\"),
-    preload(\"res://assets/resources/statuses/limitcut/LC4Status.tres\"),
-    preload(\"res://assets/resources/statuses/limitcut/LC5Status.tres\"),
-    preload(\"res://assets/resources/statuses/limitcut/LC6Status.tres\"),
-    preload(\"res://assets/resources/statuses/limitcut/LC7Status.tres\"),
-    preload(\"res://assets/resources/statuses/limitcut/LC8Status.tres\")
+    preload(\"res://resources/statuses/limitcut/LC1Status.tres\"),
+    preload(\"res://resources/statuses/limitcut/LC2Status.tres\"),
+    preload(\"res://resources/statuses/limitcut/LC3Status.tres\"),
+    preload(\"res://resources/statuses/limitcut/LC4Status.tres\"),
+    preload(\"res://resources/statuses/limitcut/LC5Status.tres\"),
+    preload(\"res://resources/statuses/limitcut/LC6Status.tres\"),
+    preload(\"res://resources/statuses/limitcut/LC7Status.tres\"),
+    preload(\"res://resources/statuses/limitcut/LC8Status.tres\")
 ]
 
 func _on_timeout():

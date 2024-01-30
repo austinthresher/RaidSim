@@ -1,4 +1,4 @@
-[gd_scene load_steps=91 format=3 uid="uid://ch638csfmu1fp"]
+[gd_scene load_steps=95 format=3 uid="uid://ch638csfmu1fp"]
 
 [ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_7r83d"]
 [ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_r8jvv"]
@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://iumfatlntg2e" path="res://scenes/tea/BruteJustice.tscn" id="19_hjsx0"]
 [ext_resource type="Script" path="res://scripts/timeline/TTSpawnAtNode.gd" id="20_20n35"]
 [ext_resource type="Script" path="res://scripts/timeline/TTSequence.gd" id="20_r3i7h"]
-[ext_resource type="PackedScene" uid="uid://lfgvhgjb7a76" path="res://scenes/tea/animations/AppearFlash.tscn" id="21_ktk5x"]
+[ext_resource type="PackedScene" uid="uid://lfgvhgjb7a76" path="res://scenes/tea/animations/RoundFlash.tscn" id="21_ktk5x"]
 [ext_resource type="PackedScene" uid="uid://ciynkn8kh4cet" path="res://scenes/tea/AlexPrime.tscn" id="21_rxwue"]
 [ext_resource type="Script" path="res://scripts/timeline/TTRandomChoice.gd" id="22_8e7x8"]
 [ext_resource type="Material" uid="uid://bes1f5dr103st" path="res://assets/materials/toon_outline_quarter.tres" id="23_if4ug"]
@@ -30,6 +30,10 @@
 [ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="25_sevmv"]
 [ext_resource type="Script" path="res://scripts/timeline/TTRotate.gd" id="27_eat0b"]
 [ext_resource type="Script" path="res://scripts/timeline/TTPlayAnimation.gd" id="28_p7pav"]
+[ext_resource type="Script" path="res://scripts/timeline/TTAssignStatuses.gd" id="31_vmrc0"]
+[ext_resource type="Resource" uid="uid://cgd0uptwp405u" path="res://resources/statuses/RestrainingOrderStatus.tres" id="32_t7fbu"]
+[ext_resource type="Resource" uid="uid://cubk8gx62cx6a" path="res://resources/statuses/HouseArrestStatus.tres" id="33_jo4pf"]
+[ext_resource type="Resource" uid="uid://cthlvd1tqqpxh" path="res://resources/statuses/AggravatedAssaultStatus.tres" id="34_80yp4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vcmyr"]
 sky_top_color = Color(0.721569, 0.717647, 0.592157, 1)
@@ -5287,10 +5291,12 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -5.25,
 
 [node name="Timeline" type="Node" parent="."]
 script = ExtResource("20_r3i7h")
+delay_between_steps = null
+random_order = null
 
 [node name="Delay" type="Node" parent="Timeline"]
 script = ExtResource("23_x5vhr")
-duration = 3.0
+duration = 1.5
 
 [node name="AppearFlash Alex" type="Node" parent="Timeline" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
@@ -5307,6 +5313,8 @@ script = ExtResource("22_8e7x8")
 
 [node name="CC Left BJ Right" type="Node" parent="Timeline/RandomChoice"]
 script = ExtResource("20_r3i7h")
+delay_between_steps = null
+random_order = null
 
 [node name="AppearFlash Left" type="Node" parent="Timeline/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
@@ -5328,6 +5336,8 @@ offset = Vector3(0, 35, 0)
 
 [node name="CC Right BJ Left" type="Node" parent="Timeline/RandomChoice"]
 script = ExtResource("20_r3i7h")
+delay_between_steps = null
+random_order = null
 
 [node name="AppearFlash Right" type="Node" parent="Timeline/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
@@ -5377,6 +5387,8 @@ ease_type = 1
 
 [node name="BJ Spin" type="Node" parent="Timeline/BJSpinEntrance"]
 script = ExtResource("20_r3i7h")
+delay_between_steps = null
+random_order = null
 
 [node name="TTRotate" type="Node" parent="Timeline/BJSpinEntrance/BJ Spin"]
 script = ExtResource("27_eat0b")
@@ -5391,6 +5403,21 @@ rotate_by = 360.0
 duration = 0.5
 transition_type = 1
 ease_type = 1
+
+[node name="TTAssignStatuses" type="Node" parent="Timeline"]
+script = ExtResource("31_vmrc0")
+slot1_group = "dps"
+slot1_status = ExtResource("32_t7fbu")
+slot2_group = "support"
+slot2_status = ExtResource("32_t7fbu")
+slot3_group = "dps"
+slot3_status = ExtResource("33_jo4pf")
+slot4_group = "support"
+slot4_status = ExtResource("33_jo4pf")
+slot5_group = "dps"
+slot5_status = ExtResource("34_80yp4")
+slot6_group = "support"
+slot6_status = ExtResource("34_80yp4")
 
 [connection signal="fade_and_restart" from="Director" to="ScreenFade" method="_on_fade_and_restart"]
 [connection signal="area_exited" from="DeathWall" to="DeathWall" method="_on_area_exited"]
