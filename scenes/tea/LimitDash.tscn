@@ -12,6 +12,7 @@
 script = ExtResource("2_ubwti")
 status_unique_name = &"phys_vuln"
 cause_of_death = "Super Blassty Charge"
+snapshot_delay = 0.2
 
 [sub_resource type="Resource" id="Resource_48ju0"]
 script = ExtResource("2_spfw3")
@@ -19,14 +20,17 @@ type = 1
 strength = 25.0
 duration = 0.75
 can_resist = true
+snapshot_delay = 0.2
 
 [sub_resource type="Resource" id="Resource_wkr8p"]
 script = ExtResource("3_c2ptd")
 status = ExtResource("4_wveic")
+snapshot_delay = 0.2
 
 [sub_resource type="Resource" id="Resource_4yjc3"]
 script = ExtResource("3_c2ptd")
 status = ExtResource("5_stu7n")
+snapshot_delay = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l38u6"]
 transparency = 1
@@ -59,5 +63,6 @@ effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Res
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -25)
+visible = false
 mesh = SubResource("PlaneMesh_uygfj")
 script = SubResource("GDScript_37v3n")

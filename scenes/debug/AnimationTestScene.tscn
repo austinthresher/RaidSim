@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3 uid="uid://vl2e058um4c1"]
+
+[ext_resource type="Texture2D" uid="uid://clwxida7ae8rg" path="res://assets/textures/grid.png" id="2_yml7t"]
+
+[sub_resource type="GDScript" id="GDScript_a2k0s"]
+script/source = "extends Timer
+
+@export_file(\"*.tscn\") var scene_file : String
+
+func _ready():
+    var scene = load(scene_file)
+    Scene.instantiate_at(scene, Vector3.ZERO)
+
+func _on_timeout():
+    var scene = load(scene_file)
+    Scene.instantiate_at(scene, Vector3.ZERO)
+    start()
+"
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qqfay"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_mmey1"]
+sky_material = SubResource("ProceduralSkyMaterial_qqfay")
+
+[sub_resource type="Environment" id="Environment_cvflq"]
+background_mode = 2
+sky = SubResource("Sky_mmey1")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vc6lw"]
+albedo_texture = ExtResource("2_yml7t")
+uv1_triplanar = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bheyc"]
+material = SubResource("StandardMaterial3D_vc6lw")
+size = Vector2(25, 25)
+
+[node name="Spawner" type="Timer"]
+wait_time = 3.0
+one_shot = true
+autostart = true
+script = SubResource("GDScript_a2k0s")
+scene_file = "res://scenes/tea/LimitCutExplosion.tscn"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_cvflq")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9656, 0.260033, 0, -0.260033, 0.9656, -1.90735e-06, 11.6593, 27.3718)
+current = true
+fov = 40.0
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_bheyc")
+
+[connection signal="timeout" from="." to="." method="_on_timeout"]

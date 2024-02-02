@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://d2jflpp5r26ot"]
 
-[ext_resource type="Script" path="res://scripts/misc/AnimatedVisual.gd" id="1_i5nbk"]
+[ext_resource type="Script" path="res://scripts/components/AnimatedVisual.gd" id="1_i5nbk"]
 [ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="2_b65kj"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_j6yfd"]

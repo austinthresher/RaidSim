@@ -18,6 +18,9 @@ var fill_mesh:
 var outline_mesh:
     set(val):
         outline.mesh = val
+
+func _ready():
+    visible = Config.show_snapshots
 "
 
 [node name="SnapshotPreview" type="Node3D"]
@@ -35,4 +38,4 @@ material_override = ExtResource("1_u6g0t")
 
 [node name="TimedFree" type="Node" parent="."]
 script = ExtResource("3_fnste")
-duration = 0.2
+duration = 0.05

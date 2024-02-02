@@ -140,6 +140,8 @@ normal_enabled = true
 normal_texture = SubResource("NoiseTexture2D_kiimo")
 detail_blend_mode = 3
 uv1_scale = Vector3(2, 2, 1)
+uv1_offset = Vector3(0, 0.003, 0)
+uv1_triplanar_sharpness = 0.378929
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_gmcc7"]
 top_radius = 1.0
@@ -179,8 +181,8 @@ uv1_scale = Vector3(2, 2, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_j2acn"]
 material = SubResource("StandardMaterial3D_vfcvv")
-top_radius = 2.0
-bottom_radius = 2.0
+top_radius = 2.5
+bottom_radius = 3.0
 
 [sub_resource type="Gradient" id="Gradient_dae88"]
 interpolation_mode = 2
@@ -204,9 +206,9 @@ color_ramp = SubResource("Gradient_dae88")
 noise = SubResource("FastNoiseLite_dhmei")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_085my"]
-albedo_color = Color(0.172549, 0.152941, 0.117647, 1)
-metallic = 1.0
-metallic_specular = 1.0
+albedo_color = Color(0.054902, 0.0470588, 0.0313726, 1)
+metallic = 0.57
+metallic_specular = 0.0
 roughness = 0.71
 roughness_texture = SubResource("NoiseTexture2D_a6tdb")
 detail_blend_mode = 3
@@ -214,8 +216,8 @@ uv1_scale = Vector3(2, 2, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_job35"]
 material = SubResource("StandardMaterial3D_085my")
-top_radius = 1.15
-bottom_radius = 1.25
+top_radius = 1.25
+bottom_radius = 1.35
 
 [sub_resource type="GDScript" id="GDScript_jtu7f"]
 resource_name = "DeathWall"
@@ -229,7 +231,7 @@ func _on_area_exited(area):
 "
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_g0r1x"]
-radius = 16.0
+radius = 18.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_x3pr3"]
 flip_faces = true
@@ -402,7 +404,7 @@ transform = Transform3D(1.14286, 0, 0, 0, 1, 0, 0, 0, 1.14286, 0, 0, 0)
 gizmo_extents = 2.0
 
 [node name="ArenaMesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(16, 0, 0, 0, 1, 0, 0, 0, 16, 0, -0.05, 0)
+transform = Transform3D(18, 0, 0, 0, 1, 0, 0, 0, 18, 0, -0.05, 0)
 material_override = SubResource("StandardMaterial3D_ea8an")
 mesh = SubResource("CylinderMesh_gmcc7")
 
@@ -454,7 +456,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_g0r1x")
 
 [node name="DeathWallMesh" type="MeshInstance3D" parent="DeathWall"]
-transform = Transform3D(16, 0, 0, 0, 1, 0, 0, 0, 16, 0, 0.4, 0)
+transform = Transform3D(18, 0, 0, 0, 1, 0, 0, 0, 18, 0, 0.4, 0)
 material_override = ExtResource("4_dd8kx")
 transparency = 0.5
 cast_shadow = 0
@@ -467,7 +469,7 @@ script = SubResource("GDScript_mcey0")
 script = SubResource("GDScript_cafe5")
 
 [node name="North" parent="PointsOfInterest" instance=ExtResource("15_8l7io")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
 
 [node name="Odd" parent="PointsOfInterest/North" instance=ExtResource("16_nmrvm")]
 transform = Transform3D(0.723196, 0, -0.690644, 0, 1, 0, 0.690644, 0, 0.723196, -7.50869, 0, 4.15267)
@@ -479,7 +481,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.84313, 0, 8.15041)
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -11.6903, 9.53674e-07, 2.3004)
 
 [node name="South" parent="PointsOfInterest" instance=ExtResource("15_8l7io")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
 
 [node name="Odd" parent="PointsOfInterest/South" instance=ExtResource("16_nmrvm")]
 transform = Transform3D(-0.71358, 0, 0.700572, 0, 1, 0, -0.700572, 0, -0.71358, 7.49836, 0, -3.86009)
@@ -509,8 +511,6 @@ script = ExtResource("18_ixxam")
 
 [node name="Limit Cut" type="Node" parent="TTParallel"]
 script = ExtResource("18_t8kkc")
-delay_between_steps = null
-random_order = null
 
 [node name="Initial Delay" type="Node" parent="TTParallel/Limit Cut"]
 script = ExtResource("20_e4ip6")
@@ -553,8 +553,6 @@ repetitions = 2
 
 [node name="ExplosionSequence" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat"]
 script = ExtResource("18_t8kkc")
-delay_between_steps = null
-random_order = null
 
 [node name="RepeatDual" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence"]
 script = ExtResource("21_vlsko")
@@ -562,8 +560,6 @@ repetitions = 4
 
 [node name="DualExplosionSequence" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual"]
 script = ExtResource("18_t8kkc")
-delay_between_steps = null
-random_order = null
 
 [node name="NorthExplosion" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence" node_paths=PackedStringArray("location")]
 script = ExtResource("21_gh418")
@@ -596,8 +592,6 @@ duration = 2.0
 
 [node name="SingleExplosionSequence" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence"]
 script = ExtResource("18_t8kkc")
-delay_between_steps = null
-random_order = null
 
 [node name="CenterExplosion" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence" node_paths=PackedStringArray("location")]
 script = ExtResource("21_gh418")
@@ -618,8 +612,6 @@ duration = 2.0
 
 [node name="CC BJ Entrance" type="Node" parent="TTParallel"]
 script = ExtResource("18_t8kkc")
-delay_between_steps = null
-random_order = null
 
 [node name="TTWaitForEvent" type="Node" parent="TTParallel/CC BJ Entrance"]
 script = ExtResource("19_7k7jd")

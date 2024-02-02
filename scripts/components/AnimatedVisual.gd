@@ -1,4 +1,4 @@
-extends Node3D
+class_name AnimatedVisual extends Node3D
 
 const flat_material = preload("res://assets/materials/FlatUnshaded.tres")
 
@@ -16,6 +16,7 @@ const flat_material = preload("res://assets/materials/FlatUnshaded.tres")
 @export var first_color : Color = Color.WHITE
 @export var second_color : Color = Color.WHITE
 @export var final_color : Color = Color.TRANSPARENT
+@export var time_gradient : Gradient
 @export var blend_mode : BaseMaterial3D.BlendMode = BaseMaterial3D.BlendMode.BLEND_MODE_MIX
 @export var cull_mode : BaseMaterial3D.CullMode = BaseMaterial3D.CullMode.CULL_BACK
 ## Set to a non-zero number to override existing render priorities
@@ -26,7 +27,8 @@ const flat_material = preload("res://assets/materials/FlatUnshaded.tres")
 # making duration_scale be the duration in these cases
 var duration : float = 1.0
 var progress : float = 0.0
-
+var materials : Array = []
+var stopped : bool = false
 func _ready():
     if is_instance_valid(animation_player):
         var animations = animation_player.get_animation_list()
@@ -34,31 +36,33 @@ func _ready():
             duration = animation_player.get_animation(animations[0]).length
             animation_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
             animation_player.play(animations[0])
-            if free_at_end:
-                animation_player.animation_finished.connect(_completed)
-    elif free_at_end:
-        call_deferred("_delayed_completed")
-
     for c in get_children():
-        if c is MeshInstance3D:
-            var m : StandardMaterial3D = c.get_active_material(0)
-            if m == null:
-                m = flat_material
-                c.set_surface_override_material(0, m)
-            m.resource_local_to_scene = true
-            m.albedo_color = initial_color
+        if c is Node3D:
+            _setup_tweens(c)
+
+func _setup_tweens(c : Node3D):
+    if not c is MeshInstance3D:
+        for cc in c.get_children():
+            _setup_tweens(cc)
+        return
+    var m : StandardMaterial3D = c.get_active_material(0)
+    if m == null:
+        m = flat_material.duplicate()
+        c.set_surface_override_material(0, m)
+        m.resource_local_to_scene = true
+    if time_gradient != null:
+        if not m in materials:
+            m.albedo_color = time_gradient.sample(0.0)
             m.blend_mode = blend_mode
             m.cull_mode = cull_mode
-            if render_priority != 0:
-                m.render_priority = render_priority
-            var t = create_tween()
-            t.tween_property(m, "albedo_color", first_color, duration * 0.33 * duration_scale)
-            t.tween_property(m, "albedo_color", second_color, duration * 0.33 * duration_scale)
-            t.tween_property(m, "albedo_color", final_color, duration * 0.33 * duration_scale)
+            materials.append(m)
+            if m.next_pass and not m.next_pass in materials:
+                materials.append(m.next_pass)
 
 func _process(delta : float):
-    if is_instance_valid(animation_player):
+    if not stopped:
         progress += delta
+    if is_instance_valid(animation_player):
         var tweened_time = Tween.interpolate_value(
                 0.0,
                 duration,
@@ -69,10 +73,13 @@ func _process(delta : float):
             )
         var advance_by = tweened_time - animation_player.current_animation_position
         animation_player.advance(advance_by)
+    var c : float = progress / (duration * duration_scale)
+    for m in materials:
+        m.albedo_color = time_gradient.sample(c)
+    if c >= 1.0:
+        _completed.call_deferred()
 
-func _delayed_completed():
-    await get_tree().create_timer(duration_scale).timeout
-    _completed("")
-
-func _completed(_anim_name : String):
-    queue_free()
+func _completed():
+    stopped = true
+    if free_at_end:
+        queue_free()

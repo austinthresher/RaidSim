@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://b5begjjfi7bxy"]
+
+[ext_resource type="Script" path="res://scripts/components/AnimatedVisual.gd" id="1_tilxy"]
+[ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="2_y5jpr"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_oe21q"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.1
+radial_segments = 32
+rings = 1
+
+[node name="FlatExplosion" type="Node3D"]
+script = ExtResource("1_tilxy")
+duration_scale = 0.5
+initial_color = Color(1, 1, 1, 1)
+first_color = Color(1, 0.584314, 0.388235, 1)
+second_color = Color(0.309804, 0.270588, 0.247059, 0.945098)
+final_color = Color(0.27451, 0.113725, 0, 0)
+
+[node name="Tween3Scale3D" type="Node3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+script = ExtResource("2_y5jpr")
+first_target_scale = Vector3(1, 0.01, 1)
+first_duration = 0.5
+first_transition_type = 7
+first_ease_type = 1
+third_transition_type = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tween3Scale3D"]
+mesh = SubResource("CylinderMesh_oe21q")
+skeleton = NodePath("../..")

@@ -1,0 +1,4 @@
+extends CPUParticles3D
+
+func _ready():
+    one_shot = true

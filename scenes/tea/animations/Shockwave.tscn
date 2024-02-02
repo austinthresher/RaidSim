@@ -19,25 +19,25 @@ var hitstun_t = 0
 var t = 0
 
 func _process(delta):
-	hitstun_t += delta
-	if hitstun_t > hitstun:
-		t = hitstun_t - hitstun
-	if t >= lifetime:
-		queue_free()
-		
-	var shock_fade = 1.0 - min(1.0, t / lifetime)
-	var white_fade = 1.0 - min(1.0, t / flash)
-	var grow = sqrt(1.0 - shock_fade)
-	var m1 = c1.get_active_material(0)
-	var m2 = c2.get_active_material(0)
-	
-	m1.set_albedo(Color(Color.WHITE_SMOKE, shock_fade * alpha))
-	s1.scale.x = radius * ease(grow, -5)
-	s1.scale.z = s1.scale.x
-	
-	s2.scale.x = radius
-	s2.scale.z = s2.scale.x
-	m2.set_albedo(Color(Color.WHITE, white_fade * alpha))
+    hitstun_t += delta
+    if hitstun_t > hitstun:
+        t = hitstun_t - hitstun
+    if t >= lifetime:
+        queue_free()
+
+    var shock_fade = 1.0 - min(1.0, t / lifetime)
+    var white_fade = 1.0 - min(1.0, t / flash)
+    var grow = sqrt(1.0 - shock_fade)
+    var m1 = c1.get_active_material(0)
+    var m2 = c2.get_active_material(0)
+
+    m1.set_albedo(Color(Color.WHITE_SMOKE, shock_fade * alpha))
+    s1.scale.x = radius * ease(grow, -5)
+    s1.scale.z = s1.scale.x
+
+    s2.scale.x = radius
+    s2.scale.z = s2.scale.x
+    m2.set_albedo(Color(Color.WHITE, white_fade * alpha))
 "
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8d8as"]
