@@ -1,15 +1,24 @@
-class_name TTParallel extends TimelineTree
+class_name TTParallel extends TTNode
 
-func when_running(_delta : float):
-    var still_going : int = 0
-    for c in get_children():
-        match c.state:
-            State.IDLE:
-                c.start()
-                still_going += 1
-            State.RUNNING:
-                still_going += 1
-            State.FINISHED:
-                continue
-    if still_going == 0:
-        finish()
+var _waiting_on : int
+
+func error_check() -> void:
+	assert_some_children()
+
+func initialize() -> void:
+	var cs := children()
+	_waiting_on = cs.size()
+	for c in cs:
+		c.done.connect(_on_done, CONNECT_ONE_SHOT)
+		c.do_initialize()
+
+func tick(dt : float) -> void:
+	for c in children():
+		if c.state == State.RUNNING:
+			c.do_tick(dt)
+
+func _on_done(_elapsed : float):
+	_waiting_on -= 1
+	if _waiting_on <= 0:
+		finish()
+

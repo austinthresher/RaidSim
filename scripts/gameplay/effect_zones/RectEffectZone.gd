@@ -5,9 +5,8 @@ class_name RectEffectZone extends EffectZone
 @onready var shape : CollisionShape3D = $CollisionShape3D
 
 func _ready():
-    super()
-    shape.shape.size.z = length
-    shape.shape.size.x = width
-    snapshot_marker(
-        MeshBuilder.rect(length, width),
-        MeshBuilder.rect_outline(length, width))
+	shape.shape.size.z = length
+	shape.shape.size.x = width
+	snapshot_marker(
+		MeshBuilder.rect(length, width),
+		MeshBuilder.rect_outline(length, width))

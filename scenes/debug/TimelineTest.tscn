@@ -1,0 +1,72 @@
+[gd_scene load_steps=6 format=3 uid="uid://6a3p8a1amvy3"]
+
+[ext_resource type="Script" path="res://scripts/timeline/Timeline.gd" id="1_5v66b"]
+[ext_resource type="Script" path="res://scripts/timeline/TTSequence.gd" id="2_xr0ao"]
+[ext_resource type="Script" path="res://scripts/timeline/TTParallel.gd" id="3_5ovyv"]
+[ext_resource type="Script" path="res://scripts/timeline/TTLogMessage.gd" id="3_s5588"]
+[ext_resource type="Script" path="res://scripts/timeline/TTDelay.gd" id="4_o6pb0"]
+
+[node name="TestScene" type="Node3D"]
+
+[node name="Timeline" type="Node" parent="."]
+script = ExtResource("1_5v66b")
+
+[node name="TTSequence" type="Node" parent="Timeline"]
+script = ExtResource("2_xr0ao")
+
+[node name="TTParallel" type="Node" parent="Timeline/TTSequence"]
+script = ExtResource("3_5ovyv")
+
+[node name="TTSequence" type="Node" parent="Timeline/TTSequence/TTParallel"]
+script = ExtResource("2_xr0ao")
+
+[node name="TTLogMessage" type="Node" parent="Timeline/TTSequence/TTParallel/TTSequence"]
+script = ExtResource("3_s5588")
+message = "1a"
+
+[node name="TTDelay" type="Node" parent="Timeline/TTSequence/TTParallel/TTSequence"]
+script = ExtResource("4_o6pb0")
+duration = 2.0
+
+[node name="TTLogMessage2" type="Node" parent="Timeline/TTSequence/TTParallel/TTSequence"]
+script = ExtResource("3_s5588")
+message = "2a"
+
+[node name="TTDelay2" type="Node" parent="Timeline/TTSequence/TTParallel/TTSequence"]
+script = ExtResource("4_o6pb0")
+duration = 2.0
+
+[node name="TTLogMessage3" type="Node" parent="Timeline/TTSequence/TTParallel/TTSequence"]
+script = ExtResource("3_s5588")
+message = "3a"
+
+[node name="TTSequence2" type="Node" parent="Timeline/TTSequence/TTParallel"]
+script = ExtResource("2_xr0ao")
+
+[node name="TTDelay3" type="Node" parent="Timeline/TTSequence/TTParallel/TTSequence2"]
+script = ExtResource("4_o6pb0")
+duration = 1.0
+
+[node name="TTLogMessage" type="Node" parent="Timeline/TTSequence/TTParallel/TTSequence2"]
+script = ExtResource("3_s5588")
+message = "1b"
+
+[node name="TTDelay4" type="Node" parent="Timeline/TTSequence/TTParallel/TTSequence2"]
+script = ExtResource("4_o6pb0")
+duration = 2.0
+
+[node name="TTLogMessage2" type="Node" parent="Timeline/TTSequence/TTParallel/TTSequence2"]
+script = ExtResource("3_s5588")
+message = "2b"
+
+[node name="TTDelay5" type="Node" parent="Timeline/TTSequence/TTParallel/TTSequence2"]
+script = ExtResource("4_o6pb0")
+duration = 2.0
+
+[node name="TTLogMessage3" type="Node" parent="Timeline/TTSequence/TTParallel/TTSequence2"]
+script = ExtResource("3_s5588")
+message = "3b"
+
+[node name="TTLogMessage" type="Node" parent="Timeline/TTSequence"]
+script = ExtResource("3_s5588")
+message = "done"

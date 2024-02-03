@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://ru7po2mvcwh6"]
+[gd_scene load_steps=30 format=3 uid="uid://ru7po2mvcwh6"]
 
 [ext_resource type="PackedScene" uid="uid://bokkeve2hoeds" path="res://scenes/common/ui/PartyEntry.tscn" id="1_bldbm"]
 [ext_resource type="FontFile" uid="uid://bq8da32fvhf22" path="res://assets/ui/font/LT Amber Ext Medium.otf" id="1_cen7y"]
@@ -25,34 +25,34 @@ const STATUS_OFFSET_HEIGHT = 48
 var _status_offset : float = 0
 
 func _ready():
-    Events.log_signal.connect(log_message)
-    for c in log_lines: c.visible = false
+	Events.log_signal.connect(log_message)
+	for c in log_lines: c.visible = false
 
 func log_message(message : String):
-    for i in range(log_lines.size()-1):
-        log_lines[i].text = log_lines[i+1].text
-        log_lines[i].visible = log_lines[i+1].visible
-    log_lines.back().text = message
-    log_lines.back().visible = true
+	for i in range(log_lines.size()-1):
+		log_lines[i].text = log_lines[i+1].text
+		log_lines[i].visible = log_lines[i+1].visible
+	log_lines.back().text = message
+	log_lines.back().visible = true
 
 func _process(delta):
-    _status_offset += 100.0 * delta
-    _status_offset = min(0.0, _status_offset)
+	_status_offset += 100.0 * delta
+	_status_offset = min(0.0, _status_offset)
 
 func on_status_added(status : StatusInstance):
-    _show_status_popup(status, false)
+	_show_status_popup(status, false)
 
 func on_status_removed(status : StatusInstance):
-    _show_status_popup(status, true)
+	_show_status_popup(status, true)
 
 func _show_status_popup(status : StatusInstance, removed : bool):
-    if status.status.hidden: return
-    var s = status_popup.instantiate()
-    s.init(status, removed)
-    s.position.x = 100
-    s.position.y = _status_offset
-    _status_offset -= STATUS_OFFSET_HEIGHT
-    %Popups.add_child(s)
+	if status.status.hidden: return
+	var s = status_popup.instantiate()
+	s.init(status, removed)
+	s.position.x = 100
+	s.position.y = _status_offset
+	_status_offset -= STATUS_OFFSET_HEIGHT
+	%Popups.add_child(s)
 "
 
 [sub_resource type="GDScript" id="GDScript_akmr0"]
@@ -71,6 +71,14 @@ script/source = "extends Button
 func _on_pressed():
     Scene.bot_spectate_mode = true
     Scene.restart()
+"
+
+[sub_resource type="GDScript" id="GDScript_hresg"]
+resource_name = "HitboxButton"
+script/source = "extends CheckButton
+
+func _on_pressed():
+	Config.show_snapshots = button_pressed
 "
 
 [sub_resource type="GDScript" id="GDScript_52e8f"]
@@ -322,12 +330,13 @@ theme_override_font_sizes/font_size = 24
 text = "Spectate"
 script = SubResource("GDScript_2wgtj")
 
-[node name="MenuButton" type="Button" parent="HBoxContainer/QuickMenu"]
+[node name="SnapshotButton" type="CheckButton" parent="HBoxContainer/QuickMenu"]
 layout_mode = 2
 focus_mode = 0
 theme_override_font_sizes/font_size = 24
-text = "Menu
+text = "Snapshots
 "
+script = SubResource("GDScript_hresg")
 
 [node name="HSeparator" type="HSeparator" parent="HBoxContainer/QuickMenu"]
 layout_mode = 2
@@ -682,6 +691,7 @@ layout_mode = 2
 
 [connection signal="pressed" from="HBoxContainer/QuickMenu/RestartButton" to="HBoxContainer/QuickMenu/RestartButton" method="_on_pressed"]
 [connection signal="pressed" from="HBoxContainer/QuickMenu/WatchBot" to="HBoxContainer/QuickMenu/WatchBot" method="_on_pressed"]
+[connection signal="pressed" from="HBoxContainer/QuickMenu/SnapshotButton" to="HBoxContainer/QuickMenu/SnapshotButton" method="_on_pressed"]
 [connection signal="item_selected" from="HBoxContainer/QuickMenu/RoleSelect" to="HBoxContainer/QuickMenu/RoleSelect" method="_on_item_selected"]
 [connection signal="item_selected" from="HBoxContainer/MechSelect" to="HBoxContainer/MechSelect" method="_on_item_selected"]
 [connection signal="pressed" from="DebugButton" to="DebugButton" method="_on_pressed"]

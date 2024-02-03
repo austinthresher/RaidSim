@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/DirectionalLocation.tscn" id="16_nmrvm"]
 [ext_resource type="PackedScene" uid="uid://chx0tnciyplgo" path="res://scenes/gameplay/RoundLocation.tscn" id="17_clbub"]
 [ext_resource type="Script" path="res://scripts/timeline/TTParallel.gd" id="18_ixxam"]
+[ext_resource type="Script" path="res://scripts/timeline/Timeline.gd" id="18_oxqdf"]
 [ext_resource type="Script" path="res://scripts/timeline/TTSequence.gd" id="18_t8kkc"]
 [ext_resource type="Script" path="res://scripts/timeline/TTWaitForEvent.gd" id="19_7k7jd"]
 [ext_resource type="Script" path="res://scripts/timeline/TTDelay.gd" id="20_e4ip6"]
@@ -254,32 +255,8 @@ func _process(delta):
 resource_name = "Rotation"
 script/source = "extends Node3D
 
-@onready var Explosion = preload(\"res://scenes/tea/LimitCutExplosion.tscn\")
-
-@onready var North : Node3D = $North
-@onready var South : Node3D = $South
-
 func _ready():
-    rotation.y = [0, PI/4, PI/2, -PI/4].pick_random()
-
-var counter = 0
-func _on_timer_timeout():
-    if counter > 9:
-        return
-    counter += 1
-    Events.notify(\"tea_lc_explosion\")
-    if counter % 5 != 0:
-        Scene.instantiate_at(Explosion, North.global_position)
-        Scene.instantiate_at(Explosion, South.global_position)
-        var tween = get_tree().create_tween()
-        tween.tween_property(self, \"rotation\", rotation + Vector3(0, -PI/4, 0), 0.5)
-    else:
-        Scene.instantiate_at(Explosion, Vector3.ZERO)
-
-
-func _on_initial_start_timeout():
-    pass
-    #$ExplosionTimer.start()
+	rotation.y = [0, PI/4, PI/2, -PI/4].pick_random()
 "
 
 [sub_resource type="GDScript" id="GDScript_ymwmw"]
@@ -292,48 +269,40 @@ var counter = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-    pass # Replace with function body.
+	pass # Replace with function body.
 
 
 
 func _on_initial_start_timeout():
-    start(7.8 + 0.2) # offset for snapshot ti ming
+	start(5.5)
 
 func bj_cc_entrance():
-    var cc = CC.instantiate()
-    cc.position = Vector3(4, 5, 0)
-    cc.rotation.y = PI
-    add_child(cc)
+	var cc = CC.instantiate()
+	cc.position = Vector3(4, 5, 0)
+	cc.rotation.y = PI
+	add_child(cc)
 
 func _on_timeout():
-    if counter == 9:
-        Events.notify(\"tea_lc_finish\")
-        stop()
-        return
-    else:
-        start(4.65)
-    var ps = get_tree().get_nodes_in_group(\"players\")
-    var cc
-    var target = null
-    for p in ps:
-        var lc = p.find_child(\"LimitCutEffect\", true, false)
-        if lc.number == counter:
-            cc = CC.instantiate()
-            cc.slash_target = Character.target_living(p)
-            add_child(cc)
-        elif lc.number == counter+1:
-            target = Character.target_living(p)
-    counter += 2
-    cc.dash_target = target
+	if counter == 9:
+		Events.notify(\"tea_lc_finish\")
+		stop()
+		return
+	else:
+		start(4.65)
+	var ps = get_tree().get_nodes_in_group(\"players\")
+	var cc
+	var target = null
+	for p in ps:
+		var lc = p.find_child(\"LimitCutEffect\", true, false)
+		if lc.number == counter:
+			cc = CC.instantiate()
+			cc.slash_target = Character.target_living(p)
+			add_child(cc)
+		elif lc.number == counter+1:
+			target = Character.target_living(p)
+	counter += 2
+	cc.dash_target = target
 
-"
-
-[sub_resource type="GDScript" id="GDScript_grub4"]
-script/source = "extends Timer
-
-const Obj = preload(\"res://scenes/tea/animations/Slash90.tscn\")
-func _on_timeout():
-    Scene.instantiate_at(Obj, Vector3(1, 0, 0))
 "
 
 [node name="Main" type="Node3D"]
@@ -466,34 +435,35 @@ skeleton = NodePath("../../ArenaMesh")
 script = SubResource("GDScript_mcey0")
 
 [node name="PointsOfInterest" type="Node3D" parent="." groups=["poi"]]
+visible = false
 script = SubResource("GDScript_cafe5")
+
+[node name="Center" parent="PointsOfInterest" instance=ExtResource("17_clbub")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
 [node name="North" parent="PointsOfInterest" instance=ExtResource("15_8l7io")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
 
 [node name="Odd" parent="PointsOfInterest/North" instance=ExtResource("16_nmrvm")]
-transform = Transform3D(0.723196, 0, -0.690644, 0, 1, 0, 0.690644, 0, 0.723196, -7.50869, 0, 4.15267)
+transform = Transform3D(0.681602, 0, -0.731724, 0, 1, 0, 0.731724, 0, 0.681602, -8.55951, 0, 3.56926)
 
-[node name="Even" parent="PointsOfInterest/North" instance=ExtResource("15_8l7io")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.84313, 0, 8.15041)
+[node name="Even" parent="PointsOfInterest/North" instance=ExtResource("17_clbub")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -12.5813, 0, 9.45909)
 
 [node name="Safe" parent="PointsOfInterest/North" instance=ExtResource("17_clbub")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -11.6903, 9.53674e-07, 2.3004)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -14.1331, -3.41061e-13, 3.64283)
 
 [node name="South" parent="PointsOfInterest" instance=ExtResource("15_8l7io")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
 
 [node name="Odd" parent="PointsOfInterest/South" instance=ExtResource("16_nmrvm")]
-transform = Transform3D(-0.71358, 0, 0.700572, 0, 1, 0, -0.700572, 0, -0.71358, 7.49836, 0, -3.86009)
+transform = Transform3D(-0.560812, 0, 0.827942, 0, 1, 0, -0.827942, 0, -0.560812, 8.13556, 0, -3.77333)
 
-[node name="Even" parent="PointsOfInterest/South" instance=ExtResource("15_8l7io")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.88384, 0, -7.82654)
+[node name="Even" parent="PointsOfInterest/South" instance=ExtResource("17_clbub")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 12.3789, 0, -9.57366)
 
 [node name="Safe" parent="PointsOfInterest/South" instance=ExtResource("17_clbub")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 11.6397, 9.53674e-07, -2.32188)
-
-[node name="ExplosionTimer" type="Timer" parent="PointsOfInterest"]
-wait_time = 2.2
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 14.1423, 0, -3.82514)
 
 [node name="CCTimer" type="Timer" parent="."]
 script = SubResource("GDScript_ymwmw")
@@ -503,20 +473,18 @@ wait_time = 3.0
 one_shot = true
 autostart = true
 
-[node name="DebugSpawner" type="Timer" parent="."]
-script = SubResource("GDScript_grub4")
+[node name="Timeline" type="Node" parent="."]
+script = ExtResource("18_oxqdf")
+physics_process_tick = true
 
-[node name="TTParallel" type="Node" parent="."]
-script = ExtResource("18_ixxam")
-
-[node name="Limit Cut" type="Node" parent="TTParallel"]
+[node name="Limit Cut" type="Node" parent="Timeline"]
 script = ExtResource("18_t8kkc")
 
-[node name="Initial Delay" type="Node" parent="TTParallel/Limit Cut"]
+[node name="Initial Delay" type="Node" parent="Timeline/Limit Cut"]
 script = ExtResource("20_e4ip6")
 duration = 1.0
 
-[node name="TTAssignStatuses" type="Node" parent="TTParallel/Limit Cut"]
+[node name="TTAssignStatuses" type="Node" parent="Timeline/Limit Cut"]
 script = ExtResource("21_r7vva")
 reassign_when_invalid = false
 slot1_group = "players"
@@ -536,127 +504,128 @@ slot7_status = ExtResource("28_xj7tw")
 slot8_group = "players"
 slot8_status = ExtResource("29_oyavy")
 
-[node name="tea_lc_numbers" type="Node" parent="TTParallel/Limit Cut"]
+[node name="tea_lc_numbers" type="Node" parent="Timeline/Limit Cut"]
 script = ExtResource("22_pg6rk")
 event_name = "tea_lc_numbers"
 
-[node name="After Numbers Delay" type="Node" parent="TTParallel/Limit Cut"]
+[node name="After Numbers Delay" type="Node" parent="Timeline/Limit Cut"]
 script = ExtResource("20_e4ip6")
 duration = 2.4
 
-[node name="TTParallel" type="Node" parent="TTParallel/Limit Cut"]
+[node name="TTParallel" type="Node" parent="Timeline/Limit Cut"]
 script = ExtResource("18_ixxam")
 
-[node name="ExpRepeat" type="Node" parent="TTParallel/Limit Cut/TTParallel"]
+[node name="ExpRepeat" type="Node" parent="Timeline/Limit Cut/TTParallel"]
 script = ExtResource("21_vlsko")
 repetitions = 2
 
-[node name="ExplosionSequence" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat"]
+[node name="ExplosionSequence" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat"]
 script = ExtResource("18_t8kkc")
 
-[node name="RepeatDual" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence"]
+[node name="RepeatDual" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence"]
 script = ExtResource("21_vlsko")
 repetitions = 4
 
-[node name="DualExplosionSequence" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual"]
+[node name="DualExplosionSequence" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual"]
 script = ExtResource("18_t8kkc")
 
-[node name="NorthExplosion" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence" node_paths=PackedStringArray("location")]
+[node name="NorthExplosion" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence" node_paths=PackedStringArray("location")]
 script = ExtResource("21_gh418")
 scene = ExtResource("23_gpw4k")
 location = NodePath("../../../../../../../../PointsOfInterest/North")
 
-[node name="SouthExplosion" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence" node_paths=PackedStringArray("location")]
+[node name="SouthExplosion" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence" node_paths=PackedStringArray("location")]
 script = ExtResource("21_gh418")
 scene = ExtResource("23_gpw4k")
 location = NodePath("../../../../../../../../PointsOfInterest/South")
 
-[node name="snapshot delay" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence"]
+[node name="snapshot delay" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence"]
 script = ExtResource("20_e4ip6")
 duration = 0.2
 
-[node name="tea_lc_explosion" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence"]
+[node name="tea_lc_explosion" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence"]
 script = ExtResource("22_pg6rk")
 event_name = "tea_lc_explosion"
 
-[node name="TTRotate" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence"]
+[node name="TTRotate" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence"]
 script = ExtResource("23_2f15q")
 group_to_rotate = "poi"
 rotate_by = -45.0
-duration = 0.5
-block_until_finished = false
+transition_type = 7
+ease_type = 1
+duration = 1.0
 
-[node name="DualExplosionDelay" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence"]
+[node name="DualExplosionDelay" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/RepeatDual/DualExplosionSequence"]
 script = ExtResource("20_e4ip6")
-duration = 2.0
+duration = 1.0
 
-[node name="SingleExplosionSequence" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence"]
+[node name="SingleExplosionSequence" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence"]
 script = ExtResource("18_t8kkc")
 
-[node name="CenterExplosion" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence" node_paths=PackedStringArray("location")]
+[node name="CenterExplosion" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence" node_paths=PackedStringArray("location")]
 script = ExtResource("21_gh418")
 scene = ExtResource("23_gpw4k")
 location = NodePath("../../../../../../../PointsOfInterest")
 
-[node name="snapshot delay" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence"]
+[node name="snapshot delay" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence"]
 script = ExtResource("20_e4ip6")
 duration = 0.2
 
-[node name="tea_lc_explosion" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence"]
+[node name="tea_lc_explosion" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence"]
 script = ExtResource("22_pg6rk")
 event_name = "tea_lc_explosion"
 
-[node name="SingleExplosionDelay" type="Node" parent="TTParallel/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence"]
+[node name="SingleExplosionDelay" type="Node" parent="Timeline/Limit Cut/TTParallel/ExpRepeat/ExplosionSequence/SingleExplosionSequence"]
 script = ExtResource("20_e4ip6")
 duration = 2.0
 
-[node name="CC BJ Entrance" type="Node" parent="TTParallel"]
+[node name="CC BJ Entrance" type="Node" parent="Timeline"]
 script = ExtResource("18_t8kkc")
 
-[node name="TTWaitForEvent" type="Node" parent="TTParallel/CC BJ Entrance"]
+[node name="TTWaitForEvent" type="Node" parent="Timeline/CC BJ Entrance"]
 script = ExtResource("19_7k7jd")
 event_name = "tea_lc_finish"
 
-[node name="TTDelay" type="Node" parent="TTParallel/CC BJ Entrance"]
+[node name="TTDelay" type="Node" parent="Timeline/CC BJ Entrance"]
 script = ExtResource("20_e4ip6")
 duration = 0.5
 
-[node name="CC Spawn" type="Node" parent="TTParallel/CC BJ Entrance" node_paths=PackedStringArray("location")]
+[node name="CC Spawn" type="Node" parent="Timeline/CC BJ Entrance" node_paths=PackedStringArray("location")]
 script = ExtResource("21_gh418")
 scene = ExtResource("22_akioa")
 group = "cc"
 location = NodePath("../../../PointsOfInterest")
 offset = Vector3(4, 5, 0)
 
-[node name="BJ Spawn" type="Node" parent="TTParallel/CC BJ Entrance" node_paths=PackedStringArray("location")]
+[node name="BJ Spawn" type="Node" parent="Timeline/CC BJ Entrance" node_paths=PackedStringArray("location")]
 script = ExtResource("21_gh418")
 scene = ExtResource("22_14x2g")
 group = "bj"
 location = NodePath("../../../PointsOfInterest")
 offset = Vector3(-4, 20, 0)
 
-[node name="BJ Rotate" type="Node" parent="TTParallel/CC BJ Entrance"]
+[node name="BJ Rotate" type="Node" parent="Timeline/CC BJ Entrance"]
 script = ExtResource("23_2f15q")
 group_to_rotate = "bj"
 rotate_by = 180.0
 
-[node name="CC Rotate" type="Node" parent="TTParallel/CC BJ Entrance"]
+[node name="CC Rotate" type="Node" parent="Timeline/CC BJ Entrance"]
 script = ExtResource("23_2f15q")
 group_to_rotate = "cc"
 rotate_by = 180.0
 
-[node name="TTPlayAnimation3" type="Node" parent="TTParallel/CC BJ Entrance"]
+[node name="TTPlayAnimation3" type="Node" parent="Timeline/CC BJ Entrance"]
 script = ExtResource("24_afexp")
 group_to_animate = "bj"
 animation_name = "Jump"
 
-[node name="TTMoveRelative" type="Node" parent="TTParallel/CC BJ Entrance"]
+[node name="TTMoveRelative" type="Node" parent="Timeline/CC BJ Entrance"]
 script = ExtResource("25_ofsxi")
 group_to_move = "bj"
 relative_destination = Vector3(0, -20, 0)
 duration = 0.2
 
-[node name="TTPlayAnimation" type="Node" parent="TTParallel/CC BJ Entrance"]
+[node name="TTPlayAnimation" type="Node" parent="Timeline/CC BJ Entrance"]
 script = ExtResource("24_afexp")
 group_to_animate = "bj"
 animation_name = "Death"
@@ -664,25 +633,23 @@ custom_blend = 0.2
 custom_speed = 2.0
 from_end = true
 
-[node name="TTDelay2" type="Node" parent="TTParallel/CC BJ Entrance"]
+[node name="TTDelay2" type="Node" parent="Timeline/CC BJ Entrance"]
 script = ExtResource("20_e4ip6")
 duration = 0.02
 
-[node name="TTPlayAnimation2" type="Node" parent="TTParallel/CC BJ Entrance"]
+[node name="TTPlayAnimation2" type="Node" parent="Timeline/CC BJ Entrance"]
 script = ExtResource("24_afexp")
 group_to_animate = "bj"
 animation_name = "Dance"
 loop_mode = 1
 custom_blend = 0.1
 
-[node name="TTSpawnAtNode" type="Node" parent="TTParallel/CC BJ Entrance"]
+[node name="TTSpawnAtNode" type="Node" parent="Timeline/CC BJ Entrance"]
 script = ExtResource("21_gh418")
 scene = ExtResource("25_5ey5n")
 
 [connection signal="fade_and_restart" from="Director" to="ScreenFade" method="_on_fade_and_restart"]
 [connection signal="area_exited" from="DeathWall" to="DeathWall" method="_on_area_exited"]
-[connection signal="timeout" from="PointsOfInterest/ExplosionTimer" to="PointsOfInterest" method="_on_timer_timeout"]
 [connection signal="timeout" from="CCTimer" to="CCTimer" method="_on_timeout"]
 [connection signal="timeout" from="InitialStart" to="PointsOfInterest" method="_on_initial_start_timeout"]
 [connection signal="timeout" from="InitialStart" to="CCTimer" method="_on_initial_start_timeout"]
-[connection signal="timeout" from="DebugSpawner" to="DebugSpawner" method="_on_timeout"]

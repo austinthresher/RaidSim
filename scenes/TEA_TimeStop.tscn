@@ -1,4 +1,4 @@
-[gd_scene load_steps=95 format=3 uid="uid://ch638csfmu1fp"]
+[gd_scene load_steps=96 format=3 uid="uid://ch638csfmu1fp"]
 
 [ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_7r83d"]
 [ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_r8jvv"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cdf2fls1srkuo" path="res://scenes/common/waymarks/WaymarkB.tscn" id="13_rpjjm"]
 [ext_resource type="PackedScene" uid="uid://c2yfwpmymakfb" path="res://scenes/common/waymarks/WaymarkC.tscn" id="14_hryym"]
 [ext_resource type="Script" path="res://scripts/gameplay/Director.gd" id="15_3oind"]
+[ext_resource type="Script" path="res://scripts/timeline/Timeline.gd" id="17_1lun5"]
 [ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/DirectionalLocation.tscn" id="17_kb41s"]
 [ext_resource type="PackedScene" uid="uid://iumfatlntg2e" path="res://scenes/tea/BruteJustice.tscn" id="19_hjsx0"]
 [ext_resource type="Script" path="res://scripts/timeline/TTSpawnAtNode.gd" id="20_20n35"]
@@ -160,7 +161,7 @@ func _on_area_exited(area):
 "
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_g0r1x"]
-radius = 16.0
+radius = 18.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_x3pr3"]
 flip_faces = true
@@ -5168,7 +5169,7 @@ transform = Transform3D(1.14286, 0, 0, 0, 1, 0, 0, 0, 1.14286, 0, 0, 0)
 gizmo_extents = 2.0
 
 [node name="ArenaMesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(-16, 0, -1.39876e-06, 0, 1, 0, 1.39876e-06, 0, -16, 0, -0.05, 0)
+transform = Transform3D(-18, 0, -2.71792e-06, 0, 1, 0, 2.71792e-06, 0, -18, 0, -0.05, 0)
 material_override = SubResource("StandardMaterial3D_sw5wj")
 mesh = SubResource("CylinderMesh_gmcc7")
 
@@ -5269,7 +5270,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_g0r1x")
 
 [node name="DeathWallMesh" type="MeshInstance3D" parent="DeathWall"]
-transform = Transform3D(16, 0, 0, 0, 1, 0, 0, 0, 16, 0, 0.4, 0)
+transform = Transform3D(18, 0, 0, 0, 1, 0, 0, 0, 18, 0, 0.4, 0)
 material_override = ExtResource("6_eoeaa")
 transparency = 0.5
 cast_shadow = 0
@@ -5279,6 +5280,7 @@ skeleton = NodePath("../../ArenaMesh")
 script = SubResource("GDScript_mcey0")
 
 [node name="PointsOfInterest" type="Node3D" parent="."]
+visible = false
 
 [node name="AlexSpawn" parent="PointsOfInterest" instance=ExtResource("17_kb41s")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -13.6177)
@@ -5290,121 +5292,116 @@ transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 5.25, 
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -5.25, 0, 0)
 
 [node name="Timeline" type="Node" parent="."]
-script = ExtResource("20_r3i7h")
-delay_between_steps = null
-random_order = null
+script = ExtResource("17_1lun5")
 
-[node name="Delay" type="Node" parent="Timeline"]
+[node name="Time Stop" type="Node" parent="Timeline"]
+script = ExtResource("20_r3i7h")
+
+[node name="Delay" type="Node" parent="Timeline/Time Stop"]
 script = ExtResource("23_x5vhr")
 duration = 1.5
 
-[node name="AppearFlash Alex" type="Node" parent="Timeline" node_paths=PackedStringArray("location")]
+[node name="AppearFlash Alex" type="Node" parent="Timeline/Time Stop" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 scene = ExtResource("21_ktk5x")
-location = NodePath("../../PointsOfInterest/AlexSpawn")
+location = NodePath("../../../PointsOfInterest/AlexSpawn")
 
-[node name="Alex Spawn" type="Node" parent="Timeline" node_paths=PackedStringArray("location")]
+[node name="Alex Spawn" type="Node" parent="Timeline/Time Stop" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 scene = ExtResource("21_rxwue")
-location = NodePath("../../PointsOfInterest/AlexSpawn")
+location = NodePath("../../../PointsOfInterest/AlexSpawn")
 
-[node name="RandomChoice" type="Node" parent="Timeline"]
+[node name="RandomChoice" type="Node" parent="Timeline/Time Stop"]
 script = ExtResource("22_8e7x8")
 
-[node name="CC Left BJ Right" type="Node" parent="Timeline/RandomChoice"]
+[node name="CC Left BJ Right" type="Node" parent="Timeline/Time Stop/RandomChoice"]
 script = ExtResource("20_r3i7h")
-delay_between_steps = null
-random_order = null
 
-[node name="AppearFlash Left" type="Node" parent="Timeline/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
+[node name="AppearFlash Left" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 scene = ExtResource("21_ktk5x")
-location = NodePath("../../../../PointsOfInterest/LeftSpawn")
+location = NodePath("../../../../../PointsOfInterest/LeftSpawn")
 
-[node name="CC Left" type="Node" parent="Timeline/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
+[node name="CC Left" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 scene = SubResource("PackedScene_eioyd")
 group = "cc"
-location = NodePath("../../../../PointsOfInterest/LeftSpawn")
+location = NodePath("../../../../../PointsOfInterest/LeftSpawn")
 
-[node name="BJ Right" type="Node" parent="Timeline/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
+[node name="BJ Right" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 scene = ExtResource("19_hjsx0")
 group = "bj"
-location = NodePath("../../../../PointsOfInterest/RightSpawn")
+location = NodePath("../../../../../PointsOfInterest/RightSpawn")
 offset = Vector3(0, 35, 0)
 
-[node name="CC Right BJ Left" type="Node" parent="Timeline/RandomChoice"]
+[node name="CC Right BJ Left" type="Node" parent="Timeline/Time Stop/RandomChoice"]
 script = ExtResource("20_r3i7h")
-delay_between_steps = null
-random_order = null
 
-[node name="AppearFlash Right" type="Node" parent="Timeline/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
+[node name="AppearFlash Right" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 scene = ExtResource("21_ktk5x")
-location = NodePath("../../../../PointsOfInterest/RightSpawn")
+location = NodePath("../../../../../PointsOfInterest/RightSpawn")
 
-[node name="CC Right" type="Node" parent="Timeline/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
+[node name="CC Right" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 scene = SubResource("PackedScene_eioyd")
 group = "cc"
-location = NodePath("../../../../PointsOfInterest/RightSpawn")
+location = NodePath("../../../../../PointsOfInterest/RightSpawn")
 
-[node name="BJ Left" type="Node" parent="Timeline/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
+[node name="BJ Left" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
 script = ExtResource("20_20n35")
 scene = ExtResource("19_hjsx0")
 group = "bj"
-location = NodePath("../../../../PointsOfInterest/LeftSpawn")
+location = NodePath("../../../../../PointsOfInterest/LeftSpawn")
 offset = Vector3(0, 35, 0)
 
-[node name="CCAnimation" type="Node" parent="Timeline"]
+[node name="CCAnimation" type="Node" parent="Timeline/Time Stop"]
 script = ExtResource("28_p7pav")
 group_to_animate = "cc"
 animation_name = "Idle_Sword"
 loop_mode = 1
 custom_speed = 0.5
 
-[node name="BJAnimation" type="Node" parent="Timeline"]
+[node name="BJAnimation" type="Node" parent="Timeline/Time Stop"]
 script = ExtResource("28_p7pav")
 group_to_animate = "bj"
 animation_name = "Idle"
 loop_mode = 1
 
-[node name="BJDelay" type="Node" parent="Timeline"]
+[node name="BJDelay" type="Node" parent="Timeline/Time Stop"]
 script = ExtResource("23_x5vhr")
 duration = 0.4
 
-[node name="BJSpinEntrance" type="Node" parent="Timeline"]
+[node name="BJSpinEntrance" type="Node" parent="Timeline/Time Stop"]
 script = ExtResource("25_2ftnp")
 
-[node name="BJ Gravity" type="Node" parent="Timeline/BJSpinEntrance"]
+[node name="BJ Gravity" type="Node" parent="Timeline/Time Stop/BJSpinEntrance"]
 script = ExtResource("25_oxfcu")
 group_to_move = "bj"
 relative_destination = Vector3(0, -35, 0)
-duration = 0.4
 transition_type = 3
 ease_type = 1
+duration = 0.4
 
-[node name="BJ Spin" type="Node" parent="Timeline/BJSpinEntrance"]
+[node name="BJ Spin" type="Node" parent="Timeline/Time Stop/BJSpinEntrance"]
 script = ExtResource("20_r3i7h")
-delay_between_steps = null
-random_order = null
 
-[node name="TTRotate" type="Node" parent="Timeline/BJSpinEntrance/BJ Spin"]
+[node name="TTRotate" type="Node" parent="Timeline/Time Stop/BJSpinEntrance/BJ Spin"]
 script = ExtResource("27_eat0b")
 group_to_rotate = "bj"
 rotate_by = 360.0
 duration = 0.25
 
-[node name="Stop Spinning" type="Node" parent="Timeline/BJSpinEntrance/BJ Spin"]
+[node name="Stop Spinning" type="Node" parent="Timeline/Time Stop/BJSpinEntrance/BJ Spin"]
 script = ExtResource("27_eat0b")
 group_to_rotate = "bj"
 rotate_by = 360.0
-duration = 0.5
 transition_type = 1
 ease_type = 1
+duration = 0.5
 
-[node name="TTAssignStatuses" type="Node" parent="Timeline"]
+[node name="TTAssignStatuses" type="Node" parent="Timeline/Time Stop"]
 script = ExtResource("31_vmrc0")
 slot1_group = "dps"
 slot1_status = ExtResource("32_t7fbu")

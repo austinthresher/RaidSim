@@ -10,65 +10,65 @@ const smooth_dist : float = 1.0
 const speed_scale : float = 1.0 / 60.0
 
 var close_enough : float:
-    get: return max(speed_scale * bot.get_speed() * 3, bot.velocity.length() * 3)
+	get: return max(speed_scale * bot.get_speed() * 3, bot.velocity.length() * 3)
 
 func _direct_move(dest : Vector3):
-    var dir = -global_transform.looking_at(dest).basis.z
-    var dist = global_position.distance_to(dest)
-    if dist < 1.0:
-        dir *= dist
-    move_dir = Vector2(dir.x, dir.z)
+	var dir = -global_transform.looking_at(dest).basis.z
+	var dist = global_position.distance_to(dest)
+	if dist < 1.0:
+		dir *= dist
+	move_dir = Vector2(dir.x, dir.z)
 
 func _smooth_move(dest : Vector3):
-    var true_dir = global_transform.looking_at(dest).basis.get_rotation_quaternion()
-    var ahead = global_basis.get_rotation_quaternion()
-    var dir = ahead.slerp(true_dir, 0.9) * Vector3.FORWARD
-    move_dir = Vector2(dir.x, dir.z)
+	var true_dir = global_transform.looking_at(dest).basis.get_rotation_quaternion()
+	var ahead = global_basis.get_rotation_quaternion()
+	var dir = ahead.slerp(true_dir, 0.9) * Vector3.FORWARD
+	move_dir = Vector2(dir.x, dir.z)
 
 func _face_dir(target : Transform3D):
-    var dir = -target.basis.z
-    if bot.forward.dot(dir) < 0.95:
-        move_dir = Vector2(dir.x, dir.z) * 0.25
+	var dir = -target.basis.z
+	if bot.forward.dot(dir) < 0.95:
+		move_dir = Vector2(dir.x, dir.z) * 0.1
 
 func behavior_idle():
-    move_dir = Vector2.ZERO
+	move_dir = Vector2.ZERO
 
 func behavior_spread(amount : float):
-    var dir : Vector3 = Vector3.ZERO
-    for p in get_tree().get_nodes_in_group("players"):
-        var diff = global_position - p.global_position
-        var s = 1.0 - min(diff.length() / amount, 1.0)
-        dir += diff * s
-    dir = dir.normalized()
-    if dir.length() > 0.1:
-        move_dir = Vector2(dir.x, dir.z)
-    else:
-        move_dir = Vector2.ZERO
+	var dir : Vector3 = Vector3.ZERO
+	for p in get_tree().get_nodes_in_group("players"):
+		var diff = global_position - p.global_position
+		var s = 1.0 - min(diff.length() / amount, 1.0)
+		dir += diff * s
+	dir = dir.normalized()
+	if dir.length() > 0.1:
+		move_dir = Vector2(dir.x, dir.z)
+	else:
+		move_dir = Vector2.ZERO
 
 func behavior_move_absolute(where : Vector3):
-    var dist : float = global_position.distance_to(where)
-    #if dist > smooth_dist:
-        #_smooth_move(where)
-    #el
-    if dist > close_enough:
-        _direct_move(where)
-    else:
-        move_dir = Vector2.ZERO
+	var dist : float = global_position.distance_to(where)
+	#if dist > smooth_dist:
+		#_smooth_move(where)
+	#el
+	if dist > close_enough:
+		_direct_move(where)
+	else:
+		move_dir = Vector2.ZERO
 
 func behavior_move_and_face(target : Transform3D):
-    behavior_move_absolute(target.translated_local(Vector3.BACK*0.5).origin)
-    if move_dir == Vector2.ZERO:
-        _face_dir(target)
+	behavior_move_absolute(target.translated_local(Vector3.BACK*0.5).origin)
+	if move_dir == Vector2.ZERO:
+		_face_dir(target)
 
 
 func behavior_follow_node(what : Node3D):
-    if what is RoundLocation:
-        behavior_move_absolute(what.slots[bot.thmr_prio].global_position)
-    elif what is DirectionalLocation:
-        behavior_move_and_face(what.global_transform)
-    else:
-        behavior_move_absolute(what.global_position)
+	if what is RoundLocation:
+		behavior_move_absolute(what.slots[bot.thmr_prio].global_position)
+	elif what is DirectionalLocation:
+		behavior_move_and_face(what.global_transform)
+	else:
+		behavior_move_absolute(what.global_position)
 
 func _physics_process(_delta):
-    bot.move(move_dir)
+	bot.move(move_dir)
 

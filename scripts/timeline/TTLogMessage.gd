@@ -1,8 +1,10 @@
-class_name TTLogMessage extends TimelineTree
+class_name TTLogMessage extends TTNode
 
 @export var message : String
 
-func when_started():
-    assert_no_children()
-    Events.log(message)
-    finish()
+func error_check() -> void:
+	assert_no_children()
+
+func tick(_dt : float) -> void:
+	Events.log(message)
+	finish()

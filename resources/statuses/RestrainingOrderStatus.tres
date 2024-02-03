@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="Status" load_steps=5 format=3 uid="uid://cgd0uptwp405u"]
+[gd_resource type="Resource" script_class="Status" load_steps=6 format=3 uid="uid://cgd0uptwp405u"]
 
 [ext_resource type="Texture2D" uid="uid://coi8kxln2bws7" path="res://assets/ui/status/restraining_order.png" id="1_isfg4"]
 [ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_urlwp"]
 [ext_resource type="PackedScene" uid="uid://drkbpkm5i1eko" path="res://scenes/markers/FarTether.tscn" id="3_0peoy"]
+[ext_resource type="PackedScene" uid="uid://bav3jom86evwt" path="res://scenes/markers/AggravatedAssault.tscn" id="3_8pg2a"]
 [ext_resource type="Script" path="res://scripts/gameplay/statuses/TetherConnector.gd" id="3_ehv2u"]
 
 [resource]
@@ -12,10 +13,11 @@ icon = ExtResource("1_isfg4")
 tooltip = "You are ordered to remain separated from another party."
 unique_name = &"restraining_order"
 multiple_behavior = 0
-duration = 0.0
+duration = 6.0
 hide_duration = true
 hidden = false
 esuna = false
 is_debuff = true
 visual_effect = ExtResource("3_0peoy")
+spawn_on_expiration = ExtResource("3_8pg2a")
 status_script = ExtResource("3_ehv2u")

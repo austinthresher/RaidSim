@@ -1,14 +1,7 @@
-class_name TTDelay extends TimelineTree
+class_name TTDelay extends TTDurationNode
 
-@export var duration : float
-var _remaining : float = 0
+func error_check():
+	assert_no_children()
 
-func when_started():
-    assert_no_children()
-    _remaining = duration
-
-func when_running(delta : float):
-    if _remaining > 0:
-        _remaining -= delta
-    else:
-        finish()
+func tick(dt : float):
+	advance(dt)
