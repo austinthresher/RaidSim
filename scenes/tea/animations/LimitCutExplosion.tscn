@@ -1,0 +1,207 @@
+[gd_scene load_steps=23 format=3 uid="uid://di5poa0dafquu"]
+
+[ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="3_ilq08"]
+[ext_resource type="PackedScene" uid="uid://c8x4g4bfp2gbv" path="res://scenes/tea/animations/DonutExplosion.tscn" id="4_4f6li"]
+[ext_resource type="Script" path="res://scripts/components/Rotate3D.gd" id="5_hxaej"]
+[ext_resource type="PlaneMesh" uid="uid://eoe1m4rratai" path="res://scenes/tea/assets/lc_explosion_smoke_particle.tres" id="6_1pm40"]
+[ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="6_sfu80"]
+[ext_resource type="Script" path="res://scripts/misc/CPUParticlesOneShot.gd" id="7_ten72"]
+[ext_resource type="PlaneMesh" uid="uid://crk6fpvh5ae3e" path="res://scenes/tea/assets/lc_explosion_fire_particle.tres" id="8_edkoi"]
+[ext_resource type="Script" path="res://scripts/components/Velocity3D.gd" id="11_3vfvi"]
+[ext_resource type="Script" path="res://scripts/components/ColorChange.gd" id="12_kum54"]
+[ext_resource type="Texture2D" uid="uid://suf0otffwbin" path="res://assets/textures/cracks.png" id="13_strsc"]
+
+[sub_resource type="Curve" id="Curve_4bab5"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.315625, 0.846774), 1.42615, 1.42615, 0, 0, Vector2(0.753125, 1), -0.36009, -0.36009, 0, 0, Vector2(1, 0.790323), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_sr87o"]
+offsets = PackedFloat32Array(0, 0.133721, 0.810078, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.932127, 0.932127, 0.932127, 1, 0.223529, 0.223529, 0.223529, 0.976471, 0, 0, 0, 0)
+
+[sub_resource type="Curve" id="Curve_ieffv"]
+max_value = 2.0
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.230425, 0.788226), 1.58381, 1.58381, 0, 0, Vector2(1, 0.979558), 0.149528, 0.149528, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_cnpg1"]
+offsets = PackedFloat32Array(0, 0.0406977, 0.51938, 0.649225, 0.829457, 0.986301)
+colors = PackedColorArray(1, 1, 1, 0, 0.98, 0.854723, 0.4018, 1, 0.783523, 0.783523, 0.783523, 1, 0.796078, 0.54902, 0, 0.741176, 0.564706, 0.223529, 0, 0.533333, 0, 0, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_vxdhq"]
+offsets = PackedFloat32Array(0, 0.51938, 1)
+colors = PackedColorArray(0.964706, 0.384314, 0.160784, 1, 0.995032, 0.713441, 0.511288, 1, 1, 0.819568, 0.359103, 1)
+
+[sub_resource type="Gradient" id="Gradient_uit13"]
+offsets = PackedFloat32Array(0, 0.221219, 0.478555, 0.848758, 1)
+colors = PackedColorArray(0, 0, 0, 0.439216, 0.976471, 0.368627, 0, 0.803922, 0.349333, 0.0524, 0, 0.487088, 0.373444, 0.0587368, 0, 0.508939, 0, 0, 0, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4xidx"]
+size = Vector2(18, 18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4dp0g"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("13_strsc")
+
+[sub_resource type="Gradient" id="Gradient_j7pgx"]
+offsets = PackedFloat32Array(0, 0.0948081, 1)
+colors = PackedColorArray(0, 0, 0, 0.439216, 0.376471, 0.0588235, 0, 0.352941, 0, 0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gcjfy"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("13_strsc")
+
+[sub_resource type="Gradient" id="Gradient_5dxdo"]
+resource_local_to_scene = true
+interpolation_mode = 2
+interpolation_color_space = 1
+offsets = PackedFloat32Array(0.144737, 0.452436, 0.767981, 0.890951, 1)
+colors = PackedColorArray(0.98, 0.918913, 0.6468, 1, 1.01569, 0.537255, 0.352941, 0.360784, 1, 0.262745, 0.137255, 0.705882, 0.658824, 0.419608, 0.384314, 0.588235, 0.53, 0.390345, 0.3657, 0)
+
+[sub_resource type="Gradient" id="Gradient_a6e8u"]
+offsets = PackedFloat32Array(0, 0.181818, 0.62645, 0.786543, 0.878788, 1)
+colors = PackedColorArray(1, 0.45098, 0.121569, 1, 1, 0.282353, 0.160784, 0.901961, 1, 0.618667, 0.12, 0.784314, 0.941176, 0.427451, 0, 0.705882, 0.882353, 0.137255, 0, 0.588235, 0.388134, 0.175743, 0.0637006, 0)
+
+[node name="LimitCutExplosion" type="Node3D"]
+
+[node name="Tween3Scale3D" type="Node3D" parent="."]
+script = ExtResource("6_sfu80")
+third_target_scale = Vector3(0.75, 1, 0.75)
+first_duration = 0.1
+third_duration = 3.0
+third_transition_type = 1
+
+[node name="Velocity3D" type="Node" parent="Tween3Scale3D"]
+script = ExtResource("11_3vfvi")
+velocity = Vector3(0, 5, -1)
+
+[node name="CPUParticlesDark" type="CPUParticles3D" parent="Tween3Scale3D"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 7.10111, 0)
+cast_shadow = 0
+gi_mode = 0
+amount = 6
+lifetime = 3.0
+speed_scale = 2.0
+explosiveness = 1.0
+lifetime_randomness = 0.8
+local_coords = true
+draw_order = 2
+mesh = ExtResource("6_1pm40")
+direction = Vector3(0, 1, 0)
+spread = 40.0
+gravity = Vector3(0, -0.5, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 2.5
+angular_velocity_min = -20.0
+angular_velocity_max = 20.0
+radial_accel_min = -1.0
+radial_accel_max = 1.0
+damping_min = 0.5
+damping_max = 1.0
+angle_max = 360.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_4bab5")
+color = Color(1, 1, 1, 0.768627)
+color_ramp = SubResource("Gradient_sr87o")
+hue_variation_min = -0.11
+hue_variation_max = 0.15
+script = ExtResource("7_ten72")
+
+[node name="CPUParticlesAdd" type="CPUParticles3D" parent="Tween3Scale3D"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 10.7464, 0)
+cast_shadow = 0
+gi_mode = 0
+amount = 16
+lifetime = 2.0
+speed_scale = 2.0
+explosiveness = 1.0
+lifetime_randomness = 0.9
+local_coords = true
+draw_order = 2
+mesh = ExtResource("8_edkoi")
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 3, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 15.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 3.5
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+linear_accel_max = 1.0
+radial_accel_min = -2.0
+radial_accel_max = 2.0
+damping_min = 1.0
+damping_max = 1.5
+angle_max = 360.0
+scale_amount_min = 5.0
+scale_amount_max = 7.5
+scale_amount_curve = SubResource("Curve_ieffv")
+color_ramp = SubResource("Gradient_cnpg1")
+color_initial_ramp = SubResource("Gradient_vxdhq")
+hue_variation_min = -0.15
+hue_variation_max = 0.15
+script = ExtResource("7_ten72")
+
+[node name="SmokeDelay" type="Node3D" parent="."]
+script = ExtResource("3_ilq08")
+delay = 0.1
+
+[node name="ColorChange" type="Node3D" parent="SmokeDelay"]
+script = ExtResource("12_kum54")
+duration = 2.0
+time_gradient = SubResource("Gradient_uit13")
+blend_mode = 1
+render_priority = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SmokeDelay/ColorChange"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("PlaneMesh_4xidx")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_4dp0g")
+
+[node name="ColorChange2" type="Node3D" parent="SmokeDelay"]
+script = ExtResource("12_kum54")
+time_gradient = SubResource("Gradient_j7pgx")
+cull_mode = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SmokeDelay/ColorChange2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("PlaneMesh_4xidx")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_gcjfy")
+
+[node name="DonutExplosion" parent="." instance=ExtResource("4_4f6li")]
+transform = Transform3D(11.5, 0, 0, 0, 11.5, 0, 0, 0, 11.5, 0, 0, 0)
+duration_scale = 3.0
+animation_transition_type = 5
+time_gradient = SubResource("Gradient_5dxdo")
+cull_mode = 2
+render_priority = 1
+
+[node name="Rotate3D" type="Node" parent="DonutExplosion"]
+script = ExtResource("5_hxaej")
+rotation_speed = Vector3(0, 2, 0)
+
+[node name="DonutExplosionAdditive" parent="." instance=ExtResource("4_4f6li")]
+transform = Transform3D(-5.02681e-07, 0, 11.5, 0, 11.5, 0, -11.5, 0, -5.02681e-07, 0, 0.01, 0)
+duration_scale = 3.0
+animation_transition_type = 5
+time_gradient = SubResource("Gradient_a6e8u")
+blend_mode = 1
+cull_mode = 2
+render_priority = 2
+
+[node name="Rotate3D" type="Node" parent="DonutExplosionAdditive"]
+script = ExtResource("5_hxaej")
+rotation_speed = Vector3(0, -2, 0)

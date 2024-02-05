@@ -1,19 +1,19 @@
 class_name Character extends Entity
 
 static func target_living(c : Character) -> Character:
-	if c.alive:
-		return c
-	var ps = c.get_tree().get_nodes_in_group("players");
-	ps.shuffle()
-	for p in ps:
-		if p.alive:
-			return p
-	return c
+    if c.alive:
+        return c
+    var ps = c.get_tree().get_nodes_in_group("players");
+    ps.shuffle()
+    for p in ps:
+        if p.alive:
+            return p
+    return c
 
 static func target_living_position(c : Character) -> Vector3:
-	if is_instance_valid(c) and c is Character:
-		return target_living(c).global_position
-	return Vector3.ZERO
+    if is_instance_valid(c) and c is Character:
+        return target_living(c).global_position
+    return Vector3.ZERO
 
 var role : XIV.Role
 var group : XIV.Group  # Light party
@@ -44,77 +44,77 @@ var body_pivot : int
 
 
 var thmr_prio : int:
-	get:
-		return XIV.THMR_PRIO[role][group]
+    get:
+        return XIV.THMR_PRIO[role][group]
 
 var role_to_nameplate : Array[Nameplate.Style] = [
-	Nameplate.Style.TANK, Nameplate.Style.HEALER,
-	Nameplate.Style.DPS, Nameplate.Style.DPS
+    Nameplate.Style.TANK, Nameplate.Style.HEALER,
+    Nameplate.Style.DPS, Nameplate.Style.DPS
 ]
 
 func initialize(ch_name : String, job_model : PackedScene, ch_role : XIV.Role, ch_group : XIV.Group):
-	name = ch_name
-	display_name = ch_name
-	role = ch_role
-	group = ch_group
-	height = 0.75
-	self.entity_setup.emit(display_name, role_to_nameplate[ch_role])
-	var m = job_model.instantiate()
-	model = m.find_child("Body")
-	animation = m.find_child("AnimationTree")
-	skeleton = m.find_child("Skeleton3D", true, false)
-	leg_pivot = skeleton.find_bone("Torso")
-	body_pivot = skeleton.find_bone("Bone")
-	add_child(m)
-	self.died.connect(_on_died)
-	for g in XIV.ROLE_GROUPS[role]:
-		add_to_group(g)
+    name = ch_name
+    display_name = ch_name
+    role = ch_role
+    group = ch_group
+    height = 0.75
+    self.entity_setup.emit(display_name, role_to_nameplate[ch_role])
+    var m = job_model.instantiate()
+    model = m.find_child("Body")
+    animation = m.find_child("AnimationTree")
+    skeleton = m.find_child("Skeleton3D", true, false)
+    leg_pivot = skeleton.find_bone("Torso")
+    body_pivot = skeleton.find_bone("Bone")
+    add_child(m)
+    self.died.connect(_on_died)
+    for g in XIV.ROLE_GROUPS[role]:
+        add_to_group(g)
 
 func use_sprint():
-	if sprint_cooldown == 0.0 and alive:
-		sprint_cooldown = SPRINT_RECAST
-		add_status(sprint_status)
+    if sprint_cooldown == 0.0 and alive:
+        sprint_cooldown = SPRINT_RECAST
+        add_status(sprint_status)
 
 func use_arms_length():
-	if arms_length_cooldown == 0.0 and alive:
-		arms_length_cooldown = ARMS_LENGTH_RECAST
-		add_status(arms_length_status)
+    if arms_length_cooldown == 0.0 and alive:
+        arms_length_cooldown = ARMS_LENGTH_RECAST
+        add_status(arms_length_status)
 
 func get_speed() -> float:
-	return sprint_speed if sprinting else walk_speed
+    return sprint_speed if sprinting else walk_speed
 
 func _update_cooldowns(delta : float) -> void:
-	if sprint_cooldown > 0.0: sprint_cooldown -= delta
-	else: sprint_cooldown = 0.0
-	if arms_length_cooldown > 0.0: arms_length_cooldown -= delta
-	else: arms_length_cooldown = 0.0
+    if sprint_cooldown > 0.0: sprint_cooldown -= delta
+    else: sprint_cooldown = 0.0
+    if arms_length_cooldown > 0.0: arms_length_cooldown -= delta
+    else: arms_length_cooldown = 0.0
 
 
 var tt : float = 0
 
 func update(delta : float) -> void:
-	_update_cooldowns(delta)
+    _update_cooldowns(delta)
 
-	if move_dir == Vector2.ZERO or not sprinting or not alive:
-		model.rotation.x = lerp(model.rotation.x, 0.0, TURN_DELTA)
+    if move_dir == Vector2.ZERO or not sprinting or not alive:
+        model.rotation.x = lerp(model.rotation.x, 0.0, TURN_DELTA)
 
-	if not alive:
-		animation.set("parameters/KnockbackBlend/blend_amount", 0.0)
-		animation.set("parameters/DeathBlend/blend_amount", 1.0)
-		return
+    if not alive:
+        animation.set("parameters/KnockbackBlend/blend_amount", 0.0)
+        animation.set("parameters/DeathBlend/blend_amount", 1.0)
+        return
 
-	if in_knockback():
-		animation.set("parameters/KnockbackBlend/blend_amount", min(1.0, knockback_velocity.length() / 1.0))
-	elif move_dir:
-		move_tween = lerp(move_tween, 1.0, ANIM_DELTA)
-		if sprinting:
-			animation.set("parameters/TimeScale/scale", sprint_anim_scale)
-			model.rotation.x = lerp(model.rotation.x, 0.2, TURN_DELTA)
-		else:
-			animation.set("parameters/TimeScale/scale", walk_anim_scale)
-	else:
-		move_tween = lerp(move_tween, 0.0, ANIM_DELTA)
-	animation.set("parameters/MoveBlend/blend_amount", move_tween)
+    if in_knockback():
+        animation.set("parameters/KnockbackBlend/blend_amount", min(1.0, knockback_velocity.length() / 1.0))
+    elif move_dir:
+        move_tween = lerp(move_tween, 1.0, ANIM_DELTA)
+        if sprinting:
+            animation.set("parameters/TimeScale/scale", sprint_anim_scale)
+            model.rotation.x = lerp(model.rotation.x, 0.2, TURN_DELTA)
+        else:
+            animation.set("parameters/TimeScale/scale", walk_anim_scale)
+    else:
+        move_tween = lerp(move_tween, 0.0, ANIM_DELTA)
+    animation.set("parameters/MoveBlend/blend_amount", move_tween)
 
 func _on_died():
-	animation.set("parameters/DeathSeek/seek_request", 0.0)
+    animation.set("parameters/DeathSeek/seek_request", 0.0)

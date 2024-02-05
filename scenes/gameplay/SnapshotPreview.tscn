@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://dyvfreg4l0k8w"]
 
-[ext_resource type="Material" uid="uid://cmu5gb5ipkyld" path="res://assets/materials/FlatUnshaded.tres" id="1_u6g0t"]
-[ext_resource type="Material" uid="uid://d3f7vjibkembk" path="res://assets/materials/Snapshot.tres" id="2_i6q3i"]
+[ext_resource type="Material" uid="uid://cmu5gb5ipkyld" path="res://assets/materials/flat_unshaded.tres" id="1_u6g0t"]
+[ext_resource type="Material" uid="uid://d3f7vjibkembk" path="res://assets/materials/snapshot.tres" id="2_i6q3i"]
 [ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="3_fnste"]
 
 [sub_resource type="GDScript" id="GDScript_6k76w"]
@@ -38,4 +38,4 @@ material_override = ExtResource("1_u6g0t")
 
 [node name="TimedFree" type="Node" parent="."]
 script = ExtResource("3_fnste")
-duration = 0.05
+duration = 0.1

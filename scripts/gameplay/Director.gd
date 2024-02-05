@@ -1,6 +1,7 @@
 extends Node
 
 signal fade_and_restart()
+signal before_spawn()
 
 const player_scene = preload("res://scenes/gameplay/PlayerCharacter.tscn")
 const bot_scene = preload("res://scenes/gameplay/BotCharacter.tscn")
@@ -9,7 +10,17 @@ const player_input = preload("res://scenes/gameplay/PlayerInput.tscn")
 @export var bot_spectate_mode : bool = false
 @export var solo_instance : bool = false
 
-@onready var spawn_point : Marker3D = %PlayerSpawn
+@onready var spawn_points  := [
+    %PlayerSpawn,
+    %PlayerSpawn,
+    %PlayerSpawn,
+    %PlayerSpawn,
+    %PlayerSpawn,
+    %PlayerSpawn,
+    %PlayerSpawn,
+    %PlayerSpawn,
+    %PlayerSpawn
+]
 
 func about(pos : Vector3, dist : float = 1.0):
     return Vector3(pos.x + randf_range(-dist, dist), pos.y, pos.z + randf_range(-dist, dist))
@@ -28,7 +39,22 @@ var groups : Array[XIV.Group] = [
     XIV.Group.G1, XIV.Group.G2, XIV.Group.G1, XIV.Group.G2
 ]
 
-func _ready():
+func try_spawn_point(n : Node):
+    return n if n != null else %PlayerSpawn
+
+func find_role_spawns():
+    spawn_points[0] = try_spawn_point(%PlayerSpawn1)
+    spawn_points[1] = try_spawn_point(%PlayerSpawn2)
+    spawn_points[2] = try_spawn_point(%PlayerSpawn3)
+    spawn_points[3] = try_spawn_point(%PlayerSpawn4)
+    spawn_points[4] = try_spawn_point(%PlayerSpawn5)
+    spawn_points[5] = try_spawn_point(%PlayerSpawn6)
+    spawn_points[6] = try_spawn_point(%PlayerSpawn7)
+    spawn_points[7] = try_spawn_point(%PlayerSpawn8)
+
+func spawn_players():
+    print("spawn_players")
+    find_role_spawns()
     var p : Character
     if bot_spectate_mode or Scene.bot_spectate_mode:
         if bot_spectate_mode:
@@ -44,22 +70,31 @@ func _ready():
     if not Scene.randomize:
         role_idx = int(Scene.player_role) * 2 + int(Scene.player_group)
     role_assignment.remove_at(role_idx)
-    p.position = about(spawn_point.position)
     p.add_to_group("local_player")
     p.add_to_group("players")
     p.status_added.connect(%HUD.on_status_added)
     p.status_removed.connect(%HUD.on_status_removed)
     add_child(p)
+    p.global_position = about(spawn_points[role_idx].global_position)
     p.initialize(names[role_idx], XIV.JOB_MODELS[role_idx], roles[role_idx], groups[role_idx])
     if solo_instance:
         return
     role_assignment.shuffle()
     for n in role_assignment:
         var b = bot_scene.instantiate()
-        b.position = about(spawn_point.position)
         b.add_to_group("players")
         add_child(b)
+        b.global_position = about(spawn_points[n].global_position)
         b.initialize(names[n], XIV.JOB_MODELS[n], roles[n], groups[n])
+
+func turn_players():
+    if %PlayerLookAt:
+        print(%PlayerLookAt.global_position)
+        for p : Entity in get_tree().get_nodes_in_group("players"):
+            p.turn_towards(%PlayerLookAt.global_position)
+    var pi = Scene.first_in("player_input")
+    if pi:
+        pi.recenter_camera.call_deferred()
 
 func any_players_alive():
     for p in get_tree().get_nodes_in_group("players"):
@@ -69,6 +104,12 @@ func any_players_alive():
 func restart():
     set_process(false)
     fade_and_restart.emit()
+
+func _ready():
+    before_spawn.emit()
+    spawn_players.call_deferred()
+    await Scene.one_frame()
+    turn_players()
 
 func _process(_delta):
     if not any_players_alive():

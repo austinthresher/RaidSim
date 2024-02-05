@@ -1,7 +1,6 @@
 class_name AnimatedVisual extends Node3D
 
-const flat_material = preload("res://assets/materials/FlatUnshaded.tres")
-
+const flat_material = preload("res://assets/materials/flat_unshaded.tres")
 
 # Play the animation with a non-linear timescale making re-use a lot easier
 @export_group("Animation")
@@ -40,16 +39,15 @@ func _ready():
         if c is Node3D:
             _setup_tweens(c)
 
-func _setup_tweens(c : Node3D):
+func _setup_tweens(c : Node):
     if not c is MeshInstance3D:
         for cc in c.get_children():
             _setup_tweens(cc)
         return
     var m : StandardMaterial3D = c.get_active_material(0)
     if m == null:
-        m = flat_material.duplicate()
+        m = flat_material
         c.set_surface_override_material(0, m)
-        m.resource_local_to_scene = true
     if time_gradient != null:
         if not m in materials:
             m.albedo_color = time_gradient.sample(0.0)

@@ -1,9 +1,6 @@
 class_name Colors
 
-static var waymark_red = Color(0.93, 0.30, 0.27).lightened(0.1)
-static var waymark_yellow = Color.GOLD
-static var waymark_blue = Color.DODGER_BLUE.lightened(0.1)
-static var waymark_purple = Color.MEDIUM_PURPLE.lerp(Color.PURPLE, 0.5)
+# Waymark colors had to move to WaymarkSpawner so the tool script could use them
 
 static var nameplate_dps = Color(1.0, 0.52, 0.52)
 static var nameplate_dps_outline = Color(0.16, 0.06, 0.06)

@@ -25,7 +25,7 @@
 [ext_resource type="Script" path="res://scripts/timeline/TTRandomChoice.gd" id="22_8e7x8"]
 [ext_resource type="Material" uid="uid://bes1f5dr103st" path="res://assets/materials/toon_outline_quarter.tres" id="23_if4ug"]
 [ext_resource type="Script" path="res://scripts/timeline/TTDelay.gd" id="23_x5vhr"]
-[ext_resource type="Material" uid="uid://bdssubi11blsp" path="res://assets/materials/RedGlow.tres" id="24_a4cxf"]
+[ext_resource type="Material" uid="uid://bdssubi11blsp" path="res://assets/materials/red_glow.tres" id="24_a4cxf"]
 [ext_resource type="Script" path="res://scripts/timeline/TTParallel.gd" id="25_2ftnp"]
 [ext_resource type="Script" path="res://scripts/timeline/TTMoveRelative.gd" id="25_oxfcu"]
 [ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="25_sevmv"]

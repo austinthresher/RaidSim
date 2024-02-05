@@ -1,6 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://c8x4g4bfp2gbv"]
+[gd_scene load_steps=8 format=3 uid="uid://c8x4g4bfp2gbv"]
 
 [ext_resource type="Script" path="res://scripts/components/AnimatedVisual.gd" id="1_4gkqv"]
+[ext_resource type="Material" uid="uid://80hwaxqmtp0r" path="res://scenes/tea/assets/donut_explosion.tres" id="2_nyphb"]
 
 [sub_resource type="Gradient" id="Gradient_stfag"]
 resource_local_to_scene = true
@@ -12,34 +13,6 @@ colors = PackedColorArray(0.971164, 0.899205, 0.77647, 1, 0.98, 0.918913, 0.6468
 resource_local_to_scene = true
 rings = 32
 ring_segments = 16
-
-[sub_resource type="Gradient" id="Gradient_fgxsh"]
-offsets = PackedFloat32Array(0, 0.514228, 0.667519, 0.85422)
-colors = PackedColorArray(0, 0, 0, 0, 0.564706, 0.564706, 0.564706, 0.152941, 0.582896, 0.582896, 0.582896, 0.188337, 1, 1, 1, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_1o3w0"]
-noise_type = 2
-frequency = 0.0184
-fractal_type = 2
-cellular_return_type = 6
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4dq83"]
-in_3d_space = true
-seamless = true
-color_ramp = SubResource("Gradient_fgxsh")
-noise = SubResource("FastNoiseLite_1o3w0")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hli1q"]
-resource_local_to_scene = true
-transparency = 1
-shading_mode = 0
-diffuse_mode = 3
-specular_mode = 2
-disable_ambient_light = true
-albedo_texture = SubResource("NoiseTexture2D_4dq83")
-uv1_triplanar = true
-disable_receive_shadows = true
-billboard_keep_scale = true
 
 [sub_resource type="Animation" id="Animation_k0vcq"]
 resource_name = "Play"
@@ -141,7 +114,7 @@ time_gradient = SubResource("Gradient_stfag")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.017, 0, 0, 0, 1, 0, 0, 0, 0.017, 0, 2, 0)
 mesh = SubResource("TorusMesh_mxc0g")
-surface_material_override/0 = SubResource("StandardMaterial3D_hli1q")
+surface_material_override/0 = ExtResource("2_nyphb")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 deterministic = true

@@ -6,18 +6,18 @@ class_name Timeline extends Node
 @export var physics_process_tick : bool = false
 
 func _ready():
-	for c in get_children():
-		c.do_initialize()
+    for c in get_children():
+        c.do_initialize()
 
 func _update(delta : float):
-	for c in get_children():
-		if c.state == TTNode.State.RUNNING:
-			c.do_tick(delta)
+    for c in get_children():
+        if c.state == TTNode.State.RUNNING:
+            c.do_tick(delta)
 
 func _process(delta : float):
-	if not physics_process_tick:
-		_update(delta)
+    if not physics_process_tick:
+        _update(delta)
 
 func _physics_process(delta : float):
-	if physics_process_tick:
-		_update(delta)
+    if physics_process_tick:
+        _update(delta)

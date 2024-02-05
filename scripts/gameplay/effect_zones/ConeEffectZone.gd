@@ -7,14 +7,14 @@ class_name ConeEffectZone extends EffectZone
 @onready var shape : CollisionShape3D = $CollisionShape3D
 
 func _ready():
-	shape.shape.radius = radius
-	snapshot_marker(
-		MeshBuilder.arc(arc_degrees, radius),
-		MeshBuilder.arc_outline(arc_degrees, radius))
+    shape.shape.radius = radius
+    snapshot_marker(
+        MeshBuilder.arc(arc_degrees, radius),
+        MeshBuilder.arc_outline(arc_degrees, radius))
 
 func check_collision(area : Node3D):
-	var v1 : Vector3 = area.global_position - global_position
-	var v2 : Vector3 = -global_transform.basis.z
-	var a : float = v1.angle_to(v2)
-	if abs(a) < arc/2:
-		apply(area.get_parent())
+    var v1 : Vector3 = area.global_position - global_position
+    var v2 : Vector3 = -global_transform.basis.z
+    var a : float = v1.angle_to(v2)
+    if abs(a) < arc/2:
+        apply(area.get_parent())

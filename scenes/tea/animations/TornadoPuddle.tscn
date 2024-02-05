@@ -1,0 +1,35 @@
+[gd_scene load_steps=7 format=3 uid="uid://dg3o6mjbajyga"]
+
+[ext_resource type="Script" path="res://scripts/components/ColorChange.gd" id="1_krq3p"]
+[ext_resource type="Texture2D" uid="uid://dwmhlt1x6av1x" path="res://assets/textures/circle.png" id="1_nlyhi"]
+[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="3_71bhq"]
+
+[sub_resource type="Gradient" id="Gradient_tupym"]
+offsets = PackedFloat32Array(0, 0.539106, 1)
+colors = PackedColorArray(0.662745, 0.741176, 0.913725, 1, 0.781444, 0.832271, 0.94409, 0.648045, 1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lovu0"]
+resource_local_to_scene = true
+transparency = 1
+albedo_texture = ExtResource("1_nlyhi")
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_impl3"]
+material = SubResource("StandardMaterial3D_lovu0")
+height = 0.01
+radial_segments = 16
+rings = 1
+cap_bottom = false
+
+[node name="TornadoPuddle" type="Node3D"]
+script = ExtResource("1_krq3p")
+duration = 1.5
+time_gradient = SubResource("Gradient_tupym")
+render_priority = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_impl3")
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("3_71bhq")
+duration = 2.0

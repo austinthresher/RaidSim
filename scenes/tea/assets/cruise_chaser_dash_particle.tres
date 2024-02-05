@@ -1,0 +1,7 @@
+[gd_resource type="PlaneMesh" load_steps=2 format=3 uid="uid://by126fktlfosw"]
+
+[ext_resource type="Material" uid="uid://doetbb7wyyrt8" path="res://scenes/tea/assets/cruise_chaser_dash.tres" id="1_qoejc"]
+
+[resource]
+material = ExtResource("1_qoejc")
+orientation = 2

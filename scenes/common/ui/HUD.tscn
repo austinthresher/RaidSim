@@ -25,34 +25,34 @@ const STATUS_OFFSET_HEIGHT = 48
 var _status_offset : float = 0
 
 func _ready():
-	Events.log_signal.connect(log_message)
-	for c in log_lines: c.visible = false
+    Events.log_signal.connect(log_message)
+    for c in log_lines: c.visible = false
 
 func log_message(message : String):
-	for i in range(log_lines.size()-1):
-		log_lines[i].text = log_lines[i+1].text
-		log_lines[i].visible = log_lines[i+1].visible
-	log_lines.back().text = message
-	log_lines.back().visible = true
+    for i in range(log_lines.size()-1):
+        log_lines[i].text = log_lines[i+1].text
+        log_lines[i].visible = log_lines[i+1].visible
+    log_lines.back().text = message
+    log_lines.back().visible = true
 
 func _process(delta):
-	_status_offset += 100.0 * delta
-	_status_offset = min(0.0, _status_offset)
+    _status_offset += 100.0 * delta
+    _status_offset = min(0.0, _status_offset)
 
 func on_status_added(status : StatusInstance):
-	_show_status_popup(status, false)
+    _show_status_popup(status, false)
 
 func on_status_removed(status : StatusInstance):
-	_show_status_popup(status, true)
+    _show_status_popup(status, true)
 
 func _show_status_popup(status : StatusInstance, removed : bool):
-	if status.status.hidden: return
-	var s = status_popup.instantiate()
-	s.init(status, removed)
-	s.position.x = 100
-	s.position.y = _status_offset
-	_status_offset -= STATUS_OFFSET_HEIGHT
-	%Popups.add_child(s)
+    if status.status.hidden: return
+    var s = status_popup.instantiate()
+    s.init(status, removed)
+    s.position.x = 100
+    s.position.y = _status_offset
+    _status_offset -= STATUS_OFFSET_HEIGHT
+    %Popups.add_child(s)
 "
 
 [sub_resource type="GDScript" id="GDScript_akmr0"]
@@ -139,10 +139,14 @@ script/source = "extends VBoxContainer
 func _ready():
     for c in get_children():
         c.visible = false
-    call_deferred(\"setup_party_list\")
+
+var initialized := false
+func _process(_dt : float):
+    if not initialized and get_tree().get_first_node_in_group(\"players\"):
+        call_deferred(\"setup_party_list\")
+        initialized = true
 
 func setup_party_list():
-
     var t1 : Character = null
     var t2 : Character = null
     var h1 : Character = null
@@ -190,10 +194,10 @@ script/source = "extends HBoxContainer
 @onready var arms_length_cooldown = $ArmsLength/Fade/Cooldown
 
 func _on_sprint_pressed():
-    get_tree().get_first_node_in_group(\"player_controller\").use_sprint()
+    get_tree().get_first_node_in_group(\"player_input\").use_sprint()
 
 func _on_arms_length_pressed():
-    get_tree().get_first_node_in_group(\"player_controller\").use_arms_length()
+    get_tree().get_first_node_in_group(\"player_input\").use_arms_length()
 
 func _physics_process(_delta):
     var c = get_tree().get_first_node_in_group(\"local_player\")
@@ -202,7 +206,7 @@ func _physics_process(_delta):
     arms_length_fade.visible = c.arms_length_cooldown != 0.0
     sprint_cooldown.text = str(int(ceil(c.sprint_cooldown)))
     arms_length_cooldown.text = str(int(ceil(c.arms_length_cooldown)))
-    
+
 "
 
 [sub_resource type="InputEventKey" id="InputEventKey_biw8c"]

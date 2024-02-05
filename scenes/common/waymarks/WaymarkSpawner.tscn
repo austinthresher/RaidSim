@@ -1,44 +1,25 @@
-[gd_scene load_steps=2 format=3 uid="uid://cm78g3xaimko5"]
+[gd_scene load_steps=4 format=3 uid="uid://cm78g3xaimko5"]
 
-[sub_resource type="GDScript" id="GDScript_cbgw7"]
-resource_name = "WaymarkSpawner"
-script/source = "extends Node3D
-
-const square_waymark = preload(\"res://scenes/common/waymarks/SquareWaymark.tscn\")
-const round_waymark = preload(\"res://scenes/common/waymarks/RoundWaymark.tscn\")
-enum Waymark {
-    WAYMARK_1,
-    WAYMARK_2,
-    WAYMARK_3,
-    WAYMARK_4,
-    WAYMARK_A,
-    WAYMARK_B,
-    WAYMARK_C,
-    WAYMARK_D
-}
-@export var waymark : Waymark = Waymark.WAYMARK_1
-var _colors = [
-    Colors.waymark_red,
-    Colors.waymark_yellow,
-    Colors.waymark_blue,
-    Colors.waymark_purple,
-    Colors.waymark_red,
-    Colors.waymark_yellow,
-    Colors.waymark_blue,
-    Colors.waymark_purple
-]
-var _letter = [ \"1\", \"2\", \"3\", \"4\", \"A\", \"B\", \"C\", \"D\"]
-var _scenes = [
-    square_waymark, square_waymark, square_waymark, square_waymark,
-    round_waymark, round_waymark, round_waymark, round_waymark
-]
-
-func _ready():
-    var w = _scenes[waymark].instantiate()
-    w.letter = _letter[waymark]
-    w.color = _colors[waymark]
-    add_child(w)
-"
+[ext_resource type="Script" path="res://scripts/misc/WaymarkSpawner.gd" id="1_xhqyy"]
+[ext_resource type="Texture2D" uid="uid://c74jnadoira0m" path="res://assets/textures/square_border.png" id="1_yvnen"]
+[ext_resource type="Texture2D" uid="uid://dwmhlt1x6av1x" path="res://assets/textures/circle.png" id="3_mk51b"]
 
 [node name="WaymarkSpawner" type="Node3D"]
-script = SubResource("GDScript_cbgw7")
+script = ExtResource("1_xhqyy")
+waymark = 7
+
+[node name="EditorPreviewSquare" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+visible = false
+modulate = Color(0.601961, 0.282353, 0.9, 1)
+pixel_size = 0.05
+axis = 1
+texture = ExtResource("1_yvnen")
+
+[node name="EditorPreviewRound" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0.1, 0)
+modulate = Color(0.601961, 0.282353, 0.9, 1)
+axis = 1
+texture = ExtResource("3_mk51b")

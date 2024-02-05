@@ -9,10 +9,10 @@ var start_time : float
 
 func _ready():
     reset()
-    log_debug("event", "reset", {})
 
 func reset():
     start_time = Time.get_ticks_msec()
+    log_debug("event", "reset", {})
 
 func notify(ev_name : String, data : Dictionary = {}):
     log_debug("event", ev_name, data)

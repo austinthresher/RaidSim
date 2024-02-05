@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://b743yenp076i8"]
 
-[ext_resource type="Material" uid="uid://bdssubi11blsp" path="res://assets/materials/RedGlow.tres" id="1_wqxjr"]
+[ext_resource type="Material" uid="uid://bdssubi11blsp" path="res://assets/materials/red_glow.tres" id="1_wqxjr"]
 [ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="3_0qvbv"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_c0yo4"]

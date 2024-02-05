@@ -58,6 +58,9 @@ func _process(delta):
         "follow_node":
             controller.behavior_follow_node(active.what)
 
+func spread(amount : float, duration : float):
+    behavior_queue.push_back({name="spread", amount=amount, duration=duration})
+
 func goto(target_node : Node3D, duration : float):
     behavior_queue.push_back({
         name="move_to_node",

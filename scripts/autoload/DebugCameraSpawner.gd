@@ -3,8 +3,10 @@ extends Node
 ## swappable depending on what scene I'm testing at a given time
 var spawn_omni_light : bool = true
 var spawn_sky_environment : bool = true
-func _ready():
-    call_deferred("find_camera")
+
+func _physics_process(_dt : float):
+    find_camera.call_deferred()
+    set_physics_process(false)
 
 func find_camera():
     if get_viewport().get_camera_3d() == null:

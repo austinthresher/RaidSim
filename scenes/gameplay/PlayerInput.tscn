@@ -7,9 +7,9 @@ script = ExtResource("1_kta12")
 
 [node name="CameraArm" type="SpringArm3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.766045, 0.642788, 0, -0.642788, 0.766045, 0, 0, 0)
-spring_length = 14.0
+spring_length = 15.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraArm" groups=["camera"]]
-transform = Transform3D(1, 0, 0, 0, 0.992546, -0.121869, 0, 0.121869, 0.992546, 0, 0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 0.981627, -0.190809, 0, 0.190809, 0.981627, 0, 0.125, 0)
 current = true
 fov = 50.0

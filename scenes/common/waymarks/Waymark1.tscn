@@ -5,3 +5,4 @@
 [node name="Waymark1" type="Node3D"]
 
 [node name="WaymarkSpawner" parent="." instance=ExtResource("1_5qf25")]
+waymark = 0

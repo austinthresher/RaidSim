@@ -1,0 +1,25 @@
+[gd_resource type="PlaneMesh" load_steps=3 format=3 uid="uid://crk6fpvh5ae3e"]
+
+[ext_resource type="Texture2D" uid="uid://b21q6yrq0va0y" path="res://assets/textures/smoke2.png" id="1_im7uc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cw7d3"]
+render_priority = 1
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("1_im7uc")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[resource]
+material = SubResource("StandardMaterial3D_cw7d3")
+orientation = 2
