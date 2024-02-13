@@ -1,6 +1,6 @@
-[gd_scene load_steps=87 format=3 uid="uid://cmqdw1q8psx3j"]
+[gd_scene load_steps=100 format=3 uid="uid://cmqdw1q8psx3j"]
 
-[ext_resource type="Script" path="res://scripts/misc/Preloader.gd" id="1_mddo6"]
+[ext_resource type="Script" path="res://scripts/engine/MaterialPreloader.gd" id="1_mddo6"]
 [ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_uhacp"]
 [ext_resource type="Script" path="res://scripts/misc/DebugFrameByFrame.gd" id="1_uhwhd"]
 [ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_5y2ak"]
@@ -23,15 +23,23 @@
 [ext_resource type="PackedScene" uid="uid://f4k07xaatct3" path="res://scenes/common/waymarks/WaymarkD.tscn" id="10_ifu5v"]
 [ext_resource type="PackedScene" uid="uid://cdf2fls1srkuo" path="res://scenes/common/waymarks/WaymarkB.tscn" id="11_eqwsy"]
 [ext_resource type="PlaneMesh" uid="uid://by126fktlfosw" path="res://scenes/tea/assets/cruise_chaser_dash_particle.tres" id="11_hyvmg"]
+[ext_resource type="Material" uid="uid://cmu5gb5ipkyld" path="res://assets/materials/flat_unshaded.tres" id="11_ithia"]
+[ext_resource type="Material" uid="uid://80hwaxqmtp0r" path="res://scenes/tea/assets/donut_explosion.tres" id="12_1pe1n"]
 [ext_resource type="PlaneMesh" uid="uid://eoe1m4rratai" path="res://scenes/tea/assets/lc_explosion_smoke_particle.tres" id="12_7knad"]
 [ext_resource type="PackedScene" uid="uid://c2yfwpmymakfb" path="res://scenes/common/waymarks/WaymarkC.tscn" id="12_i624c"]
+[ext_resource type="Material" uid="uid://npdsylrx8he3" path="res://assets/materials/dark_billboard.tres" id="13_2egqp"]
 [ext_resource type="Script" path="res://scripts/gameplay/Director.gd" id="13_4wtfj"]
 [ext_resource type="PlaneMesh" uid="uid://crk6fpvh5ae3e" path="res://scenes/tea/assets/lc_explosion_fire_particle.tres" id="13_mmdbu"]
+[ext_resource type="Material" uid="uid://dws0xb2jqapr3" path="res://assets/materials/fire_billboard.tres" id="14_bugp0"]
 [ext_resource type="PackedScene" uid="uid://cpvcrhyu0il41" path="res://scenes/gameplay/PointLocation.tscn" id="15_8l7io"]
+[ext_resource type="Material" uid="uid://8la1oecjggwl" path="res://assets/materials/smoke_billboard.tres" id="15_p2jyp"]
+[ext_resource type="Material" uid="uid://blenqot8artdn" path="res://assets/materials/glow_billboard.tres" id="16_k65se"]
 [ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/DirectionalLocation.tscn" id="16_nmrvm"]
 [ext_resource type="PackedScene" uid="uid://chx0tnciyplgo" path="res://scenes/gameplay/RoundLocation.tscn" id="17_clbub"]
+[ext_resource type="Material" uid="uid://bbxfa6fakvwbl" path="res://scenes/tea/assets/floor_cracks_additive.tres" id="17_oa4e8"]
 [ext_resource type="Script" path="res://scripts/timeline/TTParallel.gd" id="18_ixxam"]
 [ext_resource type="Script" path="res://scripts/timeline/Timeline.gd" id="18_oxqdf"]
+[ext_resource type="Material" uid="uid://cnbojp3k3h1d5" path="res://scenes/tea/assets/floor_cracks.tres" id="18_qgtnm"]
 [ext_resource type="Script" path="res://scripts/timeline/TTSequence.gd" id="18_t8kkc"]
 [ext_resource type="Script" path="res://scripts/timeline/TTWaitForEvent.gd" id="19_7k7jd"]
 [ext_resource type="Script" path="res://scripts/timeline/TTDelay.gd" id="20_e4ip6"]
@@ -54,8 +62,13 @@
 [ext_resource type="Resource" uid="uid://dxdqi8mwah5bv" path="res://resources/statuses/limitcut/LC7Status.tres" id="28_xj7tw"]
 [ext_resource type="Resource" uid="uid://c4bjspliua6nl" path="res://resources/statuses/limitcut/LC8Status.tres" id="29_oyavy"]
 [ext_resource type="PackedScene" uid="uid://5i2qihijgu6i" path="res://scenes/tea/HawkBlaster.tscn" id="34_ksebh"]
+[ext_resource type="Script" path="res://scripts/ai/TEA_LimitCut_AI.gd" id="42_vom04"]
 [ext_resource type="PackedScene" uid="uid://dg3o6mjbajyga" path="res://scenes/tea/animations/TornadoPuddle.tscn" id="51_hrmv1"]
 [ext_resource type="PackedScene" uid="uid://ci05lh47mm3ww" path="res://scenes/tea/animations/PepsiMan.tscn" id="52_m8uxv"]
+[ext_resource type="Script" path="res://scripts/engine/ScenePreloader.gd" id="66_2061o"]
+[ext_resource type="PackedScene" uid="uid://di5poa0dafquu" path="res://scenes/tea/animations/LimitCutExplosion.tscn" id="67_7tjrt"]
+[ext_resource type="PackedScene" uid="uid://1qwl5q1qh4w4" path="res://scenes/tea/animations/ExplosionParticles.tscn" id="68_gnybe"]
+[ext_resource type="PackedScene" uid="uid://dxfxhgjv0oagi" path="res://scenes/tea/animations/GroundCracks.tscn" id="69_ea3s0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u1wrv"]
 sky_top_color = Color(0.4, 0.462745, 0.482353, 1)
@@ -331,10 +344,14 @@ func _on_timeout():
 
 [node name="Main" type="Node3D"]
 
-[node name="Preloader" type="Node3D" parent="."]
+[node name="MaterialPreloader" type="Node3D" parent="."]
 script = ExtResource("1_mddo6")
-materials = Array[Material]([ExtResource("2_s5114"), ExtResource("3_h3jxy"), ExtResource("4_cusbe"), ExtResource("5_lp22m"), ExtResource("6_xjxl0"), ExtResource("7_0gxci"), ExtResource("8_5dyai"), ExtResource("9_ae02d"), ExtResource("10_7lnuj")])
-meshes = Array[Mesh]([ExtResource("11_hyvmg"), ExtResource("12_7knad"), ExtResource("13_mmdbu")])
+materials = Array[Material]([ExtResource("2_s5114"), ExtResource("3_h3jxy"), ExtResource("4_cusbe"), ExtResource("5_lp22m"), ExtResource("6_xjxl0"), ExtResource("7_0gxci"), ExtResource("8_5dyai"), ExtResource("9_ae02d"), ExtResource("10_7lnuj"), ExtResource("11_ithia"), ExtResource("12_1pe1n"), ExtResource("13_2egqp"), ExtResource("14_bugp0"), ExtResource("15_p2jyp"), ExtResource("16_k65se"), ExtResource("17_oa4e8"), ExtResource("18_qgtnm")])
+particle_meshes = Array[Mesh]([ExtResource("11_hyvmg"), ExtResource("13_mmdbu"), ExtResource("12_7knad")])
+
+[node name="ScenePreloader" type="Node" parent="."]
+script = ExtResource("66_2061o")
+scenes = Array[PackedScene]([ExtResource("34_ksebh"), ExtResource("68_gnybe"), ExtResource("69_ea3s0"), ExtResource("67_7tjrt")])
 
 [node name="DebugFrameByFrame" type="Node" parent="."]
 script = ExtResource("1_uhwhd")
@@ -476,35 +493,35 @@ mesh = SubResource("CylinderMesh_job35")
 skeleton = NodePath("")
 
 [node name="Waymarks" type="Node3D" parent="."]
-transform = Transform3D(24, 0, 0, 0, 1, 0, 0, 0, 24, 0, 0, 0)
 
 [node name="Waymark1" parent="Waymarks" instance=ExtResource("5_78gap")]
-transform = Transform3D(0.07145, 0, 0, 0, 1, 0, 0, 0, 0.07145, 0.392857, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
 
 [node name="Waymark2" parent="Waymarks" instance=ExtResource("6_4h2ln")]
-transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.707143, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, 0)
 
 [node name="Waymark3" parent="Waymarks" instance=ExtResource("7_14oq8")]
-transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, 0.392857)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
 
 [node name="Waymark4" parent="Waymarks" instance=ExtResource("8_oa06p")]
-transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.392857, 0, 0.392857)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 9)
 
 [node name="WaymarkA" parent="Waymarks" instance=ExtResource("9_6c30n")]
-transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, -0.660714)
-
-[node name="WaymarkD" parent="Waymarks" instance=ExtResource("10_ifu5v")]
-transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, -0.650993, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15.5)
 
 [node name="WaymarkB" parent="Waymarks" instance=ExtResource("11_eqwsy")]
-transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0.613009, 9.53674e-07, -0.426351)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2333, 9.53674e-07, -9.02264)
 
 [node name="WaymarkC" parent="Waymarks" instance=ExtResource("12_i624c")]
-transform = Transform3D(0.0714286, 0, 0, 0, 1, 0, 0, 0, 0.0714286, 0, 0, 0.678571)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17)
+
+[node name="WaymarkD" parent="Waymarks" instance=ExtResource("10_ifu5v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 0)
 
 [node name="Director" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("13_4wtfj")
+bot_ai_script = ExtResource("42_vom04")
 
 [node name="DeathWall" type="Area3D" parent="."]
 script = SubResource("GDScript_jtu7f")
@@ -754,7 +771,6 @@ custom_blend = 0.1
 script = ExtResource("21_gh418")
 scene = ExtResource("25_5ey5n")
 
-[connection signal="fade_and_restart" from="Director" to="ScreenFade" method="_on_fade_and_restart"]
 [connection signal="area_exited" from="DeathWall" to="DeathWall" method="_on_area_exited"]
 [connection signal="timeout" from="CCTimer" to="CCTimer" method="_on_timeout"]
 [connection signal="timeout" from="InitialStart" to="PointsOfInterest" method="_on_initial_start_timeout"]

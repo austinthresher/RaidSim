@@ -1,0 +1,37 @@
+[gd_scene load_steps=10 format=3 uid="uid://cicg5o0fso3c6"]
+
+[ext_resource type="PackedScene" uid="uid://bhcmqmqhpkqa6" path="res://scenes/gameplay/ConeEffectZone.tscn" id="1_ay50e"]
+[ext_resource type="Script" path="res://scripts/effects/DieIfStatusFoundEffect.gd" id="2_fq2je"]
+[ext_resource type="Script" path="res://scripts/effects/GiveStatusEffect.gd" id="3_gi0fj"]
+[ext_resource type="Resource" uid="uid://cvxarl7kkhtul" path="res://resources/statuses/TEAFireResistDown.tres" id="4_kj0mb"]
+[ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="5_qt8wu"]
+[ext_resource type="PackedScene" uid="uid://btekj8314tkye" path="res://scenes/tea/animations/FlareThrowerParticles.tscn" id="6_f5h4t"]
+
+[sub_resource type="Resource" id="Resource_2skdt"]
+script = ExtResource("2_fq2je")
+status_unique_name = &"magic_vuln"
+cause_of_death = "Flarethrower"
+snapshot_delay = 0.2
+
+[sub_resource type="Resource" id="Resource_g2f71"]
+script = ExtResource("2_fq2je")
+status_unique_name = &"fire_resist_down"
+cause_of_death = "Flarethrower"
+snapshot_delay = 0.2
+
+[sub_resource type="Resource" id="Resource_fuw2e"]
+script = ExtResource("3_gi0fj")
+status = ExtResource("4_kj0mb")
+snapshot_delay = 0.0
+
+[node name="Flarethrower" type="Node3D"]
+
+[node name="ConeEffectZone" parent="." instance=ExtResource("1_ay50e")]
+radius = 35.0
+effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_2skdt"), SubResource("Resource_g2f71"), SubResource("Resource_fuw2e")])
+
+[node name="DelayActive" type="Node3D" parent="."]
+script = ExtResource("5_qt8wu")
+delay = 0.2
+
+[node name="FlareThrowerParticles" parent="DelayActive" instance=ExtResource("6_f5h4t")]

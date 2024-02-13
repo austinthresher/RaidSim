@@ -31,7 +31,7 @@ specular_mode = 1
 disable_ambient_light = true
 disable_receive_shadows = true
 
-[sub_resource type="Animation" id="Animation_mo2eq"]
+[sub_resource type="Animation" id="Animation_cmirf"]
 resource_name = "Death"
 length = 2.29167
 tracks/0/type = "position_3d"
@@ -273,7 +273,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, 0.670296, -1.70481e-07, -2.02645e-07, 0.742094)
 
-[sub_resource type="Animation" id="Animation_gqqvj"]
+[sub_resource type="Animation" id="Animation_jg5jt"]
 resource_name = "Defeat"
 length = 2.5
 tracks/0/type = "position_3d"
@@ -515,7 +515,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, -0.0333817, 6.82367e-07, -2.17638e-09, 0.999443)
 
-[sub_resource type="Animation" id="Animation_1quwc"]
+[sub_resource type="Animation" id="Animation_2b8i7"]
 resource_name = "Idle"
 length = 4.16667
 loop_mode = 1
@@ -758,7 +758,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, -4.00013e-09, -0.000275476, 1.09362e-12, 1)
 
-[sub_resource type="Animation" id="Animation_etnhq"]
+[sub_resource type="Animation" id="Animation_1qoqe"]
 resource_name = "Jump"
 length = 1.04167
 tracks/0/type = "position_3d"
@@ -1000,7 +1000,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, 0.670296, -1.70481e-07, -2.02645e-07, 0.742094)
 
-[sub_resource type="Animation" id="Animation_wxtxr"]
+[sub_resource type="Animation" id="Animation_iht8p"]
 resource_name = "PickUp"
 length = 1.25
 tracks/0/type = "position_3d"
@@ -1242,7 +1242,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, -0.00683994, -8.3677e-07, -1.49958e-09, 0.999977)
 
-[sub_resource type="Animation" id="Animation_n5c22"]
+[sub_resource type="Animation" id="Animation_frlkq"]
 resource_name = "Punch"
 length = 0.75
 tracks/0/type = "position_3d"
@@ -1484,7 +1484,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, 0.670296, -1.70481e-07, -2.02645e-07, 0.742094)
 
-[sub_resource type="Animation" id="Animation_3suwf"]
+[sub_resource type="Animation" id="Animation_v6vwm"]
 resource_name = "RecieveHit"
 length = 0.625
 tracks/0/type = "position_3d"
@@ -1726,7 +1726,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, 0.012538, -0.0181952, 0.00654308, 0.999734)
 
-[sub_resource type="Animation" id="Animation_wte2t"]
+[sub_resource type="Animation" id="Animation_tf1tr"]
 resource_name = "Roll"
 length = 0.916667
 loop_mode = 1
@@ -1969,7 +1969,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, -0.0333817, 6.82367e-07, -2.17638e-09, 0.999443)
 
-[sub_resource type="Animation" id="Animation_3ejbu"]
+[sub_resource type="Animation" id="Animation_8eg17"]
 resource_name = "Run_Carry"
 length = 0.875
 loop_mode = 1
@@ -2212,7 +2212,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, -0.0333817, 6.82367e-07, -2.17638e-09, 0.999443)
 
-[sub_resource type="Animation" id="Animation_01itc"]
+[sub_resource type="Animation" id="Animation_852xj"]
 resource_name = "Run"
 length = 0.875
 loop_mode = 1
@@ -2455,7 +2455,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, -0.0333817, 6.82367e-07, -2.17638e-09, 0.999443)
 
-[sub_resource type="Animation" id="Animation_ehuc2"]
+[sub_resource type="Animation" id="Animation_iup4k"]
 resource_name = "Shoot_OneHanded"
 length = 0.541667
 tracks/0/type = "position_3d"
@@ -2697,7 +2697,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, 0.012538, -0.0181952, 0.00654308, 0.999734)
 
-[sub_resource type="Animation" id="Animation_13ep1"]
+[sub_resource type="Animation" id="Animation_fuvu8"]
 resource_name = "SitDown"
 length = 0.958333
 tracks/0/type = "position_3d"
@@ -2939,7 +2939,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, -0.0333817, 6.82367e-07, -2.17638e-09, 0.999443)
 
-[sub_resource type="Animation" id="Animation_jkyk2"]
+[sub_resource type="Animation" id="Animation_fat8d"]
 resource_name = "StandUp"
 length = 1.29167
 tracks/0/type = "position_3d"
@@ -3181,7 +3181,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, -0.0333817, 6.82367e-07, -2.17638e-09, 0.999443)
 
-[sub_resource type="Animation" id="Animation_1cule"]
+[sub_resource type="Animation" id="Animation_tvm2h"]
 resource_name = "SwordSlash"
 length = 1.04167
 tracks/0/type = "position_3d"
@@ -3423,7 +3423,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, 0.0125379, 0.0181952, -0.00654308, 0.999735)
 
-[sub_resource type="Animation" id="Animation_gkvjc"]
+[sub_resource type="Animation" id="Animation_r3juf"]
 resource_name = "Victory"
 length = 1.875
 tracks/0/type = "position_3d"
@@ -3665,7 +3665,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, -0.00683994, -8.3677e-07, -1.49958e-09, 0.999977)
 
-[sub_resource type="Animation" id="Animation_5puld"]
+[sub_resource type="Animation" id="Animation_e8y4f"]
 resource_name = "Walk_Carry"
 length = 1.25
 loop_mode = 1
@@ -3908,7 +3908,7 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, -4.00013e-09, -0.000275476, 1.09362e-12, 1)
 
-[sub_resource type="Animation" id="Animation_tflq5"]
+[sub_resource type="Animation" id="Animation_u8msc"]
 resource_name = "Walk"
 length = 1.25
 loop_mode = 1
@@ -4151,25 +4151,25 @@ tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = PackedFloat32Array(0, 1, -4.00013e-09, -0.000275476, 1.09362e-12, 1)
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_p666i"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u2l5n"]
 _data = {
-"Death": SubResource("Animation_mo2eq"),
-"Defeat": SubResource("Animation_gqqvj"),
-"Idle": SubResource("Animation_1quwc"),
-"Jump": SubResource("Animation_etnhq"),
-"PickUp": SubResource("Animation_wxtxr"),
-"Punch": SubResource("Animation_n5c22"),
-"RecieveHit": SubResource("Animation_3suwf"),
-"Roll": SubResource("Animation_wte2t"),
-"Run": SubResource("Animation_01itc"),
-"Run_Carry": SubResource("Animation_3ejbu"),
-"Shoot_OneHanded": SubResource("Animation_ehuc2"),
-"SitDown": SubResource("Animation_13ep1"),
-"StandUp": SubResource("Animation_jkyk2"),
-"SwordSlash": SubResource("Animation_1cule"),
-"Victory": SubResource("Animation_gkvjc"),
-"Walk": SubResource("Animation_tflq5"),
-"Walk_Carry": SubResource("Animation_5puld")
+"Death": SubResource("Animation_cmirf"),
+"Defeat": SubResource("Animation_jg5jt"),
+"Idle": SubResource("Animation_2b8i7"),
+"Jump": SubResource("Animation_1qoqe"),
+"PickUp": SubResource("Animation_iht8p"),
+"Punch": SubResource("Animation_frlkq"),
+"RecieveHit": SubResource("Animation_v6vwm"),
+"Roll": SubResource("Animation_tf1tr"),
+"Run": SubResource("Animation_852xj"),
+"Run_Carry": SubResource("Animation_8eg17"),
+"Shoot_OneHanded": SubResource("Animation_iup4k"),
+"SitDown": SubResource("Animation_fuvu8"),
+"StandUp": SubResource("Animation_fat8d"),
+"SwordSlash": SubResource("Animation_tvm2h"),
+"Victory": SubResource("Animation_r3juf"),
+"Walk": SubResource("Animation_u8msc"),
+"Walk_Carry": SubResource("Animation_e8y4f")
 }
 
 [node name="JobAST" instance=ExtResource("1_gy831")]
@@ -4178,29 +4178,29 @@ _data = {
 transform = Transform3D(-0.4, 0, -6.03983e-08, 0, 0.5, 0, 6.03983e-08, 0, -0.4, 0, 0, 0)
 
 [node name="Skeleton3D" parent="CharacterArmature" index="0"]
-bones/2/position = Vector3(0.00345626, 0.965304, 0.0988061)
-bones/2/rotation = Quaternion(-0.707467, 0.00189142, 0.00192625, 0.706741)
+bones/2/position = Vector3(0.00310239, 0.975232, 0.0773899)
+bones/2/rotation = Quaternion(-0.707426, 0.00167539, 0.00170625, 0.706783)
 bones/3/rotation = Quaternion(0.670296, -1.70481e-07, -2.02645e-07, 0.742094)
 bones/4/rotation = Quaternion(0.0746339, 4.34563e-07, 4.62421e-08, 0.997211)
-bones/6/rotation = Quaternion(-0.0319881, 2.42003e-05, 0.000139811, 0.999488)
+bones/6/rotation = Quaternion(-0.0355904, 2.13768e-05, 0.000120551, 0.999366)
 bones/7/rotation = Quaternion(-4.00013e-09, -0.000275476, 1.09362e-12, 1)
-bones/8/position = Vector3(0.133202, 0.140841, 0.0135214)
+bones/8/position = Vector3(0.135629, 0.140671, 0.0135432)
 bones/9/rotation = Quaternion(-0.427288, -0.230488, -0.72847, 0.483355)
 bones/10/rotation = Quaternion(-0.038044, 0.224584, -0.127958, 0.965268)
-bones/11/rotation = Quaternion(0.0113778, 0.156023, -0.00957458, 0.987642)
-bones/12/position = Vector3(-0.143339, 0.14004, 0.0136241)
+bones/11/rotation = Quaternion(0.0116682, 0.124107, -0.00888313, 0.99216)
+bones/12/position = Vector3(-0.14592, 0.139857, 0.0135285)
 bones/13/rotation = Quaternion(-0.427288, 0.230488, 0.72847, 0.483355)
 bones/14/rotation = Quaternion(-0.038044, -0.224584, 0.127958, 0.965268)
 bones/15/rotation = Quaternion(0.0113777, -0.15604, 0.00957492, 0.987639)
 bones/16/position = Vector3(0.253029, 0.0559238, -0.0167022)
-bones/16/rotation = Quaternion(-0.793319, -0.00508916, -0.00802955, 0.608732)
+bones/16/rotation = Quaternion(-0.791648, -0.0058011, -0.00775724, 0.610901)
 bones/16/scale = Vector3(0.999998, 0.999997, 0.99995)
-bones/17/rotation = Quaternion(0.319376, 0.00343158, 0.00921164, 0.947577)
+bones/17/rotation = Quaternion(0.293784, 0.00318268, 0.00930058, 0.955821)
 bones/17/scale = Vector3(1, 1.00001, 1.00001)
-bones/18/position = Vector3(-0.254712, 0.0559241, -0.0167021)
-bones/18/rotation = Quaternion(-0.792101, 0.0107622, 0.00520884, 0.610273)
+bones/18/position = Vector3(-0.254712, 0.0559243, -0.0167189)
+bones/18/rotation = Quaternion(-0.790704, 0.0102056, 0.00541755, 0.61209)
 bones/18/scale = Vector3(0.999998, 0.999997, 0.999951)
-bones/19/rotation = Quaternion(0.318616, -0.00342414, -0.00921439, 0.947833)
+bones/19/rotation = Quaternion(0.293284, -0.00317776, -0.00930224, 0.955975)
 bones/19/scale = Vector3(1, 1.00001, 1.00001)
 bones/21/rotation = Quaternion(-5.6046e-06, 0.702952, 0.711238, -4.91338e-06)
 
@@ -4215,7 +4215,7 @@ surface_material_override/6 = SubResource("StandardMaterial3D_u2cno")
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2"]
 libraries = {
-"": SubResource("AnimationLibrary_p666i")
+"": SubResource("AnimationLibrary_u2l5n")
 }
 tree_root = ExtResource("2_idtgy")
 anim_player = NodePath("../AnimationPlayer")

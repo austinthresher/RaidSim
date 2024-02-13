@@ -23,7 +23,6 @@ noise = SubResource("FastNoiseLite_r66py")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l5lq8"]
 resource_local_to_scene = true
-transparency = 1
 cull_mode = 1
 depth_draw_mode = 2
 shading_mode = 0
@@ -66,9 +65,6 @@ albedo_color = Color(0.345098, 0.521569, 1, 0.705882)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7j4x5"]
 next_pass = SubResource("StandardMaterial3D_u0hiu")
-transparency = 2
-alpha_scissor_threshold = 0.5
-alpha_antialiasing_mode = 0
 depth_draw_mode = 1
 shading_mode = 0
 specular_mode = 2
@@ -83,11 +79,14 @@ script = SubResource("GDScript_afdmb")
 
 [node name="Outline" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
+sorting_offset = -0.025
+sorting_use_aabb_center = false
 material_override = SubResource("StandardMaterial3D_l5lq8")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_45tun")
 
 [node name="Dot" type="MeshInstance3D" parent="."]
+sorting_use_aabb_center = false
 material_override = SubResource("StandardMaterial3D_7j4x5")
 cast_shadow = 0
 mesh = SubResource("SphereMesh_45tun")

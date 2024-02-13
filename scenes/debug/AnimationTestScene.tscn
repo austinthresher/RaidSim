@@ -38,11 +38,11 @@ material = SubResource("StandardMaterial3D_vc6lw")
 size = Vector2(25, 25)
 
 [node name="Spawner" type="Timer"]
-wait_time = 3.0
+wait_time = 2.0
 one_shot = true
 autostart = true
 script = SubResource("GDScript_a2k0s")
-scene_file = "res://scenes/tea/LimitCutExplosion.tscn"
+scene_file = "res://scenes/markers/AggravatedAssault.tscn"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_cvflq")

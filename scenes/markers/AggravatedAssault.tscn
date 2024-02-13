@@ -1,116 +1,165 @@
-[gd_scene load_steps=11 format=3 uid="uid://bav3jom86evwt"]
+[gd_scene load_steps=21 format=3 uid="uid://bav3jom86evwt"]
 
-[ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="1_7j8ee"]
-[ext_resource type="Texture2D" uid="uid://cc3iwhv3so5rg" path="res://assets/textures/gear.png" id="1_cfmos"]
-[ext_resource type="Script" path="res://scripts/components/Tween3Rotation3D.gd" id="2_8rssw"]
-[ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="2_lfxaw"]
-[ext_resource type="PackedScene" uid="uid://d2jflpp5r26ot" path="res://scenes/tea/animations/PillarFlash.tscn" id="4_010q0"]
-[ext_resource type="PackedScene" uid="uid://lfgvhgjb7a76" path="res://scenes/tea/animations/RoundFlash.tscn" id="4_r7bq3"]
+[ext_resource type="PackedScene" uid="uid://cf3ppq7r2ya5m" path="res://scenes/tea/animations/TimeStopGears.tscn" id="1_02u5j"]
+[ext_resource type="Texture2D" uid="uid://c2snbfakfnm70" path="res://assets/textures/kenney_particle-pack/spark_02.png" id="5_eamj7"]
+[ext_resource type="Script" path="res://scripts/misc/CPUParticlesOneShot.gd" id="6_b160u"]
+[ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://assets/textures/kenney_particle-pack/light_03.png" id="6_ek534"]
 [ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="6_jvwj2"]
+[ext_resource type="Texture2D" uid="uid://cn685g4yk0lc7" path="res://assets/textures/kenney_particle-pack/muzzle_04.png" id="7_tu34m"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1tlbw"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6fnd5"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_eamj7")
+billboard_keep_scale = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ec382"]
+material = SubResource("StandardMaterial3D_6fnd5")
+size = Vector2(5, 5)
+orientation = 2
+
+[sub_resource type="Gradient" id="Gradient_girru"]
+offsets = PackedFloat32Array(0.163424, 0.731517, 1)
+colors = PackedColorArray(0.996705, 0.735438, 1, 1, 1, 1, 1, 0.256809, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_5u5tx"]
+offsets = PackedFloat32Array(0, 0.0933852, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.459144, 0.0720226, 0.459144, 1, 1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8eelb"]
+render_priority = -1
 transparency = 1
 cull_mode = 2
 shading_mode = 0
 diffuse_mode = 3
 specular_mode = 2
 disable_ambient_light = true
-albedo_texture = ExtResource("1_cfmos")
-heightmap_scale = -0.744
-heightmap_texture = ExtResource("1_cfmos")
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.784314)
+albedo_texture = ExtResource("7_tu34m")
 disable_receive_shadows = true
+billboard_keep_scale = true
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_sklpk"]
+[sub_resource type="QuadMesh" id="QuadMesh_ay80u"]
+material = SubResource("StandardMaterial3D_8eelb")
 
-[sub_resource type="GDScript" id="GDScript_pl2wl"]
-resource_name = "Gear2"
-script/source = "extends MeshInstance3D
+[sub_resource type="Curve" id="Curve_gffsk"]
+_data = [Vector2(0.00701755, 1), 0.0, 0.0, 0, 0, Vector2(0.245614, 0.24893), 0.685132, 0.0, 0, 0]
+point_count = 2
 
-func _ready():
-    var t1 = create_tween()
-    t1.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
-    t1.tween_property(self, \"rotation_degrees\", Vector3(0, -720, 0), 1.0)
-    scale = Vector3(0.1, 0.1, 0.1)
-    var t2 = create_tween()
-    t2.set_trans(Tween.TRANS_SINE)
-    t2.tween_property(self, \"scale\", Vector3.ONE * 0.5, 0.2)
-    t2.tween_property(self, \"scale\", Vector3.ONE * 0.5, 0.5)
-    t2.tween_property(self, \"scale\", Vector3.ZERO, 0.3)
-"
+[sub_resource type="Curve" id="Curve_fjr1k"]
+max_value = 10.0
+_data = [Vector2(0, 0.912982), 0.0, 0.0, 0, 0, Vector2(0.0807018, 2.4893), 26.5306, 26.5306, 0, 0, Vector2(0.266667, 7.58916), 10.4477, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_pp7gk"]
+offsets = PackedFloat32Array(0, 0.233463, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_82okw"]
+offsets = PackedFloat32Array(0, 0.867704, 1)
+colors = PackedColorArray(0.191037, 0.0003341, 0.312471, 1, 0.977966, 0.972772, 0.981274, 1, 1, 0.756863, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vjuj4"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.784314)
+albedo_texture = ExtResource("6_ek534")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_hqsdj"]
+material = SubResource("StandardMaterial3D_vjuj4")
+
+[sub_resource type="Curve" id="Curve_db5vp"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.694737, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_ur8ip"]
+offsets = PackedFloat32Array(0, 0.856031, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0)
 
 [node name="AggravatedAssault" type="Node3D"]
 
-[node name="GearScale" type="Node3D" parent="."]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
-script = ExtResource("1_7j8ee")
-third_target_scale = Vector3(0, 0, 0)
-first_duration = 0.2
-second_duration = 0.5
-third_duration = 0.3
+[node name="TimeStopGears" parent="." instance=ExtResource("1_02u5j")]
 
-[node name="Gear1Rotation" type="Node3D" parent="GearScale"]
-script = ExtResource("2_8rssw")
-first_target_rotation_degrees = Vector3(0, 360, 0)
-first_duration = 1.0
-first_transition_type = 1
-first_ease_type = 1
+[node name="GroundFlash" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0784222, 0)
+amount = 5
+explosiveness = 1.0
+local_coords = true
+mesh = SubResource("PlaneMesh_ec382")
+particle_flag_align_y = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.1
+damping_max = 100.0
+angle_min = -1.0
+angle_max = 1.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_girru")
+color_initial_ramp = SubResource("Gradient_5u5tx")
+script = ExtResource("6_b160u")
 
-[node name="Gear1" type="MeshInstance3D" parent="GearScale/Gear1Rotation"]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.156657, 0)
-material_override = SubResource("StandardMaterial3D_1tlbw")
-mesh = SubResource("PlaneMesh_sklpk")
-skeleton = NodePath("../../..")
+[node name="PillarParticles" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1396, 0)
+explosiveness = 1.0
+local_coords = true
+draw_order = 2
+mesh = SubResource("QuadMesh_ay80u")
+emission_shape = 3
+emission_box_extents = Vector3(0.1, 0.5, 0.1)
+particle_flag_rotate_y = true
+direction = Vector3(0, 1, 0)
+spread = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+scale_amount_min = 4.0
+scale_amount_max = 6.0
+split_scale = true
+scale_curve_x = SubResource("Curve_gffsk")
+scale_curve_y = SubResource("Curve_fjr1k")
+scale_curve_z = SubResource("Curve_gffsk")
+color_ramp = SubResource("Gradient_pp7gk")
+color_initial_ramp = SubResource("Gradient_82okw")
+script = ExtResource("6_b160u")
 
-[node name="Gear2Rotation" type="Node3D" parent="GearScale"]
-script = ExtResource("2_8rssw")
-first_target_rotation_degrees = Vector3(0, -360, 0)
-first_duration = 1.0
-first_transition_type = 1
-first_ease_type = 1
-
-[node name="Gear2" type="MeshInstance3D" parent="GearScale/Gear2Rotation"]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1.75, 0)
-material_override = SubResource("StandardMaterial3D_1tlbw")
-mesh = SubResource("PlaneMesh_sklpk")
-skeleton = NodePath("../../..")
-script = SubResource("GDScript_pl2wl")
-
-[node name="DelayActive" type="Node3D" parent="."]
-script = ExtResource("2_lfxaw")
-delay = 0.15
-
-[node name="PillarFlash" parent="DelayActive" instance=ExtResource("4_010q0")]
-initial_color = Color(0.913725, 0.843137, 0.913725, 0.345098)
-first_color = Color(0.960784, 0.803922, 0.94902, 1)
-second_color = Color(0.266667, 0.0156863, 0.266667, 0.866667)
-final_color = Color(0, 0, 0, 0)
-blend_mode = 0
-
-[node name="RoundFlash" parent="DelayActive" instance=ExtResource("4_r7bq3")]
-transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
-duration_scale = 0.5
-animation_transition_type = 10
-animation_ease_type = 0
-initial_color = Color(0.913725, 0.843137, 0.913725, 0.8)
-first_color = Color(0.960784, 0.803922, 0.94902, 1)
-second_color = Color(0.266667, 0.0156863, 0.266667, 0.866667)
-final_color = Color(0, 0, 0, 0)
+[node name="BallFlash" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02156, 0)
+amount = 12
+explosiveness = 1.0
+local_coords = true
+draw_order = 2
+mesh = SubResource("QuadMesh_hqsdj")
+gravity = Vector3(0, 0, 0)
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+angle_max = 360.0
+scale_amount_min = 3.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_db5vp")
+color_ramp = SubResource("Gradient_ur8ip")
+script = ExtResource("6_b160u")
 
 [node name="TimedFree" type="Node" parent="."]
 script = ExtResource("6_jvwj2")
-
-[node name="Tween3Scale3D" type="Node3D" parent="."]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
-script = ExtResource("1_7j8ee")
-first_duration = 0.25
-
-[node name="IntialFlash" parent="Tween3Scale3D" instance=ExtResource("4_r7bq3")]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
-duration_scale = 2.0
-animation_transition_type = 1
-animation_ease_type = 1
-initial_color = Color(0.909804, 0.909804, 0.909804, 0.47451)
-first_color = Color(0.960784, 0.960784, 0.960784, 0.917647)
-second_color = Color(0.270588, 0.270588, 0.270588, 0.47451)
-final_color = Color(0, 0, 0, 0)
-blend_mode = 1
+duration = 2.0

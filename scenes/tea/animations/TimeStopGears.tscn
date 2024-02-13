@@ -1,0 +1,60 @@
+[gd_scene load_steps=7 format=3 uid="uid://cf3ppq7r2ya5m"]
+
+[ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="1_olo5r"]
+[ext_resource type="Script" path="res://scripts/components/Tween3Rotation3D.gd" id="2_ixr6x"]
+[ext_resource type="Texture2D" uid="uid://cc3iwhv3so5rg" path="res://assets/textures/gear.png" id="3_rb1cn"]
+[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="7_evdkx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1tlbw"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+albedo_texture = ExtResource("3_rb1cn")
+heightmap_scale = -0.744
+heightmap_texture = ExtResource("3_rb1cn")
+disable_receive_shadows = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sklpk"]
+
+[node name="TimeStopGears" type="Node3D"]
+
+[node name="GearScale" type="Node3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+script = ExtResource("1_olo5r")
+third_target_scale = Vector3(0, 0, 0)
+first_duration = 0.2
+second_duration = 0.75
+third_duration = 0.3
+
+[node name="Gear1Rotation" type="Node3D" parent="GearScale"]
+script = ExtResource("2_ixr6x")
+first_target_rotation_degrees = Vector3(0, 360, 0)
+first_duration = 1.0
+first_transition_type = 1
+first_ease_type = 1
+
+[node name="Gear1" type="MeshInstance3D" parent="GearScale/Gear1Rotation"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.156657, 0)
+material_override = SubResource("StandardMaterial3D_1tlbw")
+mesh = SubResource("PlaneMesh_sklpk")
+skeleton = NodePath("../../..")
+
+[node name="Gear2Rotation" type="Node3D" parent="GearScale"]
+script = ExtResource("2_ixr6x")
+first_target_rotation_degrees = Vector3(0, -360, 0)
+first_duration = 1.0
+first_transition_type = 1
+first_ease_type = 1
+
+[node name="Gear2" type="MeshInstance3D" parent="GearScale/Gear2Rotation"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1.75, 0)
+material_override = SubResource("StandardMaterial3D_1tlbw")
+mesh = SubResource("PlaneMesh_sklpk")
+skeleton = NodePath("../../..")
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("7_evdkx")
+duration = 2.0

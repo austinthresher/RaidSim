@@ -1,0 +1,38 @@
+[gd_scene load_steps=11 format=3 uid="uid://btx8wkigonm73"]
+
+[ext_resource type="PackedScene" uid="uid://bhcmqmqhpkqa6" path="res://scenes/gameplay/ConeEffectZone.tscn" id="1_jrges"]
+[ext_resource type="Script" path="res://scripts/effects/DieIfStatusFoundEffect.gd" id="2_3ct1t"]
+[ext_resource type="Script" path="res://scripts/effects/GiveStatusEffect.gd" id="3_ppel0"]
+[ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://resources/statuses/LCMagicVulnStatus.tres" id="4_2s1n0"]
+[ext_resource type="Resource" uid="uid://csinsd8tascxu" path="res://resources/statuses/LCPhysVulnStatus.tres" id="5_vtdvk"]
+[ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="6_wae7b"]
+[ext_resource type="PackedScene" uid="uid://cr8mvn8vl61dp" path="res://scenes/tea/animations/Slash90.tscn" id="7_xt65f"]
+
+[sub_resource type="Resource" id="Resource_2skdt"]
+script = ExtResource("2_3ct1t")
+status_unique_name = &"phys_vuln"
+cause_of_death = "Alpha Sword"
+snapshot_delay = 0.2
+
+[sub_resource type="Resource" id="Resource_fuw2e"]
+script = ExtResource("3_ppel0")
+status = ExtResource("4_2s1n0")
+snapshot_delay = 0.2
+
+[sub_resource type="Resource" id="Resource_b6p07"]
+script = ExtResource("3_ppel0")
+status = ExtResource("5_vtdvk")
+snapshot_delay = 0.2
+
+[node name="AlphaSword" type="Node3D"]
+
+[node name="ConeEffectZone" parent="." instance=ExtResource("1_jrges")]
+radius = 35.0
+effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_2skdt"), SubResource("Resource_fuw2e"), SubResource("Resource_b6p07")])
+
+[node name="DelayActive" type="Node3D" parent="."]
+script = ExtResource("6_wae7b")
+delay = 0.2
+
+[node name="Slash90" parent="DelayActive" instance=ExtResource("7_xt65f")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)

@@ -36,7 +36,7 @@ snapshot_delay = 0.2
 [node name="LimitSlash" type="Node3D"]
 
 [node name="ConeEffectZone" parent="." instance=ExtResource("2_d4wnp")]
-radius = 25.0
+radius = 35.0
 effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_2skdt"), SubResource("Resource_1i8d4"), SubResource("Resource_fuw2e"), SubResource("Resource_b6p07")])
 
 [node name="DelayActive" type="Node3D" parent="."]

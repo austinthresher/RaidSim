@@ -47,9 +47,6 @@ func behavior_spread(amount : float):
 
 func behavior_move_absolute(where : Vector3):
     var dist : float = global_position.distance_to(where)
-    #if dist > smooth_dist:
-        #_smooth_move(where)
-    #el
     if dist > close_enough:
         _direct_move(where)
     else:
@@ -67,6 +64,10 @@ func behavior_move_and_face(target : Transform3D):
 
 
 func behavior_follow_node(what : Node3D):
+    ## TODO: Decide if something else would be a better default here
+    if not is_instance_valid(what):
+        behavior_idle()
+        return
     if what is RoundLocation:
         behavior_move_absolute(what.slots[bot.thmr_prio].global_position)
     elif what is DirectionalLocation:

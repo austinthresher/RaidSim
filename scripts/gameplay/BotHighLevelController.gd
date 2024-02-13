@@ -15,8 +15,6 @@ func reaction_time():
 func behavior_changed(new_behavior : Dictionary):
     if new_behavior.name == "move_to_node":
         destination = new_behavior.what.global_position
-        #var p = new_behavior.precision
-        #destination += Vector3(randf_range(-p, p), 0, randf_range(-p, p))
     else:
         destination = Vector3.ZERO
     reaction_time()

@@ -1,14 +1,15 @@
 extends Node
 
-signal fade_and_restart()
 signal before_spawn()
 
 const player_scene = preload("res://scenes/gameplay/PlayerCharacter.tscn")
 const bot_scene = preload("res://scenes/gameplay/BotCharacter.tscn")
 const player_input = preload("res://scenes/gameplay/PlayerInput.tscn")
 
+
 @export var bot_spectate_mode : bool = false
 @export var solo_instance : bool = false
+@export var bot_ai_script : GDScript = null
 
 @onready var spawn_points  := [
     %PlayerSpawn,
@@ -43,23 +44,28 @@ func try_spawn_point(n : Node):
     return n if n != null else %PlayerSpawn
 
 func find_role_spawns():
-    spawn_points[0] = try_spawn_point(%PlayerSpawn1)
-    spawn_points[1] = try_spawn_point(%PlayerSpawn2)
-    spawn_points[2] = try_spawn_point(%PlayerSpawn3)
-    spawn_points[3] = try_spawn_point(%PlayerSpawn4)
-    spawn_points[4] = try_spawn_point(%PlayerSpawn5)
-    spawn_points[5] = try_spawn_point(%PlayerSpawn6)
-    spawn_points[6] = try_spawn_point(%PlayerSpawn7)
-    spawn_points[7] = try_spawn_point(%PlayerSpawn8)
+    spawn_points[0] = try_spawn_point(get_node_or_null("%PlayerSpawn1"))
+    spawn_points[1] = try_spawn_point(get_node_or_null("%PlayerSpawn2"))
+    spawn_points[2] = try_spawn_point(get_node_or_null("%PlayerSpawn3"))
+    spawn_points[3] = try_spawn_point(get_node_or_null("%PlayerSpawn4"))
+    spawn_points[4] = try_spawn_point(get_node_or_null("%PlayerSpawn5"))
+    spawn_points[5] = try_spawn_point(get_node_or_null("%PlayerSpawn6"))
+    spawn_points[6] = try_spawn_point(get_node_or_null("%PlayerSpawn7"))
+    spawn_points[7] = try_spawn_point(get_node_or_null("%PlayerSpawn8"))
+
+func spawn_bot():
+    var b = bot_scene.instantiate()
+    if bot_ai_script:
+        b.add_child(bot_ai_script.new())
+    return b
 
 func spawn_players():
-    print("spawn_players")
     find_role_spawns()
     var p : Character
     if bot_spectate_mode or Scene.bot_spectate_mode:
         if bot_spectate_mode:
             Scene.bot_spectate_mode = true
-        p = bot_scene.instantiate()
+        p = spawn_bot()
         var pi = player_input.instantiate()
         pi.spectator_mode = true
         p.add_child(pi)
@@ -81,15 +87,14 @@ func spawn_players():
         return
     role_assignment.shuffle()
     for n in role_assignment:
-        var b = bot_scene.instantiate()
+        var b = spawn_bot()
         b.add_to_group("players")
         add_child(b)
         b.global_position = about(spawn_points[n].global_position)
         b.initialize(names[n], XIV.JOB_MODELS[n], roles[n], groups[n])
 
 func turn_players():
-    if %PlayerLookAt:
-        print(%PlayerLookAt.global_position)
+    if get_node_or_null("%PlayerLookAt"):
         for p : Entity in get_tree().get_nodes_in_group("players"):
             p.turn_towards(%PlayerLookAt.global_position)
     var pi = Scene.first_in("player_input")
@@ -103,7 +108,7 @@ func any_players_alive():
 
 func restart():
     set_process(false)
-    fade_and_restart.emit()
+    Events.notify("fade_and_restart")
 
 func _ready():
     before_spawn.emit()

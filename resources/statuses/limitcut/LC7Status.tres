@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Status" load_steps=4 format=3 uid="uid://dxdqi8mwah5bv"]
 
 [ext_resource type="Script" path="res://scripts/resources/Status.gd" id="1_4cie3"]
-[ext_resource type="PackedScene" uid="uid://dmt2kogqxwo0d" path="res://scenes/markers/limitcut/LimitCutMarker.tscn" id="2_18gsk"]
+[ext_resource type="PackedScene" uid="uid://dmt2kogqxwo0d" path="res://scenes/markers/LimitCutMarker.tscn" id="2_18gsk"]
 
 [sub_resource type="GDScript" id="GDScript_rsqhw"]
 script/source = "func added(_c : Character, si : StatusInstance):

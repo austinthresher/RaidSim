@@ -1,0 +1,88 @@
+[gd_scene load_steps=9 format=3 uid="uid://btekj8314tkye"]
+
+[ext_resource type="Texture2D" uid="uid://cbwsx7u30fa4f" path="res://assets/textures/kenney_particle-pack/fire_02.png" id="1_bymkg"]
+[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="2_nlvbj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_thhxx"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_bymkg")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_j5ngn"]
+material = SubResource("StandardMaterial3D_thhxx")
+size = Vector2(2, 2)
+
+[sub_resource type="Curve" id="Curve_v45uw"]
+min_value = 1.0
+max_value = 3.0
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 3), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_gf5pc"]
+offsets = PackedFloat32Array(0, 0.680934, 0.821012, 1)
+colors = PackedColorArray(1, 0.707203, 0.46589, 1, 1, 0.604865, 0.300759, 0.839753, 0.298357, 0.137795, 4.81308e-08, 0.819608, 0, 0, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_od5et"]
+offsets = PackedFloat32Array(0, 0.809339, 1)
+colors = PackedColorArray(1, 0.720291, 0.483227, 1, 1, 0.568627, 0, 1, 1, 0.839667, 0.26, 1)
+
+[sub_resource type="GDScript" id="GDScript_vvrer"]
+resource_name = "Flarethrower"
+script/source = "extends CPUParticles3D
+
+func _on_timer_timeout():
+    emitting = false
+"
+
+[node name="FlareThrowerParticles" type="Node3D"]
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -3.51059)
+amount = 60
+lifetime = 2.0
+speed_scale = 2.0
+draw_order = 2
+mesh = SubResource("QuadMesh_j5ngn")
+direction = Vector3(0, 0, -1)
+flatness = 0.9
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 16.0
+initial_velocity_max = 25.0
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+linear_accel_min = -5.0
+linear_accel_max = 5.0
+radial_accel_min = -5.0
+radial_accel_max = 5.0
+tangential_accel_min = -5.0
+tangential_accel_max = 5.0
+angle_max = 360.0
+scale_amount_min = 2.0
+scale_amount_max = 6.0
+scale_amount_curve = SubResource("Curve_v45uw")
+color_ramp = SubResource("Gradient_gf5pc")
+color_initial_ramp = SubResource("Gradient_od5et")
+script = SubResource("GDScript_vvrer")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+autostart = true
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("2_nlvbj")
+duration = 3.0
+
+[connection signal="timeout" from="Timer" to="CPUParticles3D" method="_on_timer_timeout"]

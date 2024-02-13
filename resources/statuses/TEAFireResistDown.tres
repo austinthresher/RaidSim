@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://cvxarl7kkhtul"]
+
+[ext_resource type="Texture2D" uid="uid://cbxg2v47h4sol" path="res://assets/ui/status/fire_resist_down.png" id="1_yjeck"]
+[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_vu433"]
+
+[resource]
+script = ExtResource("2_vu433")
+display_name = "Fire Resistance Down"
+icon = ExtResource("1_yjeck")
+tooltip = "Fire damage taken is increased"
+unique_name = &"fire_resist_down"
+multiple_behavior = 2
+duration = 10.0
+hide_duration = false
+hidden = false
+esuna = false
+is_debuff = true

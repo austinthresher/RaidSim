@@ -122,7 +122,6 @@ func in_knockback() -> bool:
     return not (knockback_timer == 0 and knockback_velocity == Vector2.ZERO)
 
 func turn_towards(global_target : Vector3):
-    var d = global_position.direction_to(global_target)
     set_rotation_from_vec(global_position.direction_to(global_target))
 
 ## This expects a vector pointing in a direction, not a vector of euler rotations

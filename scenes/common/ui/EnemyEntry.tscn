@@ -12,28 +12,53 @@ const MAX_STATUSES = 10
 const status_entry = preload(\"res://scenes/common/ui/StatusEntry.tscn\")
 
 @onready var health_bar : ProgressBar = %HealthBar
-@onready var letter : Label = %Letter
-@onready var enemy_name : Label = %Name
+@onready var letter : String:
+    set(val):
+        %Letter.text = val
+    get:
+        return %Letter.text
+
+@onready var name_label : Label = %Name
 @onready var castbar : ProgressBar = %CastBar
 
 var enemy : Entity
+var cast_time := 0.0
+var cast_duration := 0.0
 
 func _ready():
-    pass
+    visible = false
+    castbar.visible = false
 
-func setup_character(e : Entity, _letter : String):
-    letter.text = _letter
-    enemy_name.text = e.display_name
+func setup(enemy_name : String, enemy_letter : String) -> void:
+    name_label.text = enemy_name
+    letter = enemy_letter
+    visible = true
+
+func clear() -> void:
+    visible = false
+    enemy = null
+
+func setup_enemy(e : Entity, let : String) -> void:
+    setup(e.display_name, let)
     enemy = e
     if enemy.has_signal(\"died\"):
-        enemy.died.connect(on_death)
+        enemy.died.connect(clear, CONNECT_ONE_SHOT)
 
-func on_death():
-    visible = false
+func cast(cast_name : String, duration : float) -> void:
+    castbar.value = 0
+    %CastBar/SpellName.text = cast_name
+    cast_duration = duration
+    cast_time = 0.0
+    castbar.visible = true
 
-func _physics_process(_delta):
-    if not is_instance_valid(enemy):
-        visible = false
+func _physics_process(delta):
+    if castbar.visible:
+        cast_time += delta
+        castbar.value = 100.0 * cast_time / cast_duration
+        if cast_time >= cast_duration:
+            castbar.visible = false
+    #if not is_instance_valid(enemy):
+        #visible = false
 "
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b3v1o"]
@@ -227,7 +252,7 @@ offset_bottom = 5.0
 grow_horizontal = 0
 grow_vertical = 0
 size_flags_horizontal = 4
-text = "Fate Calibration A"
+text = "Fate Calibration β"
 label_settings = SubResource("LabelSettings_6tqnv")
 horizontal_alignment = 2
 vertical_alignment = 1

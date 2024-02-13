@@ -1,28 +1,30 @@
 [gd_resource type="StandardMaterial3D" load_steps=4 format=3 uid="uid://80hwaxqmtp0r"]
 
-[sub_resource type="Gradient" id="Gradient_fgxsh"]
+[sub_resource type="Gradient" id="Gradient_iho2c"]
 offsets = PackedFloat32Array(0, 0.514228, 0.667519, 0.85422)
 colors = PackedColorArray(0, 0, 0, 0, 0.564706, 0.564706, 0.564706, 0.152941, 0.582896, 0.582896, 0.582896, 0.188337, 1, 1, 1, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_1o3w0"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_f8ki4"]
 noise_type = 2
-frequency = 0.0184
+frequency = 0.0075
 fractal_type = 2
 cellular_return_type = 6
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4dq83"]
 in_3d_space = true
 seamless = true
-color_ramp = SubResource("Gradient_fgxsh")
-noise = SubResource("FastNoiseLite_1o3w0")
+color_ramp = SubResource("Gradient_iho2c")
+noise = SubResource("FastNoiseLite_f8ki4")
 
 [resource]
 resource_local_to_scene = true
 transparency = 1
+blend_mode = 1
 shading_mode = 0
 diffuse_mode = 3
 specular_mode = 2
 disable_ambient_light = true
+albedo_color = Color(1, 0.427451, 0.231373, 1)
 albedo_texture = SubResource("NoiseTexture2D_4dq83")
 uv1_triplanar = true
 disable_receive_shadows = true

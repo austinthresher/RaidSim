@@ -1,6 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://b743yenp076i8"]
+[gd_scene load_steps=10 format=3 uid="uid://b743yenp076i8"]
 
 [ext_resource type="Material" uid="uid://bdssubi11blsp" path="res://assets/materials/red_glow.tres" id="1_wqxjr"]
+[ext_resource type="PackedScene" uid="uid://cm3vqq145tpc4" path="res://scenes/tea/animations/DashParticles.tscn" id="2_nlm21"]
 [ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="3_0qvbv"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_c0yo4"]
@@ -336,6 +337,12 @@ material_override = ExtResource("1_wqxjr")
 cast_shadow = 0
 mesh = SubResource("PrismMesh_c0yo4")
 skeleton = NodePath("../../..")
+
+[node name="CPUParticles3D" parent="Scaler/Projectile" instance=ExtResource("2_nlm21")]
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, -0.12644, -0.185314)
+lifetime = 0.5
+speed_scale = 1.0
+local_coords = true
 
 [node name="Tail" type="MeshInstance3D" parent="."]
 transform = Transform3D(-3.25799e-05, 0, -0.25, 0, 0.05, 0, 9, 0, -9.04998e-07, 0, 0.028, -4.524)

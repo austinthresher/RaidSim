@@ -11,6 +11,7 @@ colors = PackedColorArray(0.971164, 0.899205, 0.77647, 1, 0.98, 0.918913, 0.6468
 
 [sub_resource type="TorusMesh" id="TorusMesh_mxc0g"]
 resource_local_to_scene = true
+material = ExtResource("2_nyphb")
 rings = 32
 ring_segments = 16
 
@@ -105,16 +106,11 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 script = ExtResource("1_4gkqv")
 animation_transition_type = 4
 animation_ease_type = 1
-initial_color = Color(1, 0.87451, 0.54902, 0.364706)
-first_color = Color(1, 0.721569, 0.388235, 1)
-second_color = Color(1, 0.384314, 0, 0.784314)
-final_color = Color(0.521569, 0.243137, 0, 0)
 time_gradient = SubResource("Gradient_stfag")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.017, 0, 0, 0, 1, 0, 0, 0, 0.017, 0, 2, 0)
 mesh = SubResource("TorusMesh_mxc0g")
-surface_material_override/0 = ExtResource("2_nyphb")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 deterministic = true

@@ -1,0 +1,102 @@
+[gd_scene load_steps=10 format=3 uid="uid://1qwl5q1qh4w4"]
+
+[ext_resource type="Script" path="res://scripts/components/Velocity3D.gd" id="1_hh0qa"]
+[ext_resource type="PlaneMesh" uid="uid://eoe1m4rratai" path="res://scenes/tea/assets/lc_explosion_smoke_particle.tres" id="2_idp53"]
+[ext_resource type="Script" path="res://scripts/misc/CPUParticlesOneShot.gd" id="3_a6uce"]
+[ext_resource type="PlaneMesh" uid="uid://crk6fpvh5ae3e" path="res://scenes/tea/assets/lc_explosion_fire_particle.tres" id="4_kthxu"]
+
+[sub_resource type="Curve" id="Curve_4bab5"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.315625, 0.846774), 1.42615, 1.42615, 0, 0, Vector2(0.753125, 1), -0.36009, -0.36009, 0, 0, Vector2(1, 0.790323), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_sr87o"]
+offsets = PackedFloat32Array(0, 0.133721, 0.810078, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.932127, 0.932127, 0.932127, 1, 0.223529, 0.223529, 0.223529, 0.976471, 0, 0, 0, 0)
+
+[sub_resource type="Curve" id="Curve_ieffv"]
+max_value = 2.0
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.230425, 0.788226), 1.58381, 1.58381, 0, 0, Vector2(1, 0.979558), 0.149528, 0.149528, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_cnpg1"]
+offsets = PackedFloat32Array(0, 0.0406977, 0.51938, 0.649225, 0.829457, 0.986301)
+colors = PackedColorArray(1, 1, 1, 0, 0.98, 0.854723, 0.4018, 1, 0.783523, 0.783523, 0.783523, 1, 0.796078, 0.54902, 0, 0.741176, 0.564706, 0.223529, 0, 0.533333, 0, 0, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_vxdhq"]
+offsets = PackedFloat32Array(0, 0.51938, 1)
+colors = PackedColorArray(0.964706, 0.384314, 0.160784, 1, 0.995032, 0.713441, 0.511288, 1, 1, 0.819568, 0.359103, 1)
+
+[node name="ExplosionParticles" type="Node3D"]
+
+[node name="Velocity3D" type="Node" parent="."]
+script = ExtResource("1_hh0qa")
+velocity = Vector3(0, 5, -1)
+
+[node name="CPUParticlesDark" type="CPUParticles3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 7.10111, 0)
+cast_shadow = 0
+gi_mode = 0
+amount = 6
+lifetime = 3.0
+speed_scale = 2.0
+explosiveness = 1.0
+lifetime_randomness = 0.8
+local_coords = true
+draw_order = 2
+mesh = ExtResource("2_idp53")
+direction = Vector3(0, 1, 0)
+spread = 40.0
+gravity = Vector3(0, -0.5, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 2.5
+angular_velocity_min = -20.0
+angular_velocity_max = 20.0
+radial_accel_min = -1.0
+radial_accel_max = 1.0
+damping_min = 0.5
+damping_max = 1.0
+angle_max = 360.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_4bab5")
+color = Color(1, 1, 1, 0.768627)
+color_ramp = SubResource("Gradient_sr87o")
+hue_variation_min = -0.11
+hue_variation_max = 0.15
+script = ExtResource("3_a6uce")
+
+[node name="CPUParticlesAdd" type="CPUParticles3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 10.7464, 0)
+cast_shadow = 0
+gi_mode = 0
+amount = 16
+lifetime = 2.0
+speed_scale = 2.0
+explosiveness = 1.0
+lifetime_randomness = 0.9
+local_coords = true
+draw_order = 2
+mesh = ExtResource("4_kthxu")
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 3, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 15.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 3.5
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+linear_accel_max = 1.0
+radial_accel_min = -2.0
+radial_accel_max = 2.0
+damping_min = 1.0
+damping_max = 1.5
+angle_max = 360.0
+scale_amount_min = 5.0
+scale_amount_max = 7.5
+scale_amount_curve = SubResource("Curve_ieffv")
+color_ramp = SubResource("Gradient_cnpg1")
+color_initial_ramp = SubResource("Gradient_vxdhq")
+hue_variation_min = -0.15
+hue_variation_max = 0.15
+script = ExtResource("3_a6uce")

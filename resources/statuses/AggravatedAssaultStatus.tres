@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c0wdfwrkeddx8" path="res://assets/ui/status/aggravated_assault.png" id="1_dwe0a"]
 [ext_resource type="Script" path="res://scripts/resources/Status.gd" id="1_mshfg"]
-[ext_resource type="PackedScene" uid="uid://bav3jom86evwt" path="res://scenes/markers/AggravatedAssault.tscn" id="3_1y7js"]
+[ext_resource type="PackedScene" uid="uid://27nur4oned7h" path="res://scenes/tea/AggravatedAssaultVulns.tscn" id="3_pex45"]
 
 [resource]
 script = ExtResource("1_mshfg")
@@ -11,9 +11,9 @@ icon = ExtResource("1_dwe0a")
 tooltip = "You are convicted with aggravated assault."
 unique_name = &"aggravated_assault"
 multiple_behavior = 0
-duration = 6.0
+duration = 10.5
 hide_duration = true
 hidden = false
 esuna = false
 is_debuff = true
-spawn_on_expiration = ExtResource("3_1y7js")
+spawn_on_expiration = ExtResource("3_pex45")

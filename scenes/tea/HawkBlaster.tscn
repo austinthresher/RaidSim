@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dfuigh0gtpbca" path="res://scenes/gameplay/RoundEffectZone.tscn" id="1_mjx5n"]
 [ext_resource type="Script" path="res://scripts/effects/DieEffect.gd" id="2_a6tfa"]
 [ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="3_i53pg"]
-[ext_resource type="PackedScene" uid="uid://di5poa0dafquu" path="res://scenes/tea/animations/LimitCutExplosion.tscn" id="4_gxqnh"]
+[ext_resource type="PackedScene" uid="uid://di5poa0dafquu" path="res://scenes/tea/animations/LimitCutExplosion.tscn" id="4_nw1o2"]
 [ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="14_kkohk"]
 
 [sub_resource type="Resource" id="Resource_4p3iq"]
@@ -21,7 +21,7 @@ effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Res
 script = ExtResource("3_i53pg")
 delay = 0.2
 
-[node name="LimitCutExplosion" parent="DelayActive" instance=ExtResource("4_gxqnh")]
+[node name="LimitCutExplosion" parent="DelayActive" instance=ExtResource("4_nw1o2")]
 
 [node name="TimedFree2" type="Node" parent="."]
 script = ExtResource("14_kkohk")

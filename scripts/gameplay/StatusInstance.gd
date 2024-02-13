@@ -62,14 +62,14 @@ func removed():
 ## Calls [code]script_object.removed_other()[/code] if the method exists.
 func removed_other():
     if status.spawn_on_other_removal:
-        Scene.instantiate_at(status.spawn_on_other_removal, entity.global_position)
+        entity.add_visual_effect(status.spawn_on_other_removal.instantiate())
     if script_object and script_object.has_method("removed_other"):
         script_object.removed_other(entity, self)
 
 ## Calls [code]script_object.expired()[/code] if the method exists.
 func expired():
     if status.spawn_on_expiration:
-        Scene.instantiate_at(status.spawn_on_expiration, entity.global_position)
+        entity.add_visual_effect(status.spawn_on_expiration.instantiate())
     if script_object and script_object.has_method("expired"):
         script_object.expired(entity, self)
 

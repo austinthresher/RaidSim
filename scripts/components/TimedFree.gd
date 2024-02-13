@@ -12,7 +12,7 @@ var time_left : float:
 
 func _ready():
     await timer.timeout
-    if is_instance_valid(target):
+    if is_instance_valid(target) and target.is_inside_tree():
         target.queue_free()
 
 func _get_configuration_warnings():

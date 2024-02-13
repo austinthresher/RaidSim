@@ -11,16 +11,18 @@ config_version=5
 [application]
 
 config/name="Sim"
-run/main_scene="res://scenes/TEA_LimitCut.tscn"
+run/main_scene="res://scenes/TEA_TimeStop.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
+boot_splash/bg_color=Color(0.141176, 0.141176, 0.141176, 1)
+boot_splash/show_image=false
 config/icon="res://assets/textures/icon.svg"
 
 [autoload]
 
-DebugCameraSpawner="*res://scripts/autoload/DebugCameraSpawner.gd"
+DebugCameraSpawner="res://scripts/autoload/DebugCameraSpawner.gd"
 Config="*res://scripts/autoload/Config.gd"
 Scene="*res://scripts/autoload/Scene.gd"
-Xiv="*res://scripts/autoload/XIV.gd"
+Game="*res://scripts/autoload/XIV.gd"
 Events="*res://scripts/autoload/Events.gd"
 
 [display]
@@ -34,6 +36,7 @@ window/stretch/aspect="expand"
 
 [editor]
 
+naming/scene_name_casing=1
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
 
@@ -142,5 +145,8 @@ debug_slowmo={
 
 [rendering]
 
-renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+shader_compiler/shader_cache/compress=false
+shader_compiler/shader_cache/use_zstd_compression=false
+anti_aliasing/screen_space_roughness_limiter/enabled=false
+environment/defaults/default_clear_color=Color(0.0627451, 0.0627451, 0.0627451, 1)

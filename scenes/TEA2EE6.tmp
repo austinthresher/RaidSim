@@ -1,0 +1,655 @@
+[gd_scene load_steps=63 format=3 uid="uid://ch638csfmu1fp"]
+
+[ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_7r83d"]
+[ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_r8jvv"]
+[ext_resource type="Material" uid="uid://b5lsiyhu8110b" path="res://assets/materials/desaturated_shader.tres" id="3_7eusq"]
+[ext_resource type="Texture2D" uid="uid://5aymqb51kwuj" path="res://assets/textures/tea-ap.png" id="3_jbcbm"]
+[ext_resource type="Script" path="res://scripts/components/Rotate3D.gd" id="4_rxl61"]
+[ext_resource type="PackedScene" uid="uid://d07dibyup7hl1" path="res://scenes/tea/animations/Gear.tscn" id="5_8f4n1"]
+[ext_resource type="Material" uid="uid://dem00ma5inf3p" path="res://scenes/tea/assets/death_wall.tres" id="6_eoeaa"]
+[ext_resource type="PackedScene" uid="uid://bmt28ycby31p8" path="res://scenes/common/waymarks/Waymark1.tscn" id="7_ysgts"]
+[ext_resource type="PackedScene" uid="uid://bufm2p78utsih" path="res://scenes/common/waymarks/Waymark2.tscn" id="8_fhken"]
+[ext_resource type="PackedScene" uid="uid://dcdb8r0l5kse" path="res://scenes/common/waymarks/Waymark3.tscn" id="9_1uibw"]
+[ext_resource type="PackedScene" uid="uid://dc5h1rwd0idcc" path="res://scenes/common/waymarks/Waymark4.tscn" id="10_dfa83"]
+[ext_resource type="PackedScene" uid="uid://bfexexrr3qloa" path="res://scenes/common/waymarks/WaymarkA.tscn" id="11_vne3b"]
+[ext_resource type="PackedScene" uid="uid://f4k07xaatct3" path="res://scenes/common/waymarks/WaymarkD.tscn" id="12_jtx5j"]
+[ext_resource type="PackedScene" uid="uid://cdf2fls1srkuo" path="res://scenes/common/waymarks/WaymarkB.tscn" id="13_rpjjm"]
+[ext_resource type="PackedScene" uid="uid://c2yfwpmymakfb" path="res://scenes/common/waymarks/WaymarkC.tscn" id="14_hryym"]
+[ext_resource type="Script" path="res://scripts/gameplay/Director.gd" id="15_3oind"]
+[ext_resource type="Script" path="res://scripts/timeline/Timeline.gd" id="17_1lun5"]
+[ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/DirectionalLocation.tscn" id="17_kb41s"]
+[ext_resource type="PackedScene" uid="uid://iumfatlntg2e" path="res://scenes/tea/BruteJustice.tscn" id="19_hjsx0"]
+[ext_resource type="Script" path="res://scripts/timeline/TTSpawnAtNode.gd" id="20_20n35"]
+[ext_resource type="Script" path="res://scripts/timeline/TTSequence.gd" id="20_r3i7h"]
+[ext_resource type="PackedScene" uid="uid://lfgvhgjb7a76" path="res://scenes/tea/animations/RoundFlash.tscn" id="21_ktk5x"]
+[ext_resource type="PackedScene" uid="uid://ciynkn8kh4cet" path="res://scenes/tea/AlexPrime.tscn" id="21_rxwue"]
+[ext_resource type="Script" path="res://scripts/timeline/TTRandomChoice.gd" id="22_8e7x8"]
+[ext_resource type="Script" path="res://scripts/timeline/TTDelay.gd" id="23_x5vhr"]
+[ext_resource type="PackedScene" uid="uid://dc6wcgw8hgbw8" path="res://scenes/tea/CruiseChaser.tscn" id="24_7dced"]
+[ext_resource type="PackedScene" uid="uid://6ay5lchj1yhj" path="res://scenes/tea/animations/CCAppearFlash.tscn" id="24_w0p27"]
+[ext_resource type="Script" path="res://scripts/timeline/TTParallel.gd" id="25_2ftnp"]
+[ext_resource type="Script" path="res://scripts/timeline/TTMoveRelative.gd" id="25_oxfcu"]
+[ext_resource type="Script" path="res://scripts/timeline/TTRotate.gd" id="27_eat0b"]
+[ext_resource type="Script" path="res://scripts/timeline/TTPlayAnimation.gd" id="28_p7pav"]
+[ext_resource type="Script" path="res://scripts/timeline/TTAssignStatuses.gd" id="31_vmrc0"]
+[ext_resource type="Resource" uid="uid://cgd0uptwp405u" path="res://resources/statuses/RestrainingOrderStatus.tres" id="32_t7fbu"]
+[ext_resource type="Resource" uid="uid://cubk8gx62cx6a" path="res://resources/statuses/HouseArrestStatus.tres" id="33_jo4pf"]
+[ext_resource type="Resource" uid="uid://cthlvd1tqqpxh" path="res://resources/statuses/AggravatedAssaultStatus.tres" id="34_80yp4"]
+[ext_resource type="Script" path="res://scripts/timeline/TTEnemyCast.gd" id="35_erv8n"]
+[ext_resource type="Script" path="res://scripts/timeline/TTAddToEnemyList.gd" id="36_5r1ja"]
+[ext_resource type="PackedScene" uid="uid://cf3ppq7r2ya5m" path="res://scenes/tea/animations/TimeStopGears.tscn" id="36_g6j3g"]
+[ext_resource type="Resource" uid="uid://r7w5td6bck1k" path="res://resources/statuses/TemporalDisplacementStatus.tres" id="36_w2167"]
+[ext_resource type="Script" path="res://scripts/timeline/TTFreeGroup.gd" id="38_r47u4"]
+[ext_resource type="Script" path="res://scripts/timeline/TTLogMessage.gd" id="40_umyie"]
+[ext_resource type="PackedScene" uid="uid://btekj8314tkye" path="res://scenes/tea/animations/FlareThrowerParticles.tscn" id="42_xl5wh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vcmyr"]
+sky_top_color = Color(0.721569, 0.717647, 0.592157, 1)
+sky_horizon_color = Color(0.47451, 0.419608, 0.34902, 1)
+sky_curve = 0.15529
+ground_bottom_color = Color(0.454902, 0.509804, 0.541176, 1)
+ground_horizon_color = Color(0.466667, 0.419608, 0.372549, 1)
+ground_curve = 0.288398
+
+[sub_resource type="Sky" id="Sky_p0vj2"]
+sky_material = SubResource("ProceduralSkyMaterial_vcmyr")
+
+[sub_resource type="Environment" id="Environment_ij5tv"]
+background_mode = 2
+sky = SubResource("Sky_p0vj2")
+sky_custom_fov = 78.0
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 0.686275, 1)
+reflected_light_source = 2
+tonemap_mode = 3
+adjustment_contrast = 1.09
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2auan"]
+seed = 3
+fractal_type = 2
+fractal_lacunarity = 2.145
+fractal_gain = -0.59
+cellular_jitter = 1.78
+cellular_return_type = 0
+domain_warp_type = 2
+domain_warp_amplitude = 10.0
+domain_warp_frequency = 0.135
+domain_warp_fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eml1s"]
+generate_mipmaps = false
+as_normal_map = true
+bump_strength = 2.0
+noise = SubResource("FastNoiseLite_2auan")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_uusoy"]
+frequency = 0.0144
+fractal_type = 3
+fractal_lacunarity = 2.35
+fractal_gain = 0.96
+cellular_distance_function = 1
+cellular_return_type = 0
+domain_warp_type = 1
+domain_warp_amplitude = 14.17
+domain_warp_frequency = -0.965
+domain_warp_fractal_octaves = 10
+domain_warp_fractal_lacunarity = 6.16
+domain_warp_fractal_gain = 1.045
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lmvmh"]
+normalize = false
+noise = SubResource("FastNoiseLite_uusoy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sw5wj"]
+render_priority = -5
+transparency = 1
+albedo_texture = ExtResource("3_jbcbm")
+metallic = 0.79
+roughness = 0.79
+roughness_texture = SubResource("NoiseTexture2D_lmvmh")
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_eml1s")
+detail_blend_mode = 3
+uv1_scale = Vector3(2, 2, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gmcc7"]
+top_radius = 1.1
+bottom_radius = 1.1
+height = 0.1
+rings = 1
+cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dchfh"]
+albedo_color = Color(0.309804, 0.309804, 0.309804, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_jqxtr"]
+material = SubResource("StandardMaterial3D_dchfh")
+size = Vector3(0.5, 1, 0.1)
+
+[sub_resource type="Gradient" id="Gradient_jgo6q"]
+offsets = PackedFloat32Array(0, 0.996644)
+colors = PackedColorArray(0.683077, 0.683077, 0.683077, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_qk3k8"]
+noise_type = 2
+frequency = 0.0239
+fractal_type = 3
+cellular_return_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1gffp"]
+seamless = true
+color_ramp = SubResource("Gradient_jgo6q")
+noise = SubResource("FastNoiseLite_qk3k8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3u333"]
+albedo_color = Color(0.87451, 0.764706, 0.670588, 1)
+albedo_texture = SubResource("NoiseTexture2D_1gffp")
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.0
+uv1_triplanar = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_2txlt"]
+material = SubResource("StandardMaterial3D_3u333")
+inner_radius = 1.0
+outer_radius = 1.25
+
+[sub_resource type="GDScript" id="GDScript_jtu7f"]
+resource_name = "DeathWall"
+script/source = "extends Area3D
+
+func _on_area_exited(area):
+    var p = area.get_parent()
+    if p is Character:
+        p.die(\"the Wall\")
+"
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g0r1x"]
+radius = 24.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x3pr3"]
+flip_faces = true
+top_radius = 1.001
+bottom_radius = 1.001
+height = 1.0
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="GDScript" id="GDScript_mcey0"]
+resource_name = "RoundDeathWall"
+script/source = "extends MeshInstance3D
+
+func _process(delta):
+	rotation.y += delta * 0.01
+"
+
+[node name="Main" type="Node3D"]
+
+[node name="ScreenFade" parent="." instance=ExtResource("1_7r83d")]
+unique_name_in_owner = true
+
+[node name="HUD" parent="." instance=ExtResource("2_r8jvv")]
+unique_name_in_owner = true
+
+[node name="ScreenTint" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 0
+visible = false
+
+[node name="Container" type="VBoxContainer" parent="ScreenTint"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="ScreenTint/Container"]
+material = ExtResource("3_7eusq")
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Color" type="CanvasModulate" parent="ScreenTint"]
+color = Color(0.996078, 0.956863, 0.886275, 1)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.999657, -0.025528, 0.00579243, 0, 0.22128, 0.97521, -0.026177, -0.974876, 0.221204, 0, 0, 0)
+light_color = Color(0.94902, 0.945098, 0.945098, 1)
+light_energy = 0.35
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ij5tv")
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1.14286, 0, 0, 0, 1, 0, 0, 0, 1.14286, 0, 0, 0)
+gizmo_extents = 2.0
+
+[node name="Arena" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(-24, 0, -3.6239e-06, 0, 1, 0, 3.6239e-06, 0, -24, 0, -0.05, 0)
+material_override = SubResource("StandardMaterial3D_sw5wj")
+mesh = SubResource("CylinderMesh_gmcc7")
+
+[node name="Propeller" type="Node3D" parent="Arena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.38476, 0)
+
+[node name="Rotate3D" type="Node3D" parent="Arena/Propeller"]
+transform = Transform3D(0.0625, 0, 0, 0, 1, 0, 0, 0, 0.0625, 0, 2.65202, 0)
+script = ExtResource("4_rxl61")
+rotation_speed = Vector3(0, 10, 0)
+
+[node name="Blade1" type="MeshInstance3D" parent="Arena/Propeller"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0.4)
+mesh = SubResource("PrismMesh_jqxtr")
+skeleton = NodePath("")
+
+[node name="Blade2" type="MeshInstance3D" parent="Arena/Propeller"]
+transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 0.4, 0, 0)
+mesh = SubResource("PrismMesh_jqxtr")
+skeleton = NodePath("")
+
+[node name="Blade3" type="MeshInstance3D" parent="Arena/Propeller"]
+transform = Transform3D(-1, 8.74228e-08, 3.82137e-15, 0, -4.37114e-08, 1, 8.74228e-08, 1, 4.37114e-08, 0, 0, -0.4)
+mesh = SubResource("PrismMesh_jqxtr")
+skeleton = NodePath("")
+
+[node name="Blade4" type="MeshInstance3D" parent="Arena/Propeller"]
+transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, -0.4, 0, 0)
+mesh = SubResource("PrismMesh_jqxtr")
+skeleton = NodePath("")
+
+[node name="Gear1" parent="Arena" instance=ExtResource("5_8f4n1")]
+transform = Transform3D(0.22, 0, 0, 0, 3, 0, 0, 0, 0.22, 0.372, -0.360112, 0.163)
+
+[node name="Rotate3D" type="Node" parent="Arena/Gear1"]
+script = ExtResource("4_rxl61")
+rotation_speed = Vector3(0, 20, 0)
+
+[node name="Gear2" parent="Arena" instance=ExtResource("5_8f4n1")]
+transform = Transform3D(0.5, 0, 0, 0, 4, 0, 0, 0, 0.5, -0.212592, -1.40194, 0.318353)
+
+[node name="Rotate3D" type="Node" parent="Arena/Gear2"]
+script = ExtResource("4_rxl61")
+rotation_speed = Vector3(0, -20, 0)
+
+[node name="Gear3" parent="Arena" instance=ExtResource("5_8f4n1")]
+transform = Transform3D(0.3, 0, 0, 0, 4, 0, 0, 0, 0.3, 0.661242, -0.563512, -0.66111)
+
+[node name="Rotate3D" type="Node" parent="Arena/Gear3"]
+script = ExtResource("4_rxl61")
+rotation_speed = Vector3(0, 10, 0)
+
+[node name="Gear4" parent="Arena" instance=ExtResource("5_8f4n1")]
+transform = Transform3D(0.5, 0, 0, 0, 4, 0, 0, 0, 0.5, -0.18535, -3.51301, -0.259386)
+
+[node name="Rotate3D" type="Node" parent="Arena/Gear4"]
+script = ExtResource("4_rxl61")
+rotation_speed = Vector3(0, 8, 0)
+
+[node name="OutsideArena" type="MeshInstance3D" parent="Arena"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, -0.112931, 0)
+mesh = SubResource("TorusMesh_2txlt")
+skeleton = NodePath("")
+
+[node name="Director" type="Node" parent="."]
+script = ExtResource("15_3oind")
+
+[node name="DeathWall" type="Area3D" parent="."]
+script = SubResource("GDScript_jtu7f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeathWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_g0r1x")
+
+[node name="DeathWallMesh" type="MeshInstance3D" parent="DeathWall"]
+transform = Transform3D(24, 0, 0, 0, 1, 0, 0, 0, 24, 0, 0.4, 0)
+material_override = ExtResource("6_eoeaa")
+transparency = 0.5
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("CylinderMesh_x3pr3")
+skeleton = NodePath("../../Arena")
+script = SubResource("GDScript_mcey0")
+
+[node name="Waymarks" type="Node3D" parent="."]
+
+[node name="Waymark1" parent="Waymarks" instance=ExtResource("7_ysgts")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+
+[node name="Waymark2" parent="Waymarks" instance=ExtResource("8_fhken")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, 0)
+
+[node name="Waymark3" parent="Waymarks" instance=ExtResource("9_1uibw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
+
+[node name="Waymark4" parent="Waymarks" instance=ExtResource("10_dfa83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 9)
+
+[node name="WaymarkA" parent="Waymarks" instance=ExtResource("11_vne3b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15.5)
+
+[node name="WaymarkB" parent="Waymarks" instance=ExtResource("13_rpjjm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2333, 9.53674e-07, -9.02264)
+
+[node name="WaymarkC" parent="Waymarks" instance=ExtResource("14_hryym")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17)
+
+[node name="WaymarkD" parent="Waymarks" instance=ExtResource("12_jtx5j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 0)
+
+[node name="PointsOfInterest" type="Node3D" parent="."]
+visible = false
+
+[node name="AlexSpawn" parent="PointsOfInterest" instance=ExtResource("17_kb41s")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -14.2554)
+
+[node name="RightSpawn" parent="PointsOfInterest" instance=ExtResource("17_kb41s")]
+transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 8, 0, 0)
+
+[node name="LeftSpawn" parent="PointsOfInterest" instance=ExtResource("17_kb41s")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -8, 0, 0)
+
+[node name="GearSpawn1" parent="PointsOfInterest" groups=["gear_spawn"] instance=ExtResource("17_kb41s")]
+transform = Transform3D(3.53553, 2.5, 2.5, 0, 3.53553, -3.53553, -3.53553, 2.5, 2.5, 12, 8, 12)
+
+[node name="GearSpawn2" parent="PointsOfInterest" groups=["gear_spawn"] instance=ExtResource("17_kb41s")]
+transform = Transform3D(3.53553, -2.5, -2.5, 0, 3.53553, -3.53553, 3.53553, 2.5, 2.5, -12, 8, 12)
+
+[node name="GearSpawn3" parent="PointsOfInterest" groups=["gear_spawn"] instance=ExtResource("17_kb41s")]
+transform = Transform3D(-3.53553, -2.5, -2.5, 0, 3.53553, -3.53553, 3.53553, -2.5, -2.5, -12, 8, -12)
+
+[node name="GearSpawn4" parent="PointsOfInterest" groups=["gear_spawn"] instance=ExtResource("17_kb41s")]
+transform = Transform3D(-3.53553, 2.5, 2.5, 0, 3.53553, -3.53553, -3.53553, -2.5, -2.5, 12, 8, -12)
+
+[node name="Timeline" type="Node" parent="."]
+script = ExtResource("17_1lun5")
+
+[node name="Time Stop" type="Node" parent="Timeline"]
+script = ExtResource("20_r3i7h")
+
+[node name="Delay" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("23_x5vhr")
+duration = 1.5
+
+[node name="AppearFlash Alex" type="Node" parent="Timeline/Time Stop" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("21_ktk5x")
+location = NodePath("../../../PointsOfInterest/AlexSpawn")
+
+[node name="RandomChoice" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("22_8e7x8")
+
+[node name="CC Left BJ Right" type="Node" parent="Timeline/Time Stop/RandomChoice"]
+script = ExtResource("20_r3i7h")
+
+[node name="AppearFlash Left" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("24_w0p27")
+location = NodePath("../../../../../PointsOfInterest/LeftSpawn")
+offset = Vector3(0, 4, 0)
+
+[node name="AppearDelay" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Left BJ Right"]
+script = ExtResource("23_x5vhr")
+duration = 0.1
+
+[node name="CC Left" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("24_7dced")
+group = "cc"
+location = NodePath("../../../../../PointsOfInterest/LeftSpawn")
+
+[node name="BJ Right" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Left BJ Right" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("19_hjsx0")
+group = "bj"
+location = NodePath("../../../../../PointsOfInterest/RightSpawn")
+offset = Vector3(0, 35, 0)
+
+[node name="CC Right BJ Left" type="Node" parent="Timeline/Time Stop/RandomChoice"]
+script = ExtResource("20_r3i7h")
+
+[node name="AppearFlash Right" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("24_w0p27")
+location = NodePath("../../../../../PointsOfInterest/RightSpawn")
+offset = Vector3(0, 4, 0)
+
+[node name="AppearDelay" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Right BJ Left"]
+script = ExtResource("23_x5vhr")
+duration = 0.1
+
+[node name="CC Right" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("24_7dced")
+group = "cc"
+location = NodePath("../../../../../PointsOfInterest/RightSpawn")
+
+[node name="BJ Left" type="Node" parent="Timeline/Time Stop/RandomChoice/CC Right BJ Left" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("19_hjsx0")
+group = "bj"
+location = NodePath("../../../../../PointsOfInterest/LeftSpawn")
+offset = Vector3(0, 35, 0)
+
+[node name="Alex Spawn" type="Node" parent="Timeline/Time Stop" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("21_rxwue")
+group = "alex"
+location = NodePath("../../../PointsOfInterest/AlexSpawn")
+
+[node name="BJAnimation" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("28_p7pav")
+group_to_animate = "bj"
+animation_name = "Idle"
+loop_mode = 1
+
+[node name="BJDelay" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("23_x5vhr")
+duration = 0.4
+
+[node name="EnemyListBJ" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("36_5r1ja")
+enemy_name = "Brute Justice"
+letter = "B"
+
+[node name="EnemyListCC" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("36_5r1ja")
+enemy_name = "Cruise Chaser"
+letter = "C"
+
+[node name="BJSpinEntrance" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("25_2ftnp")
+
+[node name="BJ Gravity" type="Node" parent="Timeline/Time Stop/BJSpinEntrance"]
+script = ExtResource("25_oxfcu")
+group_to_move = "bj"
+relative_destination = Vector3(0, -35, 0)
+transition_type = 3
+ease_type = 1
+duration = 0.4
+
+[node name="BJ Spin" type="Node" parent="Timeline/Time Stop/BJSpinEntrance"]
+script = ExtResource("20_r3i7h")
+
+[node name="TTRotate" type="Node" parent="Timeline/Time Stop/BJSpinEntrance/BJ Spin"]
+script = ExtResource("27_eat0b")
+group_to_rotate = "bj"
+rotate_by = 360.0
+duration = 0.25
+
+[node name="Stop Spinning" type="Node" parent="Timeline/Time Stop/BJSpinEntrance/BJ Spin"]
+script = ExtResource("27_eat0b")
+group_to_rotate = "bj"
+rotate_by = 360.0
+transition_type = 1
+ease_type = 1
+duration = 0.5
+
+[node name="PreStatusDelay" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("23_x5vhr")
+duration = 0.25
+
+[node name="TTAssignStatuses" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("31_vmrc0")
+slot1_group = "dps"
+slot1_status = ExtResource("32_t7fbu")
+slot2_group = "support"
+slot2_status = ExtResource("32_t7fbu")
+slot3_group = "dps"
+slot3_status = ExtResource("33_jo4pf")
+slot4_group = "support"
+slot4_status = ExtResource("33_jo4pf")
+slot5_group = "dps"
+slot5_status = ExtResource("34_80yp4")
+slot6_group = "support"
+slot6_status = ExtResource("34_80yp4")
+
+[node name="PostStatusDelay" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("23_x5vhr")
+duration = 0.25
+
+[node name="EnemyListAlex" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("36_5r1ja")
+enemy_name = "Alexander Prime"
+letter = "A"
+
+[node name="Temporal Stasis Cast" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("35_erv8n")
+letter = "A"
+cast_name = "Temporal Stasis"
+cast_duration = 7.0
+
+[node name="Cast Delay" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("23_x5vhr")
+duration = 8.0
+
+[node name="GearSpawn1" type="Node" parent="Timeline/Time Stop" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("36_g6j3g")
+location = NodePath("../../../PointsOfInterest/GearSpawn1")
+
+[node name="GearSpawn2" type="Node" parent="Timeline/Time Stop" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("36_g6j3g")
+location = NodePath("../../../PointsOfInterest/GearSpawn2")
+
+[node name="GearSpawn3" type="Node" parent="Timeline/Time Stop" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("36_g6j3g")
+location = NodePath("../../../PointsOfInterest/GearSpawn3")
+
+[node name="GearSpawn4" type="Node" parent="Timeline/Time Stop" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("36_g6j3g")
+location = NodePath("../../../PointsOfInterest/GearSpawn4")
+
+[node name="Temporal Displacement" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("31_vmrc0")
+reassign_when_invalid = false
+slot1_group = "players"
+slot1_status = ExtResource("36_w2167")
+slot2_group = "players"
+slot2_status = ExtResource("36_w2167")
+slot3_group = "players"
+slot3_status = ExtResource("36_w2167")
+slot4_group = "players"
+slot4_status = ExtResource("36_w2167")
+slot5_group = "players"
+slot5_status = ExtResource("36_w2167")
+slot6_group = "players"
+slot6_status = ExtResource("36_w2167")
+slot7_group = "players"
+slot7_status = ExtResource("36_w2167")
+slot8_group = "players"
+slot8_status = ExtResource("36_w2167")
+
+[node name="TTParallel2" type="Node" parent="Timeline/Time Stop"]
+script = ExtResource("25_2ftnp")
+
+[node name="BJCC Exit" type="Node" parent="Timeline/Time Stop/TTParallel2"]
+script = ExtResource("20_r3i7h")
+
+[node name="Mechanic Delay" type="Node" parent="Timeline/Time Stop/TTParallel2/BJCC Exit"]
+script = ExtResource("23_x5vhr")
+duration = 9.25
+
+[node name="TTParallel" type="Node" parent="Timeline/Time Stop/TTParallel2/BJCC Exit"]
+script = ExtResource("25_2ftnp")
+
+[node name="CC Exit" type="Node" parent="Timeline/Time Stop/TTParallel2/BJCC Exit/TTParallel"]
+script = ExtResource("25_oxfcu")
+group_to_move = "cc"
+relative_destination = Vector3(0, 35, 0)
+transition_type = 3
+ease_type = 1
+duration = 1.0
+
+[node name="BJ Exit" type="Node" parent="Timeline/Time Stop/TTParallel2/BJCC Exit/TTParallel"]
+script = ExtResource("25_oxfcu")
+group_to_move = "bj"
+relative_destination = Vector3(0, 35, 0)
+transition_type = 3
+ease_type = 1
+duration = 1.0
+
+[node name="TTFreeGroup" type="Node" parent="Timeline/Time Stop/TTParallel2/BJCC Exit"]
+script = ExtResource("38_r47u4")
+group_name = "bj"
+
+[node name="TTFreeGroup2" type="Node" parent="Timeline/Time Stop/TTParallel2/BJCC Exit"]
+script = ExtResource("38_r47u4")
+group_name = "cc"
+
+[node name="TTDelay" type="Node" parent="Timeline/Time Stop/TTParallel2/BJCC Exit"]
+script = ExtResource("23_x5vhr")
+duration = 0.5
+
+[node name="TTLogMessage" type="Node" parent="Timeline/Time Stop/TTParallel2/BJCC Exit"]
+script = ExtResource("40_umyie")
+message = "Time Stop complete!"
+
+[node name="Alex Exit" type="Node" parent="Timeline/Time Stop/TTParallel2"]
+script = ExtResource("20_r3i7h")
+
+[node name="TTDelay" type="Node" parent="Timeline/Time Stop/TTParallel2/Alex Exit"]
+script = ExtResource("23_x5vhr")
+duration = 4.0
+
+[node name="TTSpawnAtNode" type="Node" parent="Timeline/Time Stop/TTParallel2/Alex Exit" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("21_ktk5x")
+location = NodePath("../../../../../PointsOfInterest/AlexSpawn")
+
+[node name="TTFreeGroup" type="Node" parent="Timeline/Time Stop/TTParallel2/Alex Exit"]
+script = ExtResource("38_r47u4")
+group_name = "alex"
+
+[node name="Flarethrower" type="Node" parent="Timeline/Time Stop/TTParallel2"]
+script = ExtResource("20_r3i7h")
+
+[node name="TTDelay" type="Node" parent="Timeline/Time Stop/TTParallel2/Flarethrower"]
+script = ExtResource("23_x5vhr")
+duration = 4.5
+
+[node name="TTPlayAnimation" type="Node" parent="Timeline/Time Stop/TTParallel2/Flarethrower"]
+script = ExtResource("28_p7pav")
+group_to_animate = "bj"
+animation_name = "Dance"
+loop_mode = 1
+custom_blend = 0.5
+
+[node name="TTSpawnAtNode" type="Node" parent="Timeline/Time Stop/TTParallel2/Flarethrower" node_paths=PackedStringArray("location")]
+script = ExtResource("20_20n35")
+scene = ExtResource("42_xl5wh")
+location = NodePath("../../../../../PointsOfInterest/LeftSpawn")
+
+[connection signal="fade_and_restart" from="Director" to="ScreenFade" method="_on_fade_and_restart"]
+[connection signal="area_exited" from="DeathWall" to="DeathWall" method="_on_area_exited"]

@@ -1,8 +1,15 @@
-[gd_scene load_steps=6 format=3 uid="uid://lfgvhgjb7a76"]
+[gd_scene load_steps=8 format=3 uid="uid://lfgvhgjb7a76"]
 
 [ext_resource type="Script" path="res://scripts/components/AnimatedVisual.gd" id="1_bye0j"]
+[ext_resource type="Material" uid="uid://cmu5gb5ipkyld" path="res://assets/materials/flat_unshaded.tres" id="2_1ml1i"]
+
+[sub_resource type="Gradient" id="Gradient_volny"]
+resource_local_to_scene = true
+offsets = PackedFloat32Array(0, 0.184211, 0.431174, 1)
+colors = PackedColorArray(0.996078, 0.996078, 0.952941, 0, 0.996078, 1, 1, 0.992157, 1, 1, 1, 0.870588, 1, 1, 1, 0)
 
 [sub_resource type="SphereMesh" id="SphereMesh_4att2"]
+resource_local_to_scene = true
 radius = 0.1
 height = 0.2
 radial_segments = 8
@@ -47,14 +54,13 @@ _data = {
 
 [node name="RoundFlash" type="Node3D"]
 script = ExtResource("1_bye0j")
-initial_color = Color(0.913725, 0.913725, 0.913725, 1)
-first_color = Color(0.831373, 0.831373, 0.831373, 0.776471)
-second_color = Color(0.784314, 0.784314, 0.784314, 0.466667)
-final_color = Color(0.796078, 0.796078, 0.796078, 0)
+animation_transition_type = 5
+time_gradient = SubResource("Gradient_volny")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, 0, 3, 0)
 mesh = SubResource("SphereMesh_4att2")
+surface_material_override/0 = ExtResource("2_1ml1i")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

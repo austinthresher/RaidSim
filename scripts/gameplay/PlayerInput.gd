@@ -9,7 +9,7 @@ extends Node3D
 @export var spectator_mode : bool = false
 
 const MIN_CAM_DIST = 4
-const MAX_CAM_DIST = 15
+const MAX_CAM_DIST = 17
 @onready var cam_dist : float = camera_arm.spring_length
 
 var old_mouse_pos : Vector2 = Vector2.ZERO
@@ -22,8 +22,6 @@ func recenter_camera():
     var c = get_parent()
     if c is Entity:
         rotation.y = c.move_angle
-    else:
-        print("failed to recenter")
 
 func _unhandled_input(event):
     var lmb = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
@@ -36,7 +34,7 @@ func _unhandled_input(event):
             var angle = -event.relative.x
             var pitch = -event.relative.y
             camera_arm.rotate_x(pitch * sensitivity)
-            camera_arm.rotation.x = clamp(camera_arm.rotation.x, -PI/2 + 0.01, -0.02)
+            camera_arm.rotation.x = clamp(camera_arm.rotation.x, -PI/2 + 0.1, -0.02)
             rotate_y(angle * sensitivity)
     else:
         if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:

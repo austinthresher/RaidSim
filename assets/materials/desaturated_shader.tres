@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://b5lsiyhu8110b"]
+
+[sub_resource type="Shader" id="Shader_fxycx"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.2.1.stable's CanvasItemMaterial.
+
+shader_type canvas_item;
+render_mode blend_mix;
+
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
+
+void fragment() {
+    vec3 c = textureLod(screen_texture, SCREEN_UV, 0.0).rgb;
+    c.rgb = mix(c, vec3((c.r+c.g+c.b)*0.4), 0.66);
+    COLOR.rgb = c;
+}
+
+"
+
+[resource]
+shader = SubResource("Shader_fxycx")

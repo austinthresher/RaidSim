@@ -605,7 +605,7 @@ _data = {
 script = ExtResource("1_tisei")
 animation_transition_type = 5
 animation_ease_type = 3
-free_at_end = false
+duration = 3.0
 
 [node name="Body" type="Node3D" parent="."]
 script = SubResource("GDScript_d8fes")

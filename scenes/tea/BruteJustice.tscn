@@ -1,7 +1,44 @@
-[gd_scene load_steps=5 format=3 uid="uid://iumfatlntg2e"]
+[gd_scene load_steps=6 format=3 uid="uid://iumfatlntg2e"]
 
 [ext_resource type="PackedScene" uid="uid://b33jxlxkdvfc5" path="res://assets/models/tea/brutejustice.gltf" id="1_vuj64"]
 [ext_resource type="Texture2D" uid="uid://dx66k5pgrpdb5" path="res://assets/models/tea/brutejustice_Atlas.png" id="2_jjqml"]
+
+[sub_resource type="GDScript" id="GDScript_kjkso"]
+resource_name = "BJ"
+script/source = "extends Node3D
+
+const flarethrower = preload(\"res://scenes/tea/Flarethrower.tscn\")
+
+@onready var animation = $AnimationPlayer
+
+var targets = []
+
+func _ready():
+    Events.event_signal.connect(_on_event)
+
+func _on_event(ev_name : String, _data : Dictionary):
+    match ev_name:
+        \"timestop_flarethrower\":
+            _timestop_flarethrower()
+
+func _timestop_flarethrower():
+    targets = Game.target_proximity(self)
+    for n in 2:
+        while not targets.is_empty() and not targets.front().alive:
+            targets.pop_front()
+        if targets.is_empty(): return
+        var tw = create_tween()
+        tw.tween_property(self,
+                \"global_transform\",
+                global_transform.looking_at(targets.front().global_position),
+                0.25)
+        await tw.finished
+        animation.play(\"Dance\", 0.25)
+        Scene.instantiate_with_transform(flarethrower, global_transform)
+        await Scene.delay(1.5)
+        animation.play(\"Idle\", 0.25)
+        targets.pop_front()
+"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nu0x7"]
 cull_mode = 1
@@ -23,9 +60,11 @@ disable_ambient_light = true
 albedo_texture = ExtResource("2_jjqml")
 
 [node name="BruteJustice" instance=ExtResource("1_vuj64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.37232)
+script = SubResource("GDScript_kjkso")
 
 [node name="RobotArmature" parent="." index="0"]
-transform = Transform3D(-2, 0, -3.77489e-07, 0, 2.5, 0, 3.01992e-07, 0, -2.5, 0, 0, -0.200883)
+transform = Transform3D(-3, 0, -5.28485e-07, 0, 3.5, 0, 4.52987e-07, 0, -3.5, 0, 0, -0.200883)
 
 [node name="Skeleton3D" parent="RobotArmature" index="0"]
 bones/0/position = Vector3(0, 1.73872, 0.917377)

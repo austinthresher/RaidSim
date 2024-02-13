@@ -1,6 +1,6 @@
 var my_si : StatusInstance
 
-func added(c : Character, si : StatusInstance):
+func added(_c : Character, si : StatusInstance):
     my_si = si
     if si.visual_effect and si.visual_effect is Tether:
         si.visual_effect.status = si.status

@@ -56,7 +56,7 @@ func on_event(ev_name : String, _data : Dictionary):
                     control.wait(2.0)
                 control.immediately()
             elif group_one(cc_counter*2) == group_one(lc_number):
-                if explosion_counter < 9 and lc_number > 4:
+                if explosion_counter < 9:
                     if lc_number < 7:
                         await get_tree().create_timer(1.0).timeout
                         control.wait(0.5)

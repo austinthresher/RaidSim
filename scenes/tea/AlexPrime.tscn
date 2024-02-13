@@ -907,7 +907,7 @@ _data = {
 script = SubResource("GDScript_ddpgm")
 
 [node name="LowerBody" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.5, 0, 0, 0, 1.46974, 0.299771, 0, -0.299771, 1.46974, 0, 0.582964, 2.45757)
+transform = Transform3D(2, 0, 0, 0, 1.95965, 0.399694, 0, -0.399694, 1.95965, 0, 0.582964, 2.45757)
 material_override = SubResource("StandardMaterial3D_muyym")
 mesh = SubResource("CylinderMesh_537tw")
 

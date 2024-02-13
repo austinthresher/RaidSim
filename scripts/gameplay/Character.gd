@@ -25,6 +25,9 @@ const sprint_anim_scale : float = 1.75
 
 var sprinting : bool = false
 
+# only used for Time Stop
+var frozen : bool = false
+
 # TODO: Make a modular ability system instead of hard-coding these
 const SPRINT_RECAST : float = 60.0
 const ARMS_LENGTH_RECAST : float = 120.0
@@ -93,6 +96,17 @@ func _update_cooldowns(delta : float) -> void:
 var tt : float = 0
 
 func update(delta : float) -> void:
+    if frozen:
+        # This keeps us rooted in place
+        knockback_timer = 0.01
+        knockback_velocity = Vector2.ZERO
+        animation.active = false
+        animation.process_mode = Node.PROCESS_MODE_DISABLED
+        return
+    else:
+        animation.active = true
+        animation.process_mode = Node.PROCESS_MODE_INHERIT
+
     _update_cooldowns(delta)
 
     if move_dir == Vector2.ZERO or not sprinting or not alive:

@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://27nur4oned7h"]
+
+[ext_resource type="PackedScene" uid="uid://bav3jom86evwt" path="res://scenes/markers/AggravatedAssault.tscn" id="1_bdehr"]
+
+[sub_resource type="GDScript" id="GDScript_vu11t"]
+resource_name = "AAStatus"
+script/source = "extends Node3D
+
+const magic_vuln = preload(\"res://resources/statuses/LCMagicVulnStatus.tres\")
+const phys_vuln = preload(\"res://resources/statuses/LCPhysVulnStatus.tres\")
+
+func _ready():
+    give_status.call_deferred()
+
+func give_status():
+    var p := get_parent().get_parent() as Entity
+    p.add_status(magic_vuln)
+    p.add_status(phys_vuln)
+"
+
+[node name="AggravatedAssault" type="Node3D"]
+script = SubResource("GDScript_vu11t")
+
+[node name="AggravatedAssault" parent="." instance=ExtResource("1_bdehr")]

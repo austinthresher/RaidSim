@@ -4,7 +4,14 @@
 resource_name = "ScreenFade"
 script/source = "extends CanvasLayer
 
-func _on_fade_and_restart():
+func _ready():
+    Events.event_signal.connect(_on_event)
+
+func _on_event(ev_name : String, _data):
+    if ev_name == \"fade_and_restart\":
+        _fade_and_restart()
+
+func _fade_and_restart():
     await get_tree().create_timer(1.0).timeout
     var tween = get_tree().create_tween()
     tween.tween_property($Color, \"color\", Color.BLACK, 0.25)
@@ -16,8 +23,8 @@ resource_name = "FadeIn"
 script/source = "extends CanvasModulate
 
 func _ready():
-	set(\"color\", Color.BLACK)
-	get_tree().create_tween().tween_property(self, \"color\", Color(0, 0, 0, 0), 0.1)
+    set(\"color\", Color.BLACK)
+    get_tree().create_tween().tween_property(self, \"color\", Color(0, 0, 0, 0), 0.5).set_trans(Tween.TRANS_SINE)
 "
 
 [node name="ScreenFade" type="CanvasLayer"]

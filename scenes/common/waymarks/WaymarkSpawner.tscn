@@ -6,20 +6,20 @@
 
 [node name="WaymarkSpawner" type="Node3D"]
 script = ExtResource("1_xhqyy")
-waymark = 7
 
 [node name="EditorPreviewSquare" type="Sprite3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-visible = false
-modulate = Color(0.601961, 0.282353, 0.9, 1)
-pixel_size = 0.05
+modulate = Color(0.937, 0.37, 0.343, 1)
+pixel_size = 0.075
 axis = 1
 texture = ExtResource("1_yvnen")
 
 [node name="EditorPreviewRound" type="Sprite3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0.1, 0)
-modulate = Color(0.601961, 0.282353, 0.9, 1)
+visible = false
+modulate = Color(0.937, 0.37, 0.343, 1)
+pixel_size = 0.016
 axis = 1
 texture = ExtResource("3_mk51b")

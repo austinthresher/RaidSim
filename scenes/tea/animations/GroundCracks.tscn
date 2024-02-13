@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3 uid="uid://dxfxhgjv0oagi"]
+
+[ext_resource type="Script" path="res://scripts/components/ColorChange.gd" id="1_q56ci"]
+[ext_resource type="Texture2D" uid="uid://suf0otffwbin" path="res://assets/textures/cracks.png" id="2_ao5od"]
+
+[sub_resource type="Gradient" id="Gradient_uit13"]
+offsets = PackedFloat32Array(0, 0.221219, 0.478555, 0.848758, 1)
+colors = PackedColorArray(0, 0, 0, 0.439216, 0.976471, 0.368627, 0, 0.803922, 0.349333, 0.0524, 0, 0.487088, 0.373444, 0.0587368, 0, 0.508939, 0, 0, 0, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4xidx"]
+size = Vector2(18, 18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4dp0g"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("2_ao5od")
+
+[sub_resource type="Gradient" id="Gradient_j7pgx"]
+offsets = PackedFloat32Array(0, 0.0948081, 1)
+colors = PackedColorArray(0, 0, 0, 0.439216, 0.376471, 0.0588235, 0, 0.352941, 0, 0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gcjfy"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("2_ao5od")
+
+[node name="GroundCracks" type="Node3D"]
+
+[node name="Additive" type="Node3D" parent="."]
+script = ExtResource("1_q56ci")
+duration = 2.0
+time_gradient = SubResource("Gradient_uit13")
+blend_mode = 1
+render_priority = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Additive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("PlaneMesh_4xidx")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_4dp0g")
+
+[node name="Mix" type="Node3D" parent="."]
+script = ExtResource("1_q56ci")
+time_gradient = SubResource("Gradient_j7pgx")
+cull_mode = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Mix"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("PlaneMesh_4xidx")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_gcjfy")

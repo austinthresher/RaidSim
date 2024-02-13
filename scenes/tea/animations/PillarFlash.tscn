@@ -70,8 +70,6 @@ _data = {
 
 [node name="PillarFlash" type="Node3D"]
 script = ExtResource("1_i5nbk")
-second_color = Color(0.796078, 0.796078, 0.796078, 1)
-final_color = Color(0.74902, 0.74902, 0.74902, 0)
 blend_mode = 1
 cull_mode = 2
 

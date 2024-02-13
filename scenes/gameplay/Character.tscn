@@ -15,4 +15,4 @@ script = ExtResource("1_qa5a2")
 shape = SubResource("CylinderShape3D_b0667")
 
 [node name="Nameplate" parent="." instance=ExtResource("2_6xatn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.66, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
