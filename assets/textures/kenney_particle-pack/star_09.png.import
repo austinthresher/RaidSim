@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpy2pci1lv16j"
 path.s3tc="res://.godot/imported/star_09.png-798d4cd3169298f5d5a4a99923c748a5.s3tc.ctex"
+path.etc2="res://.godot/imported/star_09.png-798d4cd3169298f5d5a4a99923c748a5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/kenney_particle-pack/star_09.png"
-dest_files=["res://.godot/imported/star_09.png-798d4cd3169298f5d5a4a99923c748a5.s3tc.ctex"]
+dest_files=["res://.godot/imported/star_09.png-798d4cd3169298f5d5a4a99923c748a5.s3tc.ctex", "res://.godot/imported/star_09.png-798d4cd3169298f5d5a4a99923c748a5.etc2.ctex"]
 
 [params]
 

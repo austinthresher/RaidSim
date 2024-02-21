@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbxg2v47h4sol"
 path.s3tc="res://.godot/imported/fire_resist_down.png-649228bba936863f0b1bfe75efda9994.s3tc.ctex"
+path.etc2="res://.godot/imported/fire_resist_down.png-649228bba936863f0b1bfe75efda9994.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/ui/status/fire_resist_down.png"
-dest_files=["res://.godot/imported/fire_resist_down.png-649228bba936863f0b1bfe75efda9994.s3tc.ctex"]
+dest_files=["res://.godot/imported/fire_resist_down.png-649228bba936863f0b1bfe75efda9994.s3tc.ctex", "res://.godot/imported/fire_resist_down.png-649228bba936863f0b1bfe75efda9994.etc2.ctex"]
 
 [params]
 

@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_urlwp"]
 [ext_resource type="PackedScene" uid="uid://drkbpkm5i1eko" path="res://scenes/markers/FarTether.tscn" id="3_0peoy"]
 [ext_resource type="PackedScene" uid="uid://bav3jom86evwt" path="res://scenes/markers/AggravatedAssault.tscn" id="3_8pg2a"]
-[ext_resource type="Script" path="res://scripts/gameplay/statuses/TetherConnector.gd" id="3_ehv2u"]
+[ext_resource type="Script" path="res://scripts/gameplay/statuses/ProximityTether.gd" id="4_puu7v"]
 
 [resource]
 script = ExtResource("2_urlwp")
@@ -20,4 +20,7 @@ esuna = false
 is_debuff = true
 visual_effect = ExtResource("3_0peoy")
 spawn_on_expiration = ExtResource("3_8pg2a")
-status_script = ExtResource("3_ehv2u")
+status_script = ExtResource("4_puu7v")
+metadata/distance = 35.0
+metadata/cause_of_death = "Plaint of Severity"
+metadata/fail_if_near = true

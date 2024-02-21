@@ -1,0 +1,179 @@
+[gd_scene load_steps=21 format=3 uid="uid://cc2xkpj53y8mf"]
+
+[ext_resource type="Script" path="res://scripts/components/Rotate3D.gd" id="2_d8vtr"]
+[ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="2_mao6u"]
+[ext_resource type="Texture2D" uid="uid://cu7lt41wx4saa" path="res://assets/textures/kenney_particle-pack/flame_04.png" id="3_7tav3"]
+[ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://assets/textures/kenney_particle-pack/light_03.png" id="4_1twof"]
+[ext_resource type="PackedScene" uid="uid://lfgvhgjb7a76" path="res://scenes/tea/animations/RoundFlash.tscn" id="5_2mulg"]
+
+[sub_resource type="GDScript" id="GDScript_jdw13"]
+resource_name = "Crystal"
+script/source = "extends Node3D
+
+@onready var y = position.y
+
+var t := 0.0
+
+func _process(dt : float):
+    t += dt
+    position.y = y + sin(t) * 0.2
+"
+
+[sub_resource type="Gradient" id="Gradient_gmnm3"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.495238, 0.51619, 0.544762, 1)
+colors = PackedColorArray(0.888147, 0.987632, 1, 1, 0.713531, 0.551076, 0.744114, 1, 0.987014, 0.965646, 0.99101, 1, 0.952193, 0.813571, 0.90648, 1, 0.585062, 0.585062, 0.585062, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kjqh8"]
+noise_type = 2
+frequency = 0.0284
+fractal_octaves = 3
+fractal_lacunarity = 4.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qhaxk"]
+width = 64
+height = 64
+seamless = true
+color_ramp = SubResource("Gradient_gmnm3")
+noise = SubResource("FastNoiseLite_kjqh8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gitq7"]
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+albedo_texture = SubResource("NoiseTexture2D_qhaxk")
+uv1_scale = Vector3(2, 2, 2)
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_7j62q"]
+material = SubResource("StandardMaterial3D_gitq7")
+radius = 0.3
+height = 0.5
+radial_segments = 6
+rings = 3
+is_hemisphere = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l2lny"]
+render_priority = -1
+transparency = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_7tav3")
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_5g8ra"]
+material = SubResource("StandardMaterial3D_l2lny")
+orientation = 1
+
+[sub_resource type="Gradient" id="Gradient_416qw"]
+offsets = PackedFloat32Array(0, 0.87796, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0.946255, 0, 0, 0, 0.639344)
+
+[sub_resource type="Gradient" id="Gradient_i66c2"]
+offsets = PackedFloat32Array(0, 0.489982, 1)
+colors = PackedColorArray(0.626668, 0.526782, 1, 1, 0.649999, 0.457356, 0.983827, 1, 0.299006, 6.4038e-05, 0.301644, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7rvu"]
+render_priority = -2
+transparency = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_1twof")
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_s820b"]
+material = SubResource("StandardMaterial3D_r7rvu")
+orientation = 1
+
+[sub_resource type="Gradient" id="Gradient_oln06"]
+offsets = PackedFloat32Array(0, 0.861566, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0.946255, 0, 0, 0, 0.639344)
+
+[sub_resource type="Gradient" id="Gradient_lrny2"]
+offsets = PackedFloat32Array(0, 0.491803)
+colors = PackedColorArray(0.626668, 0.526782, 1, 1, 0.32549, 0.576471, 0.988235, 1)
+
+[sub_resource type="Gradient" id="Gradient_2hqwj"]
+resource_local_to_scene = true
+offsets = PackedFloat32Array(0, 0.0558464, 0.614311, 1)
+colors = PackedColorArray(0.996078, 0.996078, 0.952941, 0, 0.996078, 1, 1, 0.992157, 1, 1, 1, 0.870588, 1, 1, 1, 0)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Tween3Scale3D" type="Node3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+script = ExtResource("2_mao6u")
+first_duration = 0.3
+first_transition_type = 1
+second_transition_type = 1
+second_ease_type = 1
+
+[node name="Crystal" type="Node3D" parent="Tween3Scale3D"]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 4.50953, 0)
+script = SubResource("GDScript_jdw13")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tween3Scale3D/Crystal"]
+mesh = SubResource("SphereMesh_7j62q")
+skeleton = NodePath("../../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Tween3Scale3D/Crystal"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("SphereMesh_7j62q")
+skeleton = NodePath("../../..")
+
+[node name="Rotate3D" type="Node" parent="Tween3Scale3D/Crystal"]
+script = ExtResource("2_d8vtr")
+rotation_speed = Vector3(0, 20, 0)
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="Tween3Scale3D"]
+transform = Transform3D(15, 0, 0, 0, 1, 0, 0, 0, 15, 0, 0.01, 0)
+sorting_offset = -0.5
+cast_shadow = 0
+amount = 16
+local_coords = true
+mesh = SubResource("QuadMesh_5g8ra")
+particle_flag_rotate_y = true
+gravity = Vector3(0, 0, 0)
+angular_velocity_min = -5.0
+angular_velocity_max = 5.0
+angle_min = -1.0
+angle_max = 1.0
+scale_amount_min = 0.5
+scale_amount_max = 1.1
+color_ramp = SubResource("Gradient_416qw")
+color_initial_ramp = SubResource("Gradient_i66c2")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="Tween3Scale3D"]
+transform = Transform3D(15, 0, 0, 0, 1, 0, 0, 0, 15, 0, 0, 0)
+sorting_offset = -1.0
+cast_shadow = 0
+amount = 4
+speed_scale = 0.5
+local_coords = true
+mesh = SubResource("QuadMesh_s820b")
+particle_flag_rotate_y = true
+gravity = Vector3(0, 0, 0)
+angular_velocity_min = -20.0
+angular_velocity_max = 20.0
+angle_min = -2.0
+angle_max = 2.0
+color = Color(1, 1, 1, 0.780392)
+color_ramp = SubResource("Gradient_oln06")
+color_initial_ramp = SubResource("Gradient_lrny2")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="RoundFlash" parent="." instance=ExtResource("5_2mulg")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.956296, 0)
+animation_transition_type = 1
+duration = 0.5
+time_gradient = SubResource("Gradient_2hqwj")

@@ -86,5 +86,3 @@ mesh = SubResource("CylinderMesh_kvgqp")
 
 [node name="WaymarkB" parent="." instance=ExtResource("6_b5cgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 14)
-
-[connection signal="fade_and_restart" from="Director" to="ScreenFade" method="_on_fade_and_restart"]

@@ -1,0 +1,107 @@
+[gd_scene load_steps=13 format=3 uid="uid://m7hddjj0vdol"]
+
+[ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="1_csu4p"]
+[ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://assets/textures/kenney_particle-pack/light_03.png" id="2_tv8j1"]
+[ext_resource type="Script" path="res://scripts/misc/CPUParticlesOneShot.gd" id="3_wrjw3"]
+
+[sub_resource type="Gradient" id="Gradient_0w8rg"]
+offsets = PackedFloat32Array(0, 0.77193, 0.805068, 0.896686, 0.966862)
+colors = PackedColorArray(0, 0, 0, 0, 0.172205, 0.261209, 0.147158, 0.261209, 0.529412, 0.8, 0.45098, 1, 0.659262, 1, 0.563372, 1, 0.184465, 0.279805, 0.157634, 0.279805)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_skp73"]
+noise_type = 2
+frequency = 0.0055
+fractal_type = 2
+fractal_octaves = 2
+fractal_lacunarity = 3.0
+cellular_return_type = 6
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j0rne"]
+seamless = true
+color_ramp = SubResource("Gradient_0w8rg")
+noise = SubResource("FastNoiseLite_skp73")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_da8cf"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.180392)
+albedo_texture = SubResource("NoiseTexture2D_j0rne")
+uv1_triplanar = true
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_vochb"]
+material = SubResource("StandardMaterial3D_da8cf")
+radius = 1.0
+is_hemisphere = true
+
+[sub_resource type="Gradient" id="Gradient_wvxp0"]
+offsets = PackedFloat32Array(0, 0.102004, 0.843352, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.0983607, 0.0983607, 0.0983607, 1, 0.713726, 0.713726, 0.713726, 0.960784, 1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jea0b"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+no_depth_test = true
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.4623, 0.67, 0.472685, 1)
+albedo_texture = ExtResource("2_tv8j1")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_tt2nb"]
+material = SubResource("StandardMaterial3D_jea0b")
+
+[sub_resource type="Gradient" id="Gradient_53ody"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[node name="InceptionBubble" type="Node3D"]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
+
+[node name="Tween3Scale3D" type="Node3D" parent="."]
+script = ExtResource("1_csu4p")
+first_target_scale = Vector3(0.1, 0.1, 0.1)
+first_duration = 0.1
+first_transition_type = 2
+second_duration = 0.3
+second_transition_type = 1
+second_ease_type = 1
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="Tween3Scale3D"]
+cast_shadow = 0
+local_coords = true
+mesh = SubResource("SphereMesh_vochb")
+particle_flag_rotate_y = true
+gravity = Vector3(0, 0, 0)
+angular_velocity_min = -0.1
+angular_velocity_max = 0.1
+angle_min = -0.1
+angle_max = 0.1
+scale_amount_min = 0.99
+scale_amount_max = 1.01
+color_ramp = SubResource("Gradient_wvxp0")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+amount = 5
+lifetime = 0.5
+explosiveness = 1.0
+local_coords = true
+mesh = SubResource("QuadMesh_tt2nb")
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("Gradient_53ody")
+script = ExtResource("3_wrjw3")

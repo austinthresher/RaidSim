@@ -1,0 +1,544 @@
+[gd_scene load_steps=61 format=3 uid="uid://6f31v2jd8btv"]
+
+[ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_5m3qf"]
+[ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_eh2wd"]
+[ext_resource type="Material" uid="uid://b5lsiyhu8110b" path="res://assets/materials/desaturated_shader.tres" id="3_hcrg7"]
+[ext_resource type="Texture2D" uid="uid://5aymqb51kwuj" path="res://assets/textures/tea-ap.png" id="4_2wyy6"]
+[ext_resource type="Script" path="res://scripts/components/Rotate3D.gd" id="5_pwmdb"]
+[ext_resource type="PackedScene" uid="uid://d07dibyup7hl1" path="res://scenes/tea/animations/Gear.tscn" id="6_7f7cu"]
+[ext_resource type="Script" path="res://scripts/gameplay/Director.gd" id="7_levxe"]
+[ext_resource type="Script" path="res://scripts/ai/TEA_TimeStop_AI.gd" id="8_27u3i"]
+[ext_resource type="Material" uid="uid://dem00ma5inf3p" path="res://scenes/tea/assets/death_wall.tres" id="9_viy8l"]
+[ext_resource type="PackedScene" uid="uid://bmt28ycby31p8" path="res://scenes/common/waymarks/Waymark1.tscn" id="10_uwy7u"]
+[ext_resource type="PackedScene" uid="uid://bufm2p78utsih" path="res://scenes/common/waymarks/Waymark2.tscn" id="11_wrv4b"]
+[ext_resource type="PackedScene" uid="uid://dcdb8r0l5kse" path="res://scenes/common/waymarks/Waymark3.tscn" id="12_xsx00"]
+[ext_resource type="PackedScene" uid="uid://dc5h1rwd0idcc" path="res://scenes/common/waymarks/Waymark4.tscn" id="13_g52rt"]
+[ext_resource type="PackedScene" uid="uid://bfexexrr3qloa" path="res://scenes/common/waymarks/WaymarkA.tscn" id="14_75ukc"]
+[ext_resource type="PackedScene" uid="uid://cdf2fls1srkuo" path="res://scenes/common/waymarks/WaymarkB.tscn" id="15_hse6s"]
+[ext_resource type="PackedScene" uid="uid://c2yfwpmymakfb" path="res://scenes/common/waymarks/WaymarkC.tscn" id="16_ih480"]
+[ext_resource type="PackedScene" uid="uid://f4k07xaatct3" path="res://scenes/common/waymarks/WaymarkD.tscn" id="17_xsi4t"]
+[ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/DirectionalLocation.tscn" id="18_civug"]
+[ext_resource type="PackedScene" uid="uid://cpvcrhyu0il41" path="res://scenes/gameplay/PointLocation.tscn" id="19_berl8"]
+[ext_resource type="Script" path="res://scripts/timeline/Timeline.gd" id="21_j5y1w"]
+[ext_resource type="Script" path="res://scripts/timeline/TTSequence.gd" id="22_ulwqb"]
+[ext_resource type="Script" path="res://scripts/timeline/TTDelay.gd" id="23_aay3q"]
+[ext_resource type="Script" path="res://scripts/timeline/TTSpawnAtNode.gd" id="24_0ywjb"]
+[ext_resource type="PackedScene" uid="uid://lfgvhgjb7a76" path="res://scenes/tea/animations/RoundFlash.tscn" id="25_uylsf"]
+[ext_resource type="Script" path="res://scripts/timeline/TTRandomChoice.gd" id="26_wdp35"]
+[ext_resource type="PackedScene" uid="uid://6ay5lchj1yhj" path="res://scenes/tea/animations/CCAppearFlash.tscn" id="27_q75b0"]
+[ext_resource type="PackedScene" uid="uid://dc6wcgw8hgbw8" path="res://scenes/tea/CruiseChaser.tscn" id="28_6gt2m"]
+[ext_resource type="PackedScene" uid="uid://iumfatlntg2e" path="res://scenes/tea/BruteJustice.tscn" id="29_hhi5i"]
+[ext_resource type="Script" path="res://scripts/timeline/TTEvent.gd" id="30_0lvot"]
+[ext_resource type="PackedScene" uid="uid://ciynkn8kh4cet" path="res://scenes/tea/AlexPrime.tscn" id="31_raq34"]
+[ext_resource type="Script" path="res://scripts/timeline/TTPlayAnimation.gd" id="32_0iuwk"]
+[ext_resource type="Script" path="res://scripts/timeline/TTAddToEnemyList.gd" id="33_dtaty"]
+[ext_resource type="PackedScene" uid="uid://lr3303jh1xpx" path="res://scenes/tea/InceptionOrb.tscn" id="34_yra6m"]
+[ext_resource type="Resource" uid="uid://dnpkntshdu4xp" path="res://resources/statuses/inception_orbs/OrbTether1Status.tres" id="36_j0gb3"]
+[ext_resource type="Script" path="res://scripts/timeline/TTRotate.gd" id="36_muxc0"]
+[ext_resource type="Script" path="res://scripts/timeline/TTAssignStatuses.gd" id="37_0gjr8"]
+[ext_resource type="Resource" uid="uid://byi0syig8y4as" path="res://resources/statuses/inception_orbs/OrbTether2Status.tres" id="37_rd2nb"]
+[ext_resource type="Resource" uid="uid://c14a3dw4hsxdh" path="res://resources/statuses/inception_orbs/OrbTether3Status.tres" id="38_qdd5v"]
+[ext_resource type="Resource" uid="uid://bibisdnl2su3d" path="res://resources/statuses/inception_orbs/OrbTether4Status.tres" id="39_ovekh"]
+[ext_resource type="Resource" uid="uid://b3kggm3e7tvif" path="res://resources/statuses/JudgementCrystalStatus.tres" id="40_ijc5g"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vcmyr"]
+sky_top_color = Color(0.721569, 0.717647, 0.592157, 1)
+sky_horizon_color = Color(0.47451, 0.419608, 0.34902, 1)
+sky_curve = 0.15529
+ground_bottom_color = Color(0.454902, 0.509804, 0.541176, 1)
+ground_horizon_color = Color(0.466667, 0.419608, 0.372549, 1)
+ground_curve = 0.288398
+
+[sub_resource type="Sky" id="Sky_p0vj2"]
+sky_material = SubResource("ProceduralSkyMaterial_vcmyr")
+
+[sub_resource type="Environment" id="Environment_ij5tv"]
+background_mode = 2
+sky = SubResource("Sky_p0vj2")
+sky_custom_fov = 78.0
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 0.686275, 1)
+reflected_light_source = 2
+tonemap_mode = 3
+adjustment_contrast = 1.09
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2auan"]
+seed = 3
+fractal_type = 2
+fractal_lacunarity = 2.145
+fractal_gain = -0.59
+cellular_jitter = 1.78
+cellular_return_type = 0
+domain_warp_type = 2
+domain_warp_amplitude = 10.0
+domain_warp_frequency = 0.135
+domain_warp_fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eml1s"]
+generate_mipmaps = false
+as_normal_map = true
+bump_strength = 2.0
+noise = SubResource("FastNoiseLite_2auan")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_uusoy"]
+frequency = 0.0144
+fractal_type = 3
+fractal_lacunarity = 2.35
+fractal_gain = 0.96
+cellular_distance_function = 1
+cellular_return_type = 0
+domain_warp_type = 1
+domain_warp_amplitude = 14.17
+domain_warp_frequency = -0.965
+domain_warp_fractal_octaves = 10
+domain_warp_fractal_lacunarity = 6.16
+domain_warp_fractal_gain = 1.045
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lmvmh"]
+normalize = false
+noise = SubResource("FastNoiseLite_uusoy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sw5wj"]
+render_priority = -5
+transparency = 1
+albedo_texture = ExtResource("4_2wyy6")
+metallic = 0.79
+roughness = 0.79
+roughness_texture = SubResource("NoiseTexture2D_lmvmh")
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_eml1s")
+detail_blend_mode = 3
+uv1_scale = Vector3(2, 2, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gmcc7"]
+top_radius = 1.1
+bottom_radius = 1.1
+height = 0.1
+rings = 1
+cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dchfh"]
+albedo_color = Color(0.309804, 0.309804, 0.309804, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_jqxtr"]
+material = SubResource("StandardMaterial3D_dchfh")
+size = Vector3(0.5, 1, 0.1)
+
+[sub_resource type="Gradient" id="Gradient_jgo6q"]
+offsets = PackedFloat32Array(0, 0.996644)
+colors = PackedColorArray(0.683077, 0.683077, 0.683077, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_qk3k8"]
+noise_type = 2
+frequency = 0.0239
+fractal_type = 3
+cellular_return_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1gffp"]
+seamless = true
+color_ramp = SubResource("Gradient_jgo6q")
+noise = SubResource("FastNoiseLite_qk3k8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3u333"]
+albedo_color = Color(0.87451, 0.764706, 0.670588, 1)
+albedo_texture = SubResource("NoiseTexture2D_1gffp")
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.0
+uv1_triplanar = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_2txlt"]
+material = SubResource("StandardMaterial3D_3u333")
+inner_radius = 1.0
+outer_radius = 1.25
+
+[sub_resource type="GDScript" id="GDScript_jtu7f"]
+resource_name = "DeathWall"
+script/source = "extends Area3D
+
+func _on_area_exited(area):
+    var p = area.get_parent()
+    if p is Character:
+        p.die(\"the Wall\")
+"
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g0r1x"]
+radius = 24.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x3pr3"]
+flip_faces = true
+top_radius = 1.001
+bottom_radius = 1.001
+height = 1.0
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="GDScript" id="GDScript_mcey0"]
+resource_name = "RoundDeathWall"
+script/source = "extends MeshInstance3D
+
+func _process(delta):
+	rotation.y += delta * 0.01
+"
+
+[node name="Main" type="Node3D"]
+
+[node name="ScreenFade" parent="." instance=ExtResource("1_5m3qf")]
+unique_name_in_owner = true
+
+[node name="HUD" parent="." instance=ExtResource("2_eh2wd")]
+unique_name_in_owner = true
+
+[node name="ScreenTint" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 0
+visible = false
+
+[node name="Container" type="VBoxContainer" parent="ScreenTint"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="ScreenTint/Container"]
+material = ExtResource("3_hcrg7")
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Color" type="CanvasModulate" parent="ScreenTint"]
+color = Color(0.996078, 0.956863, 0.886275, 1)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.999657, -0.025528, 0.00579243, 0, 0.22128, 0.97521, -0.026177, -0.974876, 0.221204, 0, 0, 0)
+light_color = Color(0.94902, 0.945098, 0.945098, 1)
+light_energy = 0.35
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ij5tv")
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1.14286, 0, 0, 0, 1, 0, 0, 0, 1.14286, 0, 0, 0)
+gizmo_extents = 2.0
+
+[node name="Arena" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(-24, 0, -3.6239e-06, 0, 1, 0, 3.6239e-06, 0, -24, 0, -0.05, 0)
+material_override = SubResource("StandardMaterial3D_sw5wj")
+mesh = SubResource("CylinderMesh_gmcc7")
+
+[node name="Propeller" type="Node3D" parent="Arena"]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, -2.38476, 0)
+
+[node name="Rotate3D" type="Node3D" parent="Arena/Propeller"]
+transform = Transform3D(0.0625, 0, 0, 0, 1, 0, 0, 0, 0.0625, 0, 2.65202, 0)
+script = ExtResource("5_pwmdb")
+rotation_speed = Vector3(0, 20, 0)
+
+[node name="Blade1" type="MeshInstance3D" parent="Arena/Propeller"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0.4)
+mesh = SubResource("PrismMesh_jqxtr")
+skeleton = NodePath("")
+
+[node name="Blade2" type="MeshInstance3D" parent="Arena/Propeller"]
+transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 0.4, 0, 0)
+mesh = SubResource("PrismMesh_jqxtr")
+skeleton = NodePath("")
+
+[node name="Blade3" type="MeshInstance3D" parent="Arena/Propeller"]
+transform = Transform3D(-1, 8.74228e-08, 3.82137e-15, 0, -4.37114e-08, 1, 8.74228e-08, 1, 4.37114e-08, 0, 0, -0.4)
+mesh = SubResource("PrismMesh_jqxtr")
+skeleton = NodePath("")
+
+[node name="Blade4" type="MeshInstance3D" parent="Arena/Propeller"]
+transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, -0.4, 0, 0)
+mesh = SubResource("PrismMesh_jqxtr")
+skeleton = NodePath("")
+
+[node name="Gear1" parent="Arena" instance=ExtResource("6_7f7cu")]
+transform = Transform3D(0.22, 0, 0, 0, 3, 0, 0, 0, 0.22, 0.372, -0.360112, 0.163)
+
+[node name="Rotate3D" type="Node" parent="Arena/Gear1"]
+script = ExtResource("5_pwmdb")
+rotation_speed = Vector3(0, 20, 0)
+
+[node name="Gear2" parent="Arena" instance=ExtResource("6_7f7cu")]
+transform = Transform3D(0.5, 0, 0, 0, 4, 0, 0, 0, 0.5, -0.212592, -1.40194, 0.318353)
+
+[node name="Rotate3D" type="Node" parent="Arena/Gear2"]
+script = ExtResource("5_pwmdb")
+rotation_speed = Vector3(0, -20, 0)
+
+[node name="Gear3" parent="Arena" instance=ExtResource("6_7f7cu")]
+transform = Transform3D(0.3, 0, 0, 0, 4, 0, 0, 0, 0.3, 0.661242, -0.563512, -0.66111)
+
+[node name="Rotate3D" type="Node" parent="Arena/Gear3"]
+script = ExtResource("5_pwmdb")
+rotation_speed = Vector3(0, 10, 0)
+
+[node name="Gear4" parent="Arena" instance=ExtResource("6_7f7cu")]
+transform = Transform3D(0.5, 0, 0, 0, 4, 0, 0, 0, 0.5, -0.18535, -3.51301, -0.259386)
+
+[node name="Rotate3D" type="Node" parent="Arena/Gear4"]
+script = ExtResource("5_pwmdb")
+rotation_speed = Vector3(0, 8, 0)
+
+[node name="OutsideArena" type="MeshInstance3D" parent="Arena"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, -0.112931, 0)
+mesh = SubResource("TorusMesh_2txlt")
+skeleton = NodePath("")
+
+[node name="Director" type="Node" parent="."]
+script = ExtResource("7_levxe")
+bot_ai_script = ExtResource("8_27u3i")
+
+[node name="DeathWall" type="Area3D" parent="."]
+script = SubResource("GDScript_jtu7f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeathWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_g0r1x")
+
+[node name="DeathWallMesh" type="MeshInstance3D" parent="DeathWall"]
+transform = Transform3D(24, 0, 0, 0, 1, 0, 0, 0, 24, 0, 0.4, 0)
+material_override = ExtResource("9_viy8l")
+transparency = 0.5
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("CylinderMesh_x3pr3")
+skeleton = NodePath("../../Arena")
+script = SubResource("GDScript_mcey0")
+
+[node name="Waymarks" type="Node3D" parent="."]
+
+[node name="Waymark1" parent="Waymarks" instance=ExtResource("10_uwy7u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+
+[node name="Waymark2" parent="Waymarks" instance=ExtResource("11_wrv4b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, 0)
+
+[node name="Waymark3" parent="Waymarks" instance=ExtResource("12_xsx00")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
+
+[node name="Waymark4" parent="Waymarks" instance=ExtResource("13_g52rt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 9)
+
+[node name="WaymarkA" parent="Waymarks" instance=ExtResource("14_75ukc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15.5)
+
+[node name="WaymarkB" parent="Waymarks" instance=ExtResource("15_hse6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2333, 9.53674e-07, -9.02264)
+
+[node name="WaymarkC" parent="Waymarks" instance=ExtResource("16_ih480")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17)
+
+[node name="WaymarkD" parent="Waymarks" instance=ExtResource("17_xsi4t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, 0)
+
+[node name="PointsOfInterest" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="AlexSpawnN" parent="PointsOfInterest" instance=ExtResource("18_civug")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -26)
+
+[node name="AlexSpawnS" parent="PointsOfInterest" instance=ExtResource("18_civug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 26)
+
+[node name="CCSpawn" parent="PointsOfInterest" instance=ExtResource("18_civug")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 27, 0, 0)
+
+[node name="BJSpawn" parent="PointsOfInterest" instance=ExtResource("18_civug")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -27, 0, 0)
+
+[node name="OrbSpawns" type="Node3D" parent="PointsOfInterest" groups=["orb_spawn"]]
+
+[node name="OrbSpawn1" parent="PointsOfInterest/OrbSpawns" instance=ExtResource("19_berl8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5901, 0, 7.03083)
+
+[node name="OrbSpawn2" parent="PointsOfInterest/OrbSpawns" instance=ExtResource("19_berl8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.1818, 0, 13.0721)
+
+[node name="OrbSpawn3" parent="PointsOfInterest/OrbSpawns" instance=ExtResource("19_berl8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.59, 0, -7.031)
+
+[node name="OrbSpawn4" parent="PointsOfInterest/OrbSpawns" instance=ExtResource("19_berl8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.8996, 0, -13.3479)
+
+[node name="Timeline" type="Node" parent="."]
+script = ExtResource("21_j5y1w")
+
+[node name="Inception" type="Node" parent="Timeline"]
+script = ExtResource("22_ulwqb")
+
+[node name="EnemyListAlex" type="Node" parent="Timeline/Inception"]
+script = ExtResource("33_dtaty")
+enemy_name = "Alexander Prime"
+letter = "A"
+
+[node name="Delay" type="Node" parent="Timeline/Inception"]
+script = ExtResource("23_aay3q")
+duration = 1.5
+
+[node name="Alex N or S" type="Node" parent="Timeline/Inception"]
+script = ExtResource("26_wdp35")
+
+[node name="Alex North" type="Node" parent="Timeline/Inception/Alex N or S"]
+script = ExtResource("22_ulwqb")
+
+[node name="AppearFlash" type="Node" parent="Timeline/Inception/Alex N or S/Alex North" node_paths=PackedStringArray("location")]
+script = ExtResource("24_0ywjb")
+scene = ExtResource("25_uylsf")
+location = NodePath("../../../../../PointsOfInterest/AlexSpawnN")
+
+[node name="AppearDelay" type="Node" parent="Timeline/Inception/Alex N or S/Alex North"]
+script = ExtResource("23_aay3q")
+duration = 0.1
+
+[node name="Alex Spawn" type="Node" parent="Timeline/Inception/Alex N or S/Alex North" node_paths=PackedStringArray("location")]
+script = ExtResource("24_0ywjb")
+scene = ExtResource("31_raq34")
+group = "cc"
+location = NodePath("../../../../../PointsOfInterest/AlexSpawnN")
+
+[node name="TTEvent" type="Node" parent="Timeline/Inception/Alex N or S/Alex North"]
+script = ExtResource("30_0lvot")
+event_name = "inception_alex_north"
+
+[node name="Alex South" type="Node" parent="Timeline/Inception/Alex N or S"]
+script = ExtResource("22_ulwqb")
+
+[node name="AppearFlash" type="Node" parent="Timeline/Inception/Alex N or S/Alex South" node_paths=PackedStringArray("location")]
+script = ExtResource("24_0ywjb")
+scene = ExtResource("25_uylsf")
+location = NodePath("../../../../../PointsOfInterest/AlexSpawnS")
+
+[node name="AppearDelay" type="Node" parent="Timeline/Inception/Alex N or S/Alex South"]
+script = ExtResource("23_aay3q")
+duration = 0.1
+
+[node name="Alex Spawn" type="Node" parent="Timeline/Inception/Alex N or S/Alex South" node_paths=PackedStringArray("location")]
+script = ExtResource("24_0ywjb")
+scene = ExtResource("31_raq34")
+group = "cc"
+location = NodePath("../../../../../PointsOfInterest/AlexSpawnS")
+
+[node name="TTEvent" type="Node" parent="Timeline/Inception/Alex N or S/Alex South"]
+script = ExtResource("30_0lvot")
+event_name = "inception_alex_south"
+
+[node name="CC BJ" type="Node" parent="Timeline/Inception"]
+script = ExtResource("22_ulwqb")
+
+[node name="AppearFlash CC" type="Node" parent="Timeline/Inception/CC BJ" node_paths=PackedStringArray("location")]
+script = ExtResource("24_0ywjb")
+scene = ExtResource("27_q75b0")
+location = NodePath("../../../../PointsOfInterest/CCSpawn")
+offset = Vector3(0, 4, 0)
+
+[node name="AppearFlash BJ" type="Node" parent="Timeline/Inception/CC BJ" node_paths=PackedStringArray("location")]
+script = ExtResource("24_0ywjb")
+scene = ExtResource("25_uylsf")
+location = NodePath("../../../../PointsOfInterest/BJSpawn")
+offset = Vector3(0, 4, 0)
+
+[node name="AppearDelay" type="Node" parent="Timeline/Inception/CC BJ"]
+script = ExtResource("23_aay3q")
+duration = 0.1
+
+[node name="CC Right" type="Node" parent="Timeline/Inception/CC BJ" node_paths=PackedStringArray("location")]
+script = ExtResource("24_0ywjb")
+scene = ExtResource("28_6gt2m")
+group = "cc"
+location = NodePath("../../../../PointsOfInterest/CCSpawn")
+
+[node name="BJ Left" type="Node" parent="Timeline/Inception/CC BJ" node_paths=PackedStringArray("location")]
+script = ExtResource("24_0ywjb")
+scene = ExtResource("29_hhi5i")
+group = "bj"
+location = NodePath("../../../../PointsOfInterest/BJSpawn")
+
+[node name="TTPlayAnimation" type="Node" parent="Timeline/Inception/CC BJ"]
+script = ExtResource("32_0iuwk")
+group_to_animate = "bj"
+animation_name = "Idle"
+loop_mode = 1
+
+[node name="SpawnDelay" type="Node" parent="Timeline/Inception"]
+script = ExtResource("23_aay3q")
+duration = 0.4
+
+[node name="EnemyListBJ" type="Node" parent="Timeline/Inception"]
+script = ExtResource("33_dtaty")
+enemy_name = "Brute Justice"
+letter = "B"
+
+[node name="EnemyListCC" type="Node" parent="Timeline/Inception"]
+script = ExtResource("33_dtaty")
+enemy_name = "Cruise Chaser"
+letter = "C"
+
+[node name="TTRandomChoice" type="Node" parent="Timeline/Inception"]
+script = ExtResource("26_wdp35")
+
+[node name="Rotate" type="Node" parent="Timeline/Inception/TTRandomChoice"]
+script = ExtResource("36_muxc0")
+group_to_rotate = "orb_spawn"
+rotate_by = 45.0
+
+[node name="NoRotate" type="Node" parent="Timeline/Inception/TTRandomChoice"]
+script = ExtResource("36_muxc0")
+group_to_rotate = "orb_spawn"
+
+[node name="OrbDelay" type="Node" parent="Timeline/Inception"]
+script = ExtResource("23_aay3q")
+duration = 0.5
+
+[node name="OrbSpawn1" type="Node" parent="Timeline/Inception" node_paths=PackedStringArray("location")]
+script = ExtResource("24_0ywjb")
+scene = ExtResource("34_yra6m")
+location = NodePath("../../../PointsOfInterest/OrbSpawns/OrbSpawn1")
+
+[node name="OrbSpawn2" type="Node" parent="Timeline/Inception" node_paths=PackedStringArray("location")]
+script = ExtResource("24_0ywjb")
+scene = ExtResource("34_yra6m")
+location = NodePath("../../../PointsOfInterest/OrbSpawns/OrbSpawn2")
+
+[node name="OrbSpawn3" type="Node" parent="Timeline/Inception" node_paths=PackedStringArray("location")]
+script = ExtResource("24_0ywjb")
+scene = ExtResource("34_yra6m")
+location = NodePath("../../../PointsOfInterest/OrbSpawns/OrbSpawn3")
+
+[node name="OrbSpawn4" type="Node" parent="Timeline/Inception" node_paths=PackedStringArray("location")]
+script = ExtResource("24_0ywjb")
+scene = ExtResource("34_yra6m")
+location = NodePath("../../../PointsOfInterest/OrbSpawns/OrbSpawn4")
+
+[node name="TTAssignStatuses" type="Node" parent="Timeline/Inception"]
+script = ExtResource("37_0gjr8")
+slot1_group = "players"
+slot1_status = ExtResource("36_j0gb3")
+slot2_group = "players"
+slot2_status = ExtResource("37_rd2nb")
+slot3_group = "players"
+slot3_status = ExtResource("38_qdd5v")
+slot4_group = "players"
+slot4_status = ExtResource("39_ovekh")
+slot5_group = "players"
+slot5_status = ExtResource("40_ijc5g")
+slot6_group = "players"
+slot6_status = ExtResource("40_ijc5g")
+slot7_group = "players"
+slot7_status = ExtResource("40_ijc5g")
+slot8_group = "players"
+slot8_status = ExtResource("40_ijc5g")
+
+[connection signal="area_exited" from="DeathWall" to="DeathWall" method="_on_area_exited"]

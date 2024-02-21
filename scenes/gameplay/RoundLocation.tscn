@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://chx0tnciyplgo"]
 
 [ext_resource type="Script" path="res://scripts/gameplay/RoundLocation.gd" id="1_ljjln"]
-[ext_resource type="Script" path="res://scripts/misc/DebugVisibility.gd" id="1_xmw77"]
+[ext_resource type="Script" path="res://scripts/misc/debug/DebugVisibility.gd" id="1_xmw77"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_eahkj"]
 height = 0.05

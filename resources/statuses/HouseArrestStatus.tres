@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://t6skroeilcx" path="res://assets/ui/status/house_arrest.png" id="1_02722"]
 [ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_v1y1h"]
 [ext_resource type="PackedScene" uid="uid://bav3jom86evwt" path="res://scenes/markers/AggravatedAssault.tscn" id="3_mmvaq"]
-[ext_resource type="Script" path="res://scripts/gameplay/statuses/TetherConnector.gd" id="3_whbmn"]
+[ext_resource type="Script" path="res://scripts/gameplay/statuses/ProximityTether.gd" id="4_22oxb"]
 [ext_resource type="PackedScene" uid="uid://cbxj2mq6o42wj" path="res://scenes/markers/NearTether.tscn" id="4_euvue"]
 
 [resource]
@@ -20,4 +20,7 @@ esuna = false
 is_debuff = true
 visual_effect = ExtResource("4_euvue")
 spawn_on_expiration = ExtResource("3_mmvaq")
-status_script = ExtResource("3_whbmn")
+status_script = ExtResource("4_22oxb")
+metadata/distance = 7.0
+metadata/cause_of_death = "Plaint of Severity"
+metadata/fail_if_near = false

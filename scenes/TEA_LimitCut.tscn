@@ -1,8 +1,7 @@
-[gd_scene load_steps=100 format=3 uid="uid://cmqdw1q8psx3j"]
+[gd_scene load_steps=99 format=3 uid="uid://cmqdw1q8psx3j"]
 
 [ext_resource type="Script" path="res://scripts/engine/MaterialPreloader.gd" id="1_mddo6"]
 [ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_uhacp"]
-[ext_resource type="Script" path="res://scripts/misc/DebugFrameByFrame.gd" id="1_uhwhd"]
 [ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_5y2ak"]
 [ext_resource type="Material" uid="uid://cju7bul55jj5s" path="res://scenes/markers/limitcut/blue_limit_dot.tres" id="2_s5114"]
 [ext_resource type="Material" uid="uid://cskuthnhr4ug3" path="res://scenes/markers/limitcut/blue_limit_outline.tres" id="3_h3jxy"]
@@ -262,9 +261,9 @@ script/source = "extends Area3D
 
 
 func _on_area_exited(area):
-	var p = area.get_parent()
-	if p is Character:
-		p.die()
+    var p = area.get_parent()
+    if p is Character:
+        p.die()
 "
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_g0r1x"]
@@ -292,7 +291,7 @@ resource_name = "Rotation"
 script/source = "extends Node3D
 
 func _ready():
-	rotation.y = [0, PI/4, PI/2, -PI/4].pick_random()
+    rotation.y = [0, PI/4, PI/2, -PI/4].pick_random()
 "
 
 [sub_resource type="GDScript" id="GDScript_ymwmw"]
@@ -352,9 +351,6 @@ particle_meshes = Array[Mesh]([ExtResource("11_hyvmg"), ExtResource("13_mmdbu"),
 [node name="ScenePreloader" type="Node" parent="."]
 script = ExtResource("66_2061o")
 scenes = Array[PackedScene]([ExtResource("34_ksebh"), ExtResource("68_gnybe"), ExtResource("69_ea3s0"), ExtResource("67_7tjrt")])
-
-[node name="DebugFrameByFrame" type="Node" parent="."]
-script = ExtResource("1_uhwhd")
 
 [node name="ScreenFade" parent="." instance=ExtResource("1_uhacp")]
 unique_name_in_owner = true

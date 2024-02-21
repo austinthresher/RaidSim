@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://cpvcrhyu0il41"]
 
-[ext_resource type="Script" path="res://scripts/misc/DebugVisibility.gd" id="1_fvgyq"]
+[ext_resource type="Script" path="res://scripts/misc/debug/DebugVisibility.gd" id="1_fvgyq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2ru4o"]
 shading_mode = 0

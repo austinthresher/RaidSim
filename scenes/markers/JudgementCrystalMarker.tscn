@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://dn48atkru4v2j"]
+
+[ext_resource type="PackedScene" uid="uid://codie4d0bi3g1" path="res://scenes/markers/PreyMarker.tscn" id="1_sa753"]
+[ext_resource type="PackedScene" uid="uid://may41mt7ijcd" path="res://scenes/markers/SpreadMarker.tscn" id="2_ejgrm"]
+
+[sub_resource type="GDScript" id="GDScript_vxjaq"]
+resource_name = "JudgementCrystalMarker"
+script/source = "extends Node3D
+
+const crystal = preload(\"res://scenes/tea/JudgementCrystal.tscn\")
+
+func _on_timer_timeout() -> void:
+    Scene.instantiate_at(crystal, global_position)
+    queue_free()
+"
+
+[node name="JudgementCrystalMarker" type="Node3D"]
+script = SubResource("GDScript_vxjaq")
+
+[node name="PreyMarker" parent="." instance=ExtResource("1_sa753")]
+
+[node name="SpreadMarker" parent="." instance=ExtResource("2_ejgrm")]
+transform = Transform3D(12, 0, 0, 0, 1, 0, 0, 0, 12, 0, 0, 0)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.5
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

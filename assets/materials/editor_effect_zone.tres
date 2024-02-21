@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://43n46ia6ks51"]
+
+[sub_resource type="Gradient" id="Gradient_bj624"]
+colors = PackedColorArray(1, 1, 1, 1, 0.321728, 0.321728, 0.321728, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_02xmt"]
+gradient = SubResource("Gradient_bj624")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[resource]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+albedo_color = Color(1, 0.788235, 0.462745, 1)
+albedo_texture = SubResource("GradientTexture2D_02xmt")
+disable_receive_shadows = true
+billboard_keep_scale = true

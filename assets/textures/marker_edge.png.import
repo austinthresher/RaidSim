@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhrkq32wfcmvx"
 path.s3tc="res://.godot/imported/marker_edge.png-811594a6c6b4029e218beba0e2fd5aee.s3tc.ctex"
+path.etc2="res://.godot/imported/marker_edge.png-811594a6c6b4029e218beba0e2fd5aee.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/marker_edge.png"
-dest_files=["res://.godot/imported/marker_edge.png-811594a6c6b4029e218beba0e2fd5aee.s3tc.ctex"]
+dest_files=["res://.godot/imported/marker_edge.png-811594a6c6b4029e218beba0e2fd5aee.s3tc.ctex", "res://.godot/imported/marker_edge.png-811594a6c6b4029e218beba0e2fd5aee.etc2.ctex"]
 
 [params]
 

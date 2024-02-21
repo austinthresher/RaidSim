@@ -15,6 +15,9 @@ var other : Node3D = null
 
 func _ready():
     visible = false
+    setup.call_deferred()
+
+func setup():
     Events.event_signal.connect(_on_event)
     set_process(false)
 
@@ -22,7 +25,7 @@ func _on_event(ev_name : String, data : Dictionary):
     if ev_name != "connect_tether": return
     var other_status_instance : StatusInstance = data["status_instance"]
     if other_status_instance.entity == entity: return
-    if other_status_instance.status != status: return
+    if other_status_instance.status.unique_name != status.unique_name: return
     other = other_status_instance.entity
     visible = true
     set_process(true)

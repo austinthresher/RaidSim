@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://b3kggm3e7tvif"]
+
+[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="1_syxt8"]
+[ext_resource type="PackedScene" uid="uid://dn48atkru4v2j" path="res://scenes/markers/JudgementCrystalMarker.tscn" id="2_rtiwf"]
+
+[resource]
+script = ExtResource("1_syxt8")
+display_name = "Judgement Crystal Target"
+tooltip = ""
+unique_name = &"judgement_crystal"
+multiple_behavior = 0
+duration = 3.0
+hide_duration = true
+hidden = true
+esuna = false
+is_debuff = true
+spawn_on_expiration = ExtResource("2_rtiwf")

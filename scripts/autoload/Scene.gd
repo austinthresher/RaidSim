@@ -43,7 +43,12 @@ func instantiate_at(s : PackedScene, global_position : Vector3) -> Node3D:
 func restart():
     main = null
     Events.reset()
-    get_tree().reload_current_scene()
+    get_tree().reload_current_scene.call_deferred()
+
+func change_to_file(path : String):
+    main = null
+    Events.reset()
+    get_tree().change_scene_to_file.call_deferred(path)
 
 func delay(duration : float):
     await get_tree().create_timer(duration).timeout
@@ -63,3 +68,4 @@ func nodes_in(group_name : StringName) -> Array[Node]:
 
 func first_in(group_name : StringName) -> Node:
     return get_tree().get_first_node_in_group(group_name)
+

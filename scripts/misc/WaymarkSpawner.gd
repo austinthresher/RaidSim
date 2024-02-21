@@ -1,10 +1,7 @@
 @tool
 class_name WaymarkSpawner extends Node3D
 
-static var waymark_red = Color(0.93, 0.30, 0.27).lightened(0.1)
-static var waymark_yellow = Color.GOLD
-static var waymark_blue = Color.DODGER_BLUE.lightened(0.1)
-static var waymark_purple = Color.MEDIUM_PURPLE.lerp(Color.PURPLE, 0.5)
+
 
 const square_waymark = preload("res://scenes/common/waymarks/SquareWaymark.tscn")
 const round_waymark = preload("res://scenes/common/waymarks/RoundWaymark.tscn")
@@ -23,14 +20,14 @@ enum Waymark {
 var color : Color:
     get:
         return [
-            waymark_red,
-            waymark_yellow,
-            waymark_blue,
-            waymark_purple,
-            waymark_red,
-            waymark_yellow,
-            waymark_blue,
-            waymark_purple
+            Colors.waymark_red,
+            Colors.waymark_yellow,
+            Colors.waymark_blue,
+            Colors.waymark_purple,
+            Colors.waymark_red,
+            Colors.waymark_yellow,
+            Colors.waymark_blue,
+            Colors.waymark_purple
         ][waymark]
     set(_val):
         print_debug("color is read-only")

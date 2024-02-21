@@ -1,0 +1,210 @@
+[gd_scene load_steps=16 format=3 uid="uid://lr3303jh1xpx"]
+
+[ext_resource type="Texture2D" uid="uid://b21q6yrq0va0y" path="res://assets/textures/smoke2.png" id="1_2hbl8"]
+[ext_resource type="Texture2D" uid="uid://b0n71arih08n7" path="res://assets/textures/kenney_particle-pack/twirl_03.png" id="2_y1ere"]
+[ext_resource type="Texture2D" uid="uid://da66swo2sj3f0" path="res://assets/textures/kenney_particle-pack/spark_03.png" id="3_qv0wi"]
+[ext_resource type="PackedScene" uid="uid://68u72esfcapi" path="res://scenes/markers/OrbTether.tscn" id="4_epttr"]
+
+[sub_resource type="GDScript" id="GDScript_munjk"]
+resource_name = "InceptionOrb"
+script/source = "extends Node3D
+
+const statuses = [
+    preload(\"res://resources/statuses/inception_orbs/OrbTether1Status.tres\"),
+    preload(\"res://resources/statuses/inception_orbs/OrbTether2Status.tres\"),
+    preload(\"res://resources/statuses/inception_orbs/OrbTether3Status.tres\"),
+    preload(\"res://resources/statuses/inception_orbs/OrbTether4Status.tres\")
+]
+
+static var status_idx := 0
+const speed := 4.5
+var following: Node3D = null
+var safe := false
+
+func _ready() -> void:
+    var tether = %OrbTether
+    tether.status = statuses[status_idx % 4]
+    status_idx += 1
+    await Scene.delay(3.0)
+    if is_instance_valid(tether):
+        following = tether.other
+    else:
+        following = Character.target_living(Scene.nodes_in(\"players\").pick_random())
+    shrink()
+
+func shrink():
+    var tw = create_tween()
+    tw.tween_property(%OrbHeight, \"position:y\", 1.0, 8.0)
+    await Scene.delay(2.0)
+    var initial_scale = %Particles.scale
+    tw = create_tween()
+    tw.tween_property(%Particles, \"scale\", initial_scale * 0.66, 0.25)
+    await tw.finished
+    await Scene.delay(2.0)
+    tw = create_tween()
+    tw.tween_property(%Particles, \"scale\", initial_scale * 0.33, 0.25)
+    await tw.finished
+    safe = true
+
+func _physics_process(delta: float) -> void:
+    if following == null: return
+    var target_position = following.global_position
+    await Scene.delay(1.0)
+    # Blend old position with new one to try and mimic the wierd delay on orbs
+    target_position = target_position.lerp(following.global_position, 0.5)
+    var dir = global_position.direction_to(target_position)
+    global_position += dir * delta * speed
+    %Hitbox.global_position = global_position + dir * speed
+
+func _on_hitbox_area_entered(area: Area3D) -> void:
+    pass # Replace with function body.
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q5kfv"]
+transparency = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_2hbl8")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_jp2op"]
+material = SubResource("StandardMaterial3D_q5kfv")
+
+[sub_resource type="Gradient" id="Gradient_wlq1c"]
+offsets = PackedFloat32Array(0, 0.253012, 0.538153, 0.84739, 1)
+colors = PackedColorArray(0, 0, 0, 0, 5.77569e-07, 0.318731, 0.17327, 1, 0.831373, 0.937255, 0.619608, 1, 0.390525, 0.804438, 0.597314, 1, 1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jcdwi"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.4)
+albedo_texture = ExtResource("2_y1ere")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_3hdoi"]
+material = SubResource("StandardMaterial3D_jcdwi")
+
+[sub_resource type="Gradient" id="Gradient_lc36d"]
+offsets = PackedFloat32Array(0, 0.253012, 0.538153, 0.84739, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1.54018e-06, 0.571402, 0.327598, 1, 0.831373, 0.937255, 0.619608, 1, 0.390525, 0.804438, 0.597314, 1, 1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v5kvd"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_qv0wi")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_2rnaf"]
+material = SubResource("StandardMaterial3D_v5kvd")
+
+[sub_resource type="Gradient" id="Gradient_uixyg"]
+offsets = PackedFloat32Array(0, 0.064257, 0.84739, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.0900284, 0.0900284, 0.0900284, 1, 0.592623, 0.92458, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xl0xh"]
+points = PackedVector3Array(-2.38419e-07, 0.772318, 2.37764, -1.68129, 0.772318, 1.68083, -1.68129, -0.772807, 1.68083, -2.38419e-07, -0.772807, 2.37718, 1.68083, -0.772807, 1.68083, 1.68083, 0.772318, 1.68083, 1.03894, 2.02232, 1.03894, -2.38419e-07, 2.02232, 1.46904, -1.0394, 2.02232, 1.03894, -2.37764, 0.772318, 0, -2.37764, -0.772807, 0, -1.0394, -2.02281, 1.03894, -2.38419e-07, -2.02281, 1.46904, 1.03894, -2.02281, 1.03894, 2.37764, -0.772807, 0, 2.37764, 0.772318, 0, -2.38419e-07, 2.5, 0, 1.46904, 2.02232, 0, -1.4695, 2.02232, 0, -1.68129, 0.772318, -1.68129, -1.0394, 2.02232, -1.0394, -1.68129, -0.772807, -1.68129, -1.0394, -2.02281, -1.0394, -1.4695, -2.02281, 0, -2.38419e-07, -2.5, 0, 1.46904, -2.02281, 0, 1.03894, -2.02281, -1.0394, 1.68083, -0.772807, -1.68129, 1.68083, 0.772318, -1.68129, 1.03894, 2.02232, -1.0394, -2.38419e-07, 2.02232, -1.4695, -2.38419e-07, 0.772318, -2.37764, -2.38419e-07, -0.772807, -2.37764, -2.38419e-07, -2.02281, -1.4695)
+
+[node name="InceptionOrb" type="Node3D"]
+script = SubResource("GDScript_munjk")
+
+[node name="OrbHeight" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="OrbTether" parent="OrbHeight" instance=ExtResource("4_epttr")]
+unique_name_in_owner = true
+
+[node name="Particles" type="Node3D" parent="OrbHeight"]
+unique_name_in_owner = true
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="Inner" type="CPUParticles3D" parent="OrbHeight/Particles"]
+sorting_offset = 1.0
+sorting_use_aabb_center = false
+lifetime_randomness = 0.25
+local_coords = true
+mesh = SubResource("QuadMesh_jp2op")
+gravity = Vector3(0, 0, 0)
+angular_velocity_min = -10.0
+angular_velocity_max = 9.99998
+angle_min = 1.07288e-05
+angle_max = 360.0
+scale_amount_min = 1.5
+scale_amount_max = 2.5
+color_ramp = SubResource("Gradient_wlq1c")
+hue_variation_min = -0.01
+hue_variation_max = 0.00999998
+
+[node name="Outer" type="CPUParticles3D" parent="OrbHeight/Particles"]
+sorting_offset = 1.1
+sorting_use_aabb_center = false
+local_coords = true
+mesh = SubResource("QuadMesh_3hdoi")
+gravity = Vector3(0, 0, 0)
+angular_velocity_min = -10.0
+angular_velocity_max = 9.99998
+angle_min = 1.07288e-05
+angle_max = 360.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_lc36d")
+hue_variation_min = -0.01
+hue_variation_max = 0.00999998
+
+[node name="Sparks" type="CPUParticles3D" parent="OrbHeight/Particles"]
+sorting_offset = 1.2
+sorting_use_aabb_center = false
+amount = 20
+speed_scale = 2.0
+randomness = 0.25
+lifetime_randomness = 0.5
+local_coords = true
+mesh = SubResource("QuadMesh_2rnaf")
+emission_shape = 1
+emission_sphere_radius = 0.5
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 1.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+angle_min = 1.07288e-05
+angle_max = 360.0
+scale_amount_min = 1.5
+scale_amount_max = 2.5
+color_ramp = SubResource("Gradient_uixyg")
+
+[node name="Hitbox" type="Area3D" parent="."]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+shape = SubResource("ConvexPolygonShape3D_xl0xh")
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

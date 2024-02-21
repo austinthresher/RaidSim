@@ -1,0 +1,99 @@
+[gd_scene load_steps=7 format=3 uid="uid://codie4d0bi3g1"]
+
+[ext_resource type="Script" path="res://scripts/components/Rotate3D.gd" id="2_ybiyp"]
+
+[sub_resource type="GDScript" id="GDScript_lulg7"]
+resource_name = "PreyMarker"
+script/source = "extends Node3D
+
+const speed := 2.0
+var up := false
+func _process(dt : float):
+    if up:
+        position.y += 0.5 * dt * speed
+    else:
+        position.y -= dt * speed
+    if position.y < -0.66:
+        up = true
+    if position.y > 0.0:
+        up = false
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cyg6q"]
+blend_mode = 1
+cull_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+albedo_color = Color(0.87451, 0.309804, 0.266667, 1)
+disable_receive_shadows = true
+grow = true
+grow_amount = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gisbn"]
+render_priority = 1
+next_pass = SubResource("StandardMaterial3D_cyg6q")
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.47451, 0.12549, 0.12549, 1)
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_ivnxb"]
+material = SubResource("StandardMaterial3D_gisbn")
+radius = 0.2
+height = 2.5
+radial_segments = 4
+rings = 1
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cjnlh"]
+material = SubResource("StandardMaterial3D_gisbn")
+top_radius = 0.0
+bottom_radius = 0.2
+height = 0.5
+radial_segments = 4
+rings = 0
+
+[node name="PreyMarker" type="Node3D"]
+script = SubResource("GDScript_lulg7")
+
+[node name="HeightOffset" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 3.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HeightOffset"]
+transform = Transform3D(1, 0, 0, 0, -1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 1.28672, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_ivnxb")
+
+[node name="Prong" type="Node3D" parent="HeightOffset"]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="HeightOffset/Prong"]
+transform = Transform3D(-4.37114e-08, -1, 0, -4.37114e-08, 1.91069e-15, -2, 1, -4.37114e-08, -8.74228e-08, 0.3, 0.5, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_cjnlh")
+skeleton = NodePath("../..")
+
+[node name="Prong2" type="Node3D" parent="HeightOffset"]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, 0, 0, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="HeightOffset/Prong2"]
+transform = Transform3D(-4.37114e-08, -1, 0, -4.37114e-08, 1.91069e-15, -2, 1, -4.37114e-08, -8.74228e-08, 0.3, 0.5, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_cjnlh")
+skeleton = NodePath("../..")
+
+[node name="Prong3" type="Node3D" parent="HeightOffset"]
+transform = Transform3D(-0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, -0.5, 0, 0, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="HeightOffset/Prong3"]
+transform = Transform3D(-4.37114e-08, -1, 0, -4.37114e-08, 1.91069e-15, -2, 1, -4.37114e-08, -8.74228e-08, 0.3, 0.5, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_cjnlh")
+skeleton = NodePath("../..")
+
+[node name="Rotate3D" type="Node" parent="HeightOffset"]
+script = ExtResource("2_ybiyp")
+rotation_speed = Vector3(0, 90, 0)

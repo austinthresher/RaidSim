@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bc5he7fcxnuo7"
 path.s3tc="res://.godot/imported/light_02.png-db6ca58406f552f7185ede3d71d772a3.s3tc.ctex"
+path.etc2="res://.godot/imported/light_02.png-db6ca58406f552f7185ede3d71d772a3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/kenney_particle-pack/light_02.png"
-dest_files=["res://.godot/imported/light_02.png-db6ca58406f552f7185ede3d71d772a3.s3tc.ctex"]
+dest_files=["res://.godot/imported/light_02.png-db6ca58406f552f7185ede3d71d772a3.s3tc.ctex", "res://.godot/imported/light_02.png-db6ca58406f552f7185ede3d71d772a3.etc2.ctex"]
 
 [params]
 

@@ -65,6 +65,7 @@ func has_status(unique_name : StringName) -> bool:
 func add_status(status : Status, even_if_dead : bool = false):
     if not alive and not even_if_dead: return
     var si : StatusInstance = StatusInstance.create(status)
+    Events.notify("status_added", {"target":self, "status_name":status.unique_name, "status_instance":si})
     # This doesn't feel like it belongs here, but it needs access to _add_status_instance
     if si.status.multiple_behavior == Status.MultipleBehavior.ADD:
         _add_status_instance(si)

@@ -375,10 +375,10 @@ transform = Transform3D(-3.53553, -2.5, -2.5, 0, 3.53553, -3.53553, 3.53553, -2.
 transform = Transform3D(-3.53553, 2.5, 2.5, 0, 3.53553, -3.53553, -3.53553, -2.5, -2.5, 12, 8, -12)
 
 [node name="CloseTetherNorth" parent="PointsOfInterest" instance=ExtResource("43_i68ub")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.90356, 0, -1.84181)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.01468, 0, -1.84181)
 
 [node name="CloseTetherSouth" parent="PointsOfInterest" instance=ExtResource("43_i68ub")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.83206, 0, 1.8212)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.96609, 0, 1.8212)
 
 [node name="NothingSouth" parent="PointsOfInterest" instance=ExtResource("43_i68ub")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.96264, 0, 2.52856)

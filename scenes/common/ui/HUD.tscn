@@ -117,10 +117,9 @@ func _ready():
         add_item(m[0])
     selected = Scene.selected_mech
 
-
 func _on_item_selected(index):
     Scene.selected_mech = index
-    get_tree().change_scene_to_file(mechs[index][1])
+    Scene.change_to_file(mechs[index][1])
 "
 
 [sub_resource type="GDScript" id="GDScript_vnlen"]

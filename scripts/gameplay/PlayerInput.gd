@@ -2,7 +2,7 @@ extends Node3D
 
 
 @export var sensitivity = 0.0025
-@onready var player : Character = get_parent()
+@onready var player : Node3D = get_parent()
 @onready var camera_arm : SpringArm3D = $CameraArm
 @onready var camera : Camera3D = $CameraArm/Camera3D
 
@@ -66,10 +66,11 @@ func _physics_process(delta):
         y -= 1.0
         player.instant_turn(rotation.y)
     y = clampf(y, -1.0, 1.0)
-    if x or y:
-        player.move(Vector2(x, y), rotation.y)
-    else:
-        player.move(Vector2.ZERO)
+    if player.has_method("move"):
+        if x or y:
+            player.move(Vector2(x, y), rotation.y)
+        else:
+            player.move(Vector2.ZERO)
 
 func use_sprint():
     if not spectator_mode:

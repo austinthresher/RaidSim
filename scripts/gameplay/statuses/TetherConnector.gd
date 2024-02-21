@@ -1,3 +1,4 @@
+
 var my_si : StatusInstance
 
 func added(_c : Character, si : StatusInstance):
@@ -9,7 +10,7 @@ func added(_c : Character, si : StatusInstance):
     call_deferred("_notify")
 
 func _notify():
-    Events.notify("connect_tether", {"status_instance": my_si})
+    Events.notify("connect_tether", {"status_instance": my_si, "status_name": my_si.status.unique_name})
 
 func removed(_c : Character, si : StatusInstance):
     var was_tethered_to = si.tethered_to
@@ -18,7 +19,8 @@ func removed(_c : Character, si : StatusInstance):
         var other = was_tethered_to.entity
         if other is Entity:
             other.remove_status(si.status.unique_name)
-    si.visual_effect.queue_free()
+    if is_instance_valid(si.visual_effect):
+        si.visual_effect.queue_free()
 
 func _event(ev_name : String, data : Dictionary):
     if ev_name == "connect_tether":

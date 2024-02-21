@@ -1,20 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://dqur8oqxp3sxp"]
+[gd_scene load_steps=6 format=3 uid="uid://dqur8oqxp3sxp"]
 
-[ext_resource type="PackedScene" uid="uid://cvo6c8bqrfx6y" path="res://scenes/gameplay/PlayerCharacter.tscn" id="1_oo5ea"]
 [ext_resource type="Texture2D" uid="uid://clwxida7ae8rg" path="res://assets/textures/grid.png" id="2_xi7d1"]
-[ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/DirectionalLocation.tscn" id="3_84fie"]
-
-[sub_resource type="GDScript" id="GDScript_35ykf"]
-resource_name = "Debug"
-script/source = "extends Node3D
-
-@onready var player : Character = %PlayerCharacter
-@onready var loc : DirectionalLocation = %DirectionalLocation
-
-func _physics_process(_delta):
-    var dir = -loc.basis.z
-    print(player.forward.dot(dir))
-"
+[ext_resource type="PackedScene" uid="uid://bl1s1522x438r" path="res://scenes/gameplay/NewPlayer.tscn" id="2_xpm3i"]
+[ext_resource type="PackedScene" uid="uid://chceehblv74i" path="res://scenes/gameplay/PlayerInput.tscn" id="3_rwuak"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y715i"]
 albedo_texture = ExtResource("2_xi7d1")
@@ -25,18 +13,15 @@ material = SubResource("StandardMaterial3D_y715i")
 size = Vector2(50, 50)
 
 [node name="TestScene" type="Node3D"]
-script = SubResource("GDScript_35ykf")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
 shadow_enabled = true
 
-[node name="PlayerCharacter" parent="." instance=ExtResource("1_oo5ea")]
-unique_name_in_owner = true
-
 [node name="Floor" type="MeshInstance3D" parent="."]
 mesh = SubResource("PlaneMesh_lifva")
 
-[node name="DirectionalLocation" parent="." instance=ExtResource("3_84fie")]
-unique_name_in_owner = true
-transform = Transform3D(0.729816, 0, -0.683643, 0, 1, 0, 0.683643, 0, 0.729816, 4.12514, 0, -1.82993)
+[node name="Player" parent="." instance=ExtResource("2_xpm3i")]
+
+[node name="CameraPivot" parent="Player" instance=ExtResource("3_rwuak")]
+spectator_mode = true
