@@ -41,7 +41,7 @@ shadow_size = 2
 [node name="StatusEntry" type="VBoxContainer"]
 tooltip_text = "Sprint
 Movement speed is increased"
-theme_override_constants/separation = -10
+theme_override_constants/separation = -12
 script = SubResource("GDScript_lk3xy")
 
 [node name="Icon" type="TextureRect" parent="."]

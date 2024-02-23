@@ -1,12 +1,12 @@
 [gd_scene load_steps=2 format=3 uid="uid://reu30pemd0ec"]
 
-[ext_resource type="Script" path="res://tool_test.gd" id="1_w3nhd"]
+[ext_resource type="Script" path="res://scripts/gameplay/Hitbox.gd" id="1_w3nhd"]
 
 [node name="Node3D" type="Node3D"]
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="Hitbox2" type="Area3D" parent="."]
 script = ExtResource("1_w3nhd")
-shape = 1
-radius = 1.25
-inner_radius = 0.0
-arc_angle = 102.167
-length = 7.35
-width = 9.6
+radius = 4.2
+editor_preview = 1

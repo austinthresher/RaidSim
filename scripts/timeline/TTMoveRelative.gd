@@ -10,29 +10,29 @@ class_name TTMoveRelative extends TTDurationNode
 var _targets := []
 
 func error_check() -> void:
-	assert_no_children()
+    assert_no_children()
 
 func initialize() -> void:
-	var targets = get_tree().get_nodes_in_group(group_to_move)
-	for target : Node3D in targets:
-		var dest : Vector3
-		var tf := target.global_transform
-		if relative_destination:
-			dest = tf.translated_local(relative_destination).origin
-		else:
-			dest = tf.translated(relative_destination).origin
-		_targets.append([target, tf.origin, dest])
+    var targets = get_tree().get_nodes_in_group(group_to_move)
+    for target : Node3D in targets:
+        var dest : Vector3
+        var tf := target.global_transform
+        if relative_destination:
+            dest = tf.translated_local(relative_destination).origin
+        else:
+            dest = tf.translated(relative_destination).origin
+        _targets.append([target, tf.origin, dest])
 
 func tick(dt : float) -> void:
-	for t in _targets:
-		var node = t[0]
-		var start = t[1]
-		var dest = t[2]
-		node.global_position = Tween.interpolate_value(
-				start, dest-start, progress, 1.0, transition_type, ease_type)
-	advance(dt)
+    for t in _targets:
+        var node = t[0]
+        var start = t[1]
+        var dest = t[2]
+        node.global_position = Tween.interpolate_value(
+                start, dest-start, progress, 1.0, transition_type, ease_type)
+    advance(dt)
 
 func finished() -> void:
-	for t in _targets:
-		t[0].global_position = t[2]
-	_targets.clear()
+    for t in _targets:
+        t[0].global_position = t[2]
+    _targets.clear()

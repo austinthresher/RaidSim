@@ -1,36 +1,12 @@
 [gd_scene load_steps=15 format=3 uid="uid://bb851vprd07rv"]
 
-[ext_resource type="PackedScene" uid="uid://cjopfku8fgst1" path="res://scenes/gameplay/RectEffectZone.tscn" id="1_xegiu"]
-[ext_resource type="Script" path="res://scripts/effects/KnockbackEffect.gd" id="2_spfw3"]
-[ext_resource type="Script" path="res://scripts/effects/DieIfStatusFoundEffect.gd" id="2_ubwti"]
-[ext_resource type="Script" path="res://scripts/effects/GiveStatusEffect.gd" id="3_c2ptd"]
+[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="2_do8uf"]
 [ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/textures/square.png" id="3_gsfvv"]
-[ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://resources/statuses/LCMagicVulnStatus.tres" id="4_wveic"]
-[ext_resource type="Resource" uid="uid://csinsd8tascxu" path="res://resources/statuses/LCPhysVulnStatus.tres" id="5_stu7n"]
-
-[sub_resource type="Resource" id="Resource_8gq1n"]
-script = ExtResource("2_ubwti")
-status_unique_name = &"phys_vuln"
-cause_of_death = "Super Blassty Charge"
-snapshot_delay = 0.4
-
-[sub_resource type="Resource" id="Resource_48ju0"]
-script = ExtResource("2_spfw3")
-type = 1
-strength = 25.0
-duration = 0.75
-can_resist = true
-snapshot_delay = 0.4
-
-[sub_resource type="Resource" id="Resource_wkr8p"]
-script = ExtResource("3_c2ptd")
-status = ExtResource("4_wveic")
-snapshot_delay = 0.2
-
-[sub_resource type="Resource" id="Resource_4yjc3"]
-script = ExtResource("3_c2ptd")
-status = ExtResource("5_stu7n")
-snapshot_delay = 0.2
+[ext_resource type="Script" path="res://scripts/effects/DamageEffect.gd" id="3_rtwg8"]
+[ext_resource type="Script" path="res://scripts/effects/GiveStatusEffect.gd" id="4_injyf"]
+[ext_resource type="Resource" uid="uid://csinsd8tascxu" path="res://resources/statuses/LCPhysVulnStatus.tres" id="5_0y8nq"]
+[ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://resources/statuses/LCMagicVulnStatus.tres" id="6_2sun7"]
+[ext_resource type="Script" path="res://scripts/effects/KnockbackEffect.gd" id="7_78u7w"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l38u6"]
 transparency = 1
@@ -53,16 +29,44 @@ func _process(delta):
 		queue_free()
 "
 
-[node name="LimitDash" type="Node3D"]
+[sub_resource type="Resource" id="Resource_sq61h"]
+script = ExtResource("3_rtwg8")
+damage = 4000
+type = 0
+tags = ""
+source_name = "Super Blassty Charge"
+snapshot_delay = 0.4
 
-[node name="RectEffectZone" parent="." instance=ExtResource("1_xegiu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
-width = 10.0
-length = 50.0
-effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_8gq1n"), SubResource("Resource_48ju0"), SubResource("Resource_wkr8p"), SubResource("Resource_4yjc3")])
+[sub_resource type="Resource" id="Resource_0x3dv"]
+script = ExtResource("4_injyf")
+status = ExtResource("5_0y8nq")
+snapshot_delay = 0.0
+
+[sub_resource type="Resource" id="Resource_fnfx3"]
+script = ExtResource("4_injyf")
+status = ExtResource("6_2sun7")
+snapshot_delay = 0.0
+
+[sub_resource type="Resource" id="Resource_velh7"]
+script = ExtResource("7_78u7w")
+type = 1
+strength = 25.0
+duration = 0.75
+can_resist = true
+snapshot_delay = 0.4
+
+[node name="LimitDash" type="Node3D"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -25)
 visible = false
 mesh = SubResource("PlaneMesh_uygfj")
 script = SubResource("GDScript_37v3n")
+
+[node name="EffectArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+script = ExtResource("2_do8uf")
+effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_sq61h"), SubResource("Resource_0x3dv"), SubResource("Resource_fnfx3"), SubResource("Resource_velh7")])
+shape = 1
+length = 50.0
+width = 10.0

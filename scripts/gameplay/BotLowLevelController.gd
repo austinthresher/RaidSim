@@ -5,12 +5,14 @@ class_name BotLowLevelController extends Node3D
 
 var move_dir : Vector2
 
-const precision : float = 0.25
 const smooth_dist : float = 1.0
 const speed_scale : float = 1.0 / 60.0
 
 var close_enough : float:
     get: return max(speed_scale * bot.get_speed() * 3, bot.velocity.length() * 3)
+
+func moving() -> bool:
+    return move_dir != Vector2.ZERO
 
 func _direct_move(dest : Vector3):
     var dir = -global_transform.looking_at(dest).basis.z
@@ -45,15 +47,15 @@ func behavior_spread(amount : float):
     else:
         move_dir = Vector2.ZERO
 
-func behavior_move_absolute(where : Vector3):
+func behavior_move_absolute(where : Vector3, prec : float=close_enough):
     var dist : float = global_position.distance_to(where)
-    if dist > close_enough:
+    if dist > prec:
         _direct_move(where)
     else:
         move_dir = Vector2.ZERO
 
 func behavior_move_and_face(target : Transform3D):
-    behavior_move_absolute(target.translated_local(Vector3.BACK*0.5).origin)
+    behavior_move_absolute(target.translated_local(Vector3.BACK*0.5).origin, close_enough)
     if move_dir == Vector2.ZERO:
         _face_dir(target)
     # Already facing the right way, just nudge into position
@@ -61,19 +63,19 @@ func behavior_move_and_face(target : Transform3D):
         var dir = -target.basis.z
         move_dir = Vector2(dir.x, dir.z) * 0.1
 
-
-
 func behavior_follow_node(what : Node3D):
     ## TODO: Decide if something else would be a better default here
     if not is_instance_valid(what):
         behavior_idle()
         return
     if what is RoundLocation:
-        behavior_move_absolute(what.slots[bot.thmr_prio].global_position)
+        behavior_move_absolute(what.slots[bot.thmr_prio].global_position, close_enough)
     elif what is DirectionalLocation:
         behavior_move_and_face(what.global_transform)
+    elif what is PointLocation:
+        behavior_move_absolute(what.global_position, what.precision)
     else:
-        behavior_move_absolute(what.global_position)
+        behavior_move_absolute(Util.pos(what), close_enough)
 
 func _physics_process(_delta):
     bot.move(move_dir)

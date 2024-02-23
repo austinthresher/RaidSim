@@ -1,10 +1,11 @@
-[gd_scene load_steps=32 format=3 uid="uid://ru7po2mvcwh6"]
+[gd_scene load_steps=37 format=3 uid="uid://ru7po2mvcwh6"]
 
 [ext_resource type="PackedScene" uid="uid://bokkeve2hoeds" path="res://scenes/common/ui/PartyEntry.tscn" id="1_bldbm"]
 [ext_resource type="FontFile" uid="uid://bq8da32fvhf22" path="res://assets/ui/font/LT Amber Ext Medium.otf" id="1_cen7y"]
 [ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://resources/statuses/LCMagicVulnStatus.tres" id="1_njxms"]
 [ext_resource type="Theme" uid="uid://eak05hckfxcy" path="res://assets/ui/UITheme.tres" id="2_e01ax"]
 [ext_resource type="Texture2D" uid="uid://h7fhghcma24x" path="res://assets/ui/icons/sprint.png" id="3_lj51w"]
+[ext_resource type="Texture2D" uid="uid://cokf1apcrfpdp" path="res://assets/ui/hud/partylist_soft.png" id="4_at5li"]
 [ext_resource type="FontFile" uid="uid://bg852dowj6pst" path="res://assets/ui/font/TGL_0-1451Eng.ttf" id="4_eyohk"]
 [ext_resource type="Texture2D" uid="uid://cqolrd8klp8cv" path="res://assets/ui/icons/armslength.png" id="5_jdy7o"]
 [ext_resource type="StyleBox" uid="uid://65wses6dgs75" path="res://assets/ui/style_ability_pressed.tres" id="5_mv840"]
@@ -17,12 +18,14 @@ resource_name = "HUD"
 script/source = "extends CanvasLayer
 
 const status_popup = preload(\"res://scenes/common/ui/StatusPopup.tscn\")
+const damage_popup = preload(\"res://scenes/common/ui/DamagePopup.tscn\")
 
 @onready var log_lines = %Log.get_children()
 
 # Used to keep multiple statuses added rapidly from overlapping
 const STATUS_OFFSET_HEIGHT = 48
-var _status_offset : float = 0
+const DAMAGE_OFFSET_HEIGHT = 54
+var _status_offset: float = 0.0
 
 func _ready():
     Events.log_signal.connect(log_message)
@@ -39,6 +42,13 @@ func _process(delta):
     _status_offset += 100.0 * delta
     _status_offset = min(0.0, _status_offset)
 
+func on_damage_taken(amount, source):
+    var s = damage_popup.instantiate()
+    s.init(amount, source)
+    s.position.y = _status_offset
+    _status_offset -= DAMAGE_OFFSET_HEIGHT
+    %Popups.add_child(s)
+
 func on_status_added(status : StatusInstance):
     _show_status_popup(status, false)
 
@@ -54,6 +64,14 @@ func _show_status_popup(status : StatusInstance, removed : bool):
     _status_offset -= STATUS_OFFSET_HEIGHT
     %Popups.add_child(s)
 "
+
+[sub_resource type="InputEventKey" id="InputEventKey_jlq21"]
+device = -1
+keycode = 82
+unicode = 114
+
+[sub_resource type="Shortcut" id="Shortcut_5prxs"]
+events = [SubResource("InputEventKey_jlq21")]
 
 [sub_resource type="GDScript" id="GDScript_akmr0"]
 resource_name = "RestartButton"
@@ -139,8 +157,8 @@ script/source = "extends VBoxContainer
 
 
 func _ready():
-    for c in get_children():
-        c.visible = false
+    for i in get_child_count()-2:
+        get_child(i+1).visible = false
 
 var initialized := false
 func _process(_dt : float):
@@ -174,17 +192,25 @@ func setup_party_list():
                 else: r2 = c
     var order = [t1, t2, h1, h2, m1, m2, r1, r2]
     var local_player = get_tree().get_first_node_in_group(\"local_player\")
-    get_child(0).setup_character(local_player, 1)
-    get_child(0).visible = true
+    get_child(1).setup_character(local_player, 1)
+    get_child(1).visible = true
 
-    var idx = 1
+    var idx = 2
     for c in order:
         if c == local_player: continue
         if c != null:
-            get_child(idx).setup_character(c, idx+1)
+            get_child(idx).setup_character(c, idx)
             get_child(idx).visible = true
         idx += 1
 "
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qpeb2"]
+texture = ExtResource("4_at5li")
+texture_margin_top = 60.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k3dmp"]
+texture = ExtResource("4_at5li")
+texture_margin_bottom = 70.0
 
 [sub_resource type="GDScript" id="GDScript_pxbx7"]
 resource_name = "Hotbar"
@@ -365,6 +391,7 @@ tooltip_text = "Restart the current mechanic"
 focus_mode = 0
 theme_override_fonts/font = ExtResource("1_cen7y")
 theme_override_font_sizes/font_size = 24
+shortcut = SubResource("Shortcut_5prxs")
 text = "Restart"
 script = SubResource("GDScript_akmr0")
 
@@ -469,6 +496,12 @@ scale = Vector2(0.75, 0.75)
 theme_override_constants/separation = 0
 script = SubResource("GDScript_opkvu")
 
+[node name="TopPad" type="Panel" parent="PartyList"]
+custom_minimum_size = Vector2(363, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_qpeb2")
+
 [node name="PartyListEntry1" parent="PartyList" instance=ExtResource("1_bldbm")]
 layout_mode = 2
 
@@ -492,6 +525,13 @@ layout_mode = 2
 
 [node name="PartyListEntry8" parent="PartyList" instance=ExtResource("1_bldbm")]
 layout_mode = 2
+
+[node name="BottomPad" type="Panel" parent="PartyList"]
+z_index = -1
+custom_minimum_size = Vector2(363, 24)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_k3dmp")
 
 [node name="HotbarAnchor" type="Control" parent="."]
 layout_mode = 3

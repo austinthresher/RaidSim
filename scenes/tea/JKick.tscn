@@ -1,18 +1,20 @@
 [gd_scene load_steps=5 format=3 uid="uid://cu1vdak0n10cc"]
 
 [ext_resource type="PackedScene" uid="uid://v81q1bngem14" path="res://scenes/tea/animations/Shockwave.tscn" id="1_o7nfn"]
-[ext_resource type="PackedScene" uid="uid://dfuigh0gtpbca" path="res://scenes/gameplay/RoundEffectZone.tscn" id="3_x8ta3"]
+[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="2_mmpy4"]
 [ext_resource type="Script" path="res://scripts/effects/DieEffect.gd" id="4_e63hm"]
 
-[sub_resource type="Resource" id="Resource_8av88"]
+[sub_resource type="Resource" id="Resource_fbnv2"]
 script = ExtResource("4_e63hm")
 cause_of_death = "J-Kick"
+snapshot_delay = 0.2
 
 [node name="JKick" type="Node3D"]
 
 [node name="Shockwave" parent="." instance=ExtResource("1_o7nfn")]
 radius = 16.0
 
-[node name="RoundEffectZone" parent="." instance=ExtResource("3_x8ta3")]
+[node name="EffectArea" type="Area3D" parent="."]
+script = ExtResource("2_mmpy4")
+effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_fbnv2")])
 radius = 50.0
-effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_8av88")])

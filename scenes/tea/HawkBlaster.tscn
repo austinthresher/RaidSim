@@ -1,28 +1,33 @@
 [gd_scene load_steps=7 format=3 uid="uid://5i2qihijgu6i"]
 
-[ext_resource type="PackedScene" uid="uid://dfuigh0gtpbca" path="res://scenes/gameplay/RoundEffectZone.tscn" id="1_mjx5n"]
-[ext_resource type="Script" path="res://scripts/effects/DieEffect.gd" id="2_a6tfa"]
 [ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="3_i53pg"]
+[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="4_mok4b"]
 [ext_resource type="PackedScene" uid="uid://di5poa0dafquu" path="res://scenes/tea/animations/LimitCutExplosion.tscn" id="4_nw1o2"]
+[ext_resource type="Script" path="res://scripts/effects/DamageEffect.gd" id="5_56gkf"]
 [ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="14_kkohk"]
 
-[sub_resource type="Resource" id="Resource_4p3iq"]
-script = ExtResource("2_a6tfa")
-cause_of_death = "Hawk Blaster"
-snapshot_delay = 0.2
+[sub_resource type="Resource" id="Resource_6uuec"]
+script = ExtResource("5_56gkf")
+damage = 30000
+type = 1
+tags = ""
+source_name = "Hawk Blaster"
+snapshot_delay = 0.3
 
 [node name="HawkBlaster" type="Node3D"]
 
-[node name="RoundEffectZone" parent="." instance=ExtResource("1_mjx5n")]
-radius = 11.5
-effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_4p3iq")])
-
 [node name="DelayActive" type="Node3D" parent="."]
 script = ExtResource("3_i53pg")
-delay = 0.2
+delay = 0.4
 
 [node name="LimitCutExplosion" parent="DelayActive" instance=ExtResource("4_nw1o2")]
 
 [node name="TimedFree2" type="Node" parent="."]
 script = ExtResource("14_kkohk")
 duration = 3.0
+
+[node name="EffectArea" type="Area3D" parent="."]
+script = ExtResource("4_mok4b")
+effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_6uuec")])
+radius = 11.5
+editor_preview = 1

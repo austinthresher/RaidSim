@@ -11,7 +11,7 @@ const player_input = preload("res://scenes/gameplay/PlayerInput.tscn")
 @export var solo_instance : bool = false
 @export var bot_ai_script : GDScript = null
 
-@onready var hud = get_tree().root.get_node_or_null("%HUD")
+@onready var hud = get_tree().root.find_child("HUD", true, false)
 @onready var spawn_points  := [
     %PlayerSpawn,
     %PlayerSpawn,
@@ -82,6 +82,7 @@ func spawn_players():
     if hud:
         p.status_added.connect(hud.on_status_added)
         p.status_removed.connect(hud.on_status_removed)
+        p.damage_taken.connect(hud.on_damage_taken)
     add_child(p)
     p.global_position = about(spawn_points[role_idx].global_position)
     p.initialize(names[role_idx], XIV.JOB_MODELS[role_idx], roles[role_idx], groups[role_idx])

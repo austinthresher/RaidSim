@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b0n71arih08n7" path="res://assets/textures/kenney_particle-pack/twirl_03.png" id="2_y1ere"]
 [ext_resource type="Texture2D" uid="uid://da66swo2sj3f0" path="res://assets/textures/kenney_particle-pack/spark_03.png" id="3_qv0wi"]
 [ext_resource type="PackedScene" uid="uid://68u72esfcapi" path="res://scenes/markers/OrbTether.tscn" id="4_epttr"]
+[ext_resource type="Script" path="res://scripts/gameplay/Hitbox.gd" id="5_oq01q"]
 
 [sub_resource type="GDScript" id="GDScript_munjk"]
 resource_name = "InceptionOrb"
@@ -19,27 +20,32 @@ const statuses = [
 const bubble = preload(\"res://scenes/tea/InceptionBubble.tscn\")
 
 static var status_idx := 0
-const speed := 4.0
+const speed := 4.5
 var following: Node3D = null
 var safe := false
 @onready var tether = %OrbTether
 
+var moving := false
 func _ready() -> void:
+    add_to_group(\"orb\")
     tether.status = statuses[status_idx % 4]
     status_idx += 1
-    await Scene.delay(3.0)
+    await Scene.delay(0.1)
     if is_instance_valid(tether):
         following = tether.other
     else:
         following = Character.target_living(Scene.nodes_in(\"players\").pick_random())
+    await Scene.delay(2.9)
+    moving = true
     shrink()
 
 func shrink():
-    if is_instance_valid(tether):
-        tether.visible = false
     var tw = create_tween()
     tw.tween_property(%OrbHeight, \"position:y\", 1.0, 8.0)
-    await Scene.delay(4.0)
+    await Scene.delay(2.0)
+    if is_instance_valid(tether):
+        tether.visible = false
+    await Scene.delay(2.0)
     var initial_scale = %Particles.scale
     tw = create_tween()
     tw.tween_property(%Particles, \"scale\", initial_scale * 0.66, 0.25)
@@ -50,21 +56,27 @@ func shrink():
     await tw.finished
     safe = true
 
+var velocity := Vector3.ZERO
 func _physics_process(delta: float) -> void:
     if following == null: return
+    if not moving: return
+    if not is_instance_valid(following) or not following.alive:
+        following = Character.target_living(following)
+        if not is_instance_valid(following):
+            return
     var target_position = following.global_position
-    await Scene.delay(1.0)
-    # Blend old position with new one to try and mimic the wierd delay on orbs
-    target_position = target_position.lerp(following.global_position, 0.5)
+    await Scene.delay(0.5)
     var dir = global_position.direction_to(target_position)
-    global_position += dir * delta * speed
+    velocity += dir * 0.05
+    if velocity.length() > 1.0: velocity = velocity.normalized()
+    global_position += velocity * delta * speed
     %Hitbox.global_position = global_position + dir * speed * 0.5
 
 var exploding := false
 func _on_hitbox_area_entered(area: Area3D) -> void:
     if not exploding and area.get_parent().is_in_group(\"players\"):
         exploding = true
-        await Scene.delay(1.0)
+        await Scene.delay(0.75)
         Scene.instantiate_at(bubble, global_position)
         queue_free()
 "
@@ -138,9 +150,6 @@ material = SubResource("StandardMaterial3D_v5kvd")
 offsets = PackedFloat32Array(0, 0.064257, 0.84739, 1)
 colors = PackedColorArray(0, 0, 0, 0, 0.0900284, 0.0900284, 0.0900284, 1, 0.592623, 0.92458, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xl0xh"]
-points = PackedVector3Array(-2.38419e-07, 0.772318, 2.37764, -1.68129, 0.772318, 1.68083, -1.68129, -0.772807, 1.68083, -2.38419e-07, -0.772807, 2.37718, 1.68083, -0.772807, 1.68083, 1.68083, 0.772318, 1.68083, 1.03894, 2.02232, 1.03894, -2.38419e-07, 2.02232, 1.46904, -1.0394, 2.02232, 1.03894, -2.37764, 0.772318, 0, -2.37764, -0.772807, 0, -1.0394, -2.02281, 1.03894, -2.38419e-07, -2.02281, 1.46904, 1.03894, -2.02281, 1.03894, 2.37764, -0.772807, 0, 2.37764, 0.772318, 0, -2.38419e-07, 2.5, 0, 1.46904, 2.02232, 0, -1.4695, 2.02232, 0, -1.68129, 0.772318, -1.68129, -1.0394, 2.02232, -1.0394, -1.68129, -0.772807, -1.68129, -1.0394, -2.02281, -1.0394, -1.4695, -2.02281, 0, -2.38419e-07, -2.5, 0, 1.46904, -2.02281, 0, 1.03894, -2.02281, -1.0394, 1.68083, -0.772807, -1.68129, 1.68083, 0.772318, -1.68129, 1.03894, 2.02232, -1.0394, -2.38419e-07, 2.02232, -1.4695, -2.38419e-07, 0.772318, -2.37764, -2.38419e-07, -0.772807, -2.37764, -2.38419e-07, -2.02281, -1.4695)
-
 [node name="InceptionOrb" type="Node3D"]
 script = SubResource("GDScript_munjk")
 
@@ -212,8 +221,8 @@ color_ramp = SubResource("Gradient_uixyg")
 
 [node name="Hitbox" type="Area3D" parent="."]
 unique_name_in_owner = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
-shape = SubResource("ConvexPolygonShape3D_xl0xh")
+script = ExtResource("5_oq01q")
+radius = 3.0
+editor_preview = 1
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

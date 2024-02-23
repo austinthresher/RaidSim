@@ -13,6 +13,8 @@ const JOB_MODELS : Array[PackedScene] = [
     preload("res://scenes/common/jobs/JobBLM.tscn"),
 ]
 
+enum DamageType { PHYS, MAGIC, TRUE }
+
 enum Group { G1, G2 }
 enum Role { TANK, HEALER, MELEE, RANGED, ENEMY }
 const ROLE_GROUPS : Array[Array] = [

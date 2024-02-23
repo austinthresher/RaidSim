@@ -1,5 +1,7 @@
 class_name Entity extends Node3D
 
+signal hp_changed(old, new)
+signal damage_taken(amt, source)
 signal died()
 signal entity_setup(entity_name : String, style : Nameplate.Style)
 signal status_added(status : StatusInstance)
@@ -32,6 +34,9 @@ var velocity : Vector2 = Vector2.ZERO
 var alive = true
 var display_name : String = "Entity"
 
+var hp : int = 10000
+var max_hp : int = 10000
+
 var knockback_velocity : Vector2 = Vector2.ZERO
 var knockback_timer : float = 0.0
 var knockback_resist : bool = false
@@ -51,6 +56,21 @@ func _ready():
     visual_effects.name = "VisualEffects"
     add_child(visual_effects)
 
+func take_damage(potency: float, source: String = ""):
+    var damage = int(potency * randf_range(0.95, 1.05))
+    damage_taken.emit(damage, source)
+    var old_hp = hp
+    hp -= damage
+    if hp < 0: hp = 0
+    hp_changed.emit(old_hp, hp)
+    if hp <= 0: die(source)
+
+func heal(potency: float):
+    var healing = int(potency * randf_range(0.95, 1.05))
+    var old_hp = hp
+    hp += healing
+    if hp > max_hp: hp = max_hp
+    hp_changed.emit(old_hp, hp)
 
 func find_status(unique_name : StringName):
     for s in statuses:
@@ -159,6 +179,7 @@ func move(dir : Vector2, angle : float = 0):
 
 func die(cause : String = ""):
     if alive:
+        hp = 0
         alive = false
         died.emit()
         Events.notify("death", {"who": self})

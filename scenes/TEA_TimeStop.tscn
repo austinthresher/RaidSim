@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://c2yfwpmymakfb" path="res://scenes/common/waymarks/WaymarkC.tscn" id="14_hryym"]
 [ext_resource type="Script" path="res://scripts/gameplay/Director.gd" id="15_3oind"]
 [ext_resource type="Script" path="res://scripts/timeline/Timeline.gd" id="17_1lun5"]
-[ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/DirectionalLocation.tscn" id="17_kb41s"]
+[ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/locations/DirectionalLocation.tscn" id="17_kb41s"]
 [ext_resource type="PackedScene" uid="uid://iumfatlntg2e" path="res://scenes/tea/BruteJustice.tscn" id="19_hjsx0"]
 [ext_resource type="Script" path="res://scripts/timeline/TTSpawnAtNode.gd" id="20_20n35"]
 [ext_resource type="Script" path="res://scripts/timeline/TTSequence.gd" id="20_r3i7h"]
@@ -43,8 +43,8 @@
 [ext_resource type="Script" path="res://scripts/timeline/TTFreeGroup.gd" id="38_r47u4"]
 [ext_resource type="Script" path="res://scripts/timeline/TTLogMessage.gd" id="40_umyie"]
 [ext_resource type="Script" path="res://scripts/timeline/TTEvent.gd" id="42_1d5ng"]
-[ext_resource type="PackedScene" uid="uid://bncudy0q7pmfh" path="res://scenes/gameplay/SlotLocation.tscn" id="43_i68ub"]
-[ext_resource type="PackedScene" uid="uid://chx0tnciyplgo" path="res://scenes/gameplay/RoundLocation.tscn" id="44_vqrxo"]
+[ext_resource type="PackedScene" uid="uid://bncudy0q7pmfh" path="res://scenes/gameplay/locations/SlotLocation.tscn" id="43_i68ub"]
+[ext_resource type="PackedScene" uid="uid://chx0tnciyplgo" path="res://scenes/gameplay/locations/RoundLocation.tscn" id="44_vqrxo"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vcmyr"]
 sky_top_color = Color(0.721569, 0.717647, 0.592157, 1)

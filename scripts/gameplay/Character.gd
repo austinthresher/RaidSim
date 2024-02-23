@@ -46,6 +46,7 @@ var leg_pivot : int
 var body_pivot : int
 
 
+
 var thmr_prio : int:
     get:
         return XIV.THMR_PRIO[role][group]
@@ -63,6 +64,8 @@ func initialize(ch_name : String, job_model : PackedScene, ch_role : XIV.Role, c
     height = 0.75
     self.entity_setup.emit(display_name, role_to_nameplate[ch_role])
     var m = job_model.instantiate()
+    max_hp = 15000 if role == XIV.Role.TANK else 10000
+    hp = max_hp
     model = m.find_child("Body")
     animation = m.find_child("AnimationTree")
     skeleton = m.find_child("Skeleton3D", true, false)
@@ -92,10 +95,13 @@ func _update_cooldowns(delta : float) -> void:
     if arms_length_cooldown > 0.0: arms_length_cooldown -= delta
     else: arms_length_cooldown = 0.0
 
+func take_damage(potency: float, source: String = ""):
+    if role == XIV.Role.TANK:
+        potency *= 0.8
+    super(potency, source)
 
-var tt : float = 0
-
-func update(delta : float) -> void:
+var regen_timer := 0.0
+func update(delta: float) -> void:
     if frozen:
         # This keeps us rooted in place
         knockback_timer = 0.01
@@ -106,6 +112,14 @@ func update(delta : float) -> void:
     else:
         animation.active = true
         animation.process_mode = Node.PROCESS_MODE_INHERIT
+
+    if hp < max_hp:
+        regen_timer -= delta
+        if regen_timer <= 0:
+            heal(int(max_hp * 0.1))
+            regen_timer = 3.0
+    else:
+        regen_timer = 3.0
 
     _update_cooldowns(delta)
 

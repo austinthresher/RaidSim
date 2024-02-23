@@ -1,8 +1,26 @@
-[gd_scene load_steps=13 format=3 uid="uid://m7hddjj0vdol"]
+[gd_scene load_steps=16 format=3 uid="uid://m7hddjj0vdol"]
 
 [ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="1_csu4p"]
 [ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://assets/textures/kenney_particle-pack/light_03.png" id="2_tv8j1"]
 [ext_resource type="Script" path="res://scripts/misc/CPUParticlesOneShot.gd" id="3_wrjw3"]
+[ext_resource type="PackedScene" uid="uid://cvg5ws8cw6se" path="res://placeholder.tscn" id="4_xsa6n"]
+[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="5_qqeff"]
+
+[sub_resource type="GDScript" id="GDScript_7guj0"]
+resource_name = "BubbleWipe"
+script/source = "extends Node3D
+
+const explosion = preload(\"res://scenes/tea/OrbWipe.tscn\")
+
+func _ready():
+    add_to_group(\"bubble\")
+
+func _on_round_effect_zone_area_entered(area: Area3D) -> void:
+    if area.get_parent().is_in_group(\"bubble\"):
+        Scene.instantiate_at(explosion, global_position)
+        area.get_parent().queue_free()
+        queue_free()
+"
 
 [sub_resource type="Gradient" id="Gradient_0w8rg"]
 offsets = PackedFloat32Array(0, 0.77193, 0.805068, 0.896686, 0.966862)
@@ -70,9 +88,12 @@ material = SubResource("StandardMaterial3D_jea0b")
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
 
 [node name="InceptionBubble" type="Node3D"]
+script = SubResource("GDScript_7guj0")
+
+[node name="Scale" type="Node3D" parent="."]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
 
-[node name="Tween3Scale3D" type="Node3D" parent="."]
+[node name="Tween3Scale3D" type="Node3D" parent="Scale"]
 script = ExtResource("1_csu4p")
 first_target_scale = Vector3(0.1, 0.1, 0.1)
 first_duration = 0.1
@@ -81,7 +102,7 @@ second_duration = 0.3
 second_transition_type = 1
 second_ease_type = 1
 
-[node name="CPUParticles3D" type="CPUParticles3D" parent="Tween3Scale3D"]
+[node name="CPUParticles3D" type="CPUParticles3D" parent="Scale/Tween3Scale3D"]
 cast_shadow = 0
 local_coords = true
 mesh = SubResource("SphereMesh_vochb")
@@ -95,8 +116,9 @@ scale_amount_min = 0.99
 scale_amount_max = 1.01
 color_ramp = SubResource("Gradient_wvxp0")
 
-[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+[node name="AppearFlash" type="CPUParticles3D" parent="Scale"]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+emitting = false
 amount = 5
 lifetime = 0.5
 explosiveness = 1.0
@@ -105,3 +127,14 @@ mesh = SubResource("QuadMesh_tt2nb")
 gravity = Vector3(0, 0, 0)
 color_ramp = SubResource("Gradient_53ody")
 script = ExtResource("3_wrjw3")
+
+[node name="OldEffectZone" parent="." instance=ExtResource("4_xsa6n")]
+unique_name_in_owner = true
+
+[node name="EffectArea" type="Area3D" parent="."]
+script = ExtResource("5_qqeff")
+duration = 60.0
+radius = 8.0
+editor_preview = 1
+
+[connection signal="area_entered" from="EffectArea" to="." method="_on_round_effect_zone_area_entered"]

@@ -16,6 +16,7 @@ func give_status():
     var p := get_parent().get_parent() as Entity
     p.add_status(magic_vuln)
     p.add_status(phys_vuln)
+    p.take_damage(4000, \"Plaint of Severity\")
 "
 
 [node name="AggravatedAssault" type="Node3D"]

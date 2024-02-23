@@ -1,0 +1,242 @@
+[gd_scene load_steps=15 format=3 uid="uid://bokkeve2hoeds"]
+
+[ext_resource type="Texture2D" uid="uid://cib41im6ejh00" path="res://assets/ui/hud/partylist.png" id="1_s521m"]
+[ext_resource type="Texture2D" uid="uid://dw33pdr7c6i88" path="res://assets/ui/hud/tank.png" id="2_l1r2f"]
+[ext_resource type="FontFile" uid="uid://ds6xcv7xmbfj3" path="res://assets/ui/font/partylist.ttf" id="2_l8l6w"]
+[ext_resource type="FontVariation" uid="uid://qd2gsai60xct" path="res://assets/ui/NameFont.tres" id="4_k4hpv"]
+[ext_resource type="FontFile" uid="uid://b4dq64mlwkkkj" path="res://assets/ui/font/Roboto-BoldCondensed.ttf" id="4_lj5uk"]
+[ext_resource type="FontFile" uid="uid://dlo7svw2s20ko" path="res://assets/ui/font/Gold-Regular.ttf" id="5_ejhj6"]
+[ext_resource type="StyleBox" uid="uid://bl5rlq7id3n66" path="res://assets/ui/HPAliveStyleBox.tres" id="6_d33dy"]
+
+[sub_resource type="GDScript" id="GDScript_alttt"]
+resource_name = "PartyEntry"
+script/source = "extends HBoxContainer
+
+const MAX_STATUSES = 10
+const status_entry = preload(\"res://scenes/common/ui/StatusEntry.tscn\")
+const dead_hp_bar = preload(\"res://assets/ui/HPDeadStyleBox.tres\")
+const role_icons = [
+    preload(\"res://assets/ui/hud/tank.png\"),
+    preload(\"res://assets/ui/hud/healer.png\"),
+    preload(\"res://assets/ui/hud/melee.png\"),
+    preload(\"res://assets/ui/hud/ranged.png\")
+]
+@onready var health_bar : ProgressBar = %HealthBar
+@onready var hp = %HP
+@onready var number : Label = %Number
+@onready var role : TextureRect = %Role
+@onready var player_name : Label = %Name
+@onready var player_level : Label = %Level
+
+var character : Character
+
+func _ready():
+    for _i in range(MAX_STATUSES):
+        var se = status_entry.instantiate()
+        se.visible = false
+        %Statuses.add_child(se)
+
+func setup_character(c : Character, num : int):
+    role.texture = role_icons[c.role]
+    number.text = str(num)
+    player_name.text = c.name
+    character = c
+    character.died.connect(on_death)
+    character.hp_changed.connect(hp_changed)
+
+func hp_changed(old: int, new: int):
+    if character.alive:
+        hp.text = str(new)
+        health_bar.value = character.hp * 100.0 / character.max_hp
+
+func _process(dt : float):
+    if health_bar.value < character.hp * 100.0:
+        health_bar.value = min(health_bar.value+dt * 10.0, character.hp * 100.0)
+    elif health_bar.value > character.hp * 100.0:
+        health_bar.value = max(health_bar.value-dt * 10.0, character.hp * 100.0)
+
+func on_death():
+    health_bar.value = 0
+    hp.text = \"0\"
+    hp.label_settings.font_color = Color.DARK_GRAY
+    hp.label_settings.outline_color = Color.WEB_GRAY.darkened(1.0)
+    health_bar.set(\"theme_override_styles/background\", dead_hp_bar)
+    player_name.label_settings.font_color = Color.DARK_GRAY
+    player_name.label_settings.outline_color = Color.WEB_GRAY.darkened(1.0)
+    player_level.label_settings.font_color = Color.DARK_GRAY
+    player_level.label_settings.outline_color = Color.WEB_GRAY.darkened(1.0)
+
+func _physics_process(_delta):
+    if character == null: return
+    var statuses = %Statuses.get_children()
+    # TODO: Debuffs first
+    var idx : int = 0
+    for s in character.statuses:
+        if s.status.hidden: continue
+        statuses[idx].update(s)
+        idx += 1
+        if idx >= MAX_STATUSES:
+            break
+    while idx < MAX_STATUSES:
+        statuses[idx].visible = false
+        idx += 1
+"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b3v1o"]
+texture = ExtResource("1_s521m")
+
+[sub_resource type="LabelSettings" id="LabelSettings_toyuy"]
+line_spacing = 0.0
+font = ExtResource("2_l8l6w")
+font_size = 52
+
+[sub_resource type="LabelSettings" id="LabelSettings_vuj2x"]
+resource_local_to_scene = true
+font = ExtResource("4_lj5uk")
+font_size = 34
+font_color = Color(0.909804, 1, 1, 1)
+outline_size = 5
+outline_color = Color(0, 0.27451, 0.431373, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.780392)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kob2d"]
+resource_local_to_scene = true
+font = ExtResource("4_k4hpv")
+font_size = 37
+font_color = Color(0.909804, 1, 1, 1)
+outline_size = 5
+outline_color = Color(0, 0.27451, 0.431373, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.780392)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rkai3"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_cw48k"]
+resource_local_to_scene = true
+font = ExtResource("5_ejhj6")
+font_size = 32
+outline_size = 5
+outline_color = Color(0, 0.27451, 0.431373, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.780392)
+
+[node name="PartyListEntry" type="HBoxContainer"]
+theme_override_constants/separation = -25
+script = SubResource("GDScript_alttt")
+
+[node name="PlayerPanel" type="PanelContainer" parent="."]
+z_index = -5
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_b3v1o")
+
+[node name="MarginContainer" type="MarginContainer" parent="PlayerPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = -16
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 4
+
+[node name="GridContainer" type="GridContainer" parent="PlayerPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 9
+columns = 2
+
+[node name="RoleMargin" type="MarginContainer" parent="PlayerPanel/MarginContainer/GridContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Role" type="TextureRect" parent="PlayerPanel/MarginContainer/GridContainer/RoleMargin"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("2_l1r2f")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="PlayerPanel/MarginContainer/GridContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = -12
+theme_override_constants/margin_right = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerPanel/MarginContainer/GridContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = -2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer"]
+z_index = 1
+layout_mode = 2
+
+[node name="Number" type="Label" parent="PlayerPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_vertical = 8
+text = "1"
+label_settings = SubResource("LabelSettings_toyuy")
+
+[node name="Level" type="Label" parent="PlayerPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+text = "Lv1  "
+label_settings = SubResource("LabelSettings_vuj2x")
+
+[node name="Name" type="Label" parent="PlayerPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Player1"
+label_settings = SubResource("LabelSettings_kob2d")
+
+[node name="HealthBar" type="ProgressBar" parent="PlayerPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_constants/outline_size = 4
+theme_override_styles/background = ExtResource("6_d33dy")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rkai3")
+value = 100.0
+rounded = true
+show_percentage = false
+
+[node name="HP" type="Label" parent="PlayerPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer/HealthBar"]
+unique_name_in_owner = true
+z_index = 5
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = -4.0
+offset_bottom = 37.0
+grow_horizontal = 0
+text = "10000"
+label_settings = SubResource("LabelSettings_cw48k")
+horizontal_alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_bottom = 0
+
+[node name="Statuses" type="HBoxContainer" parent="MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2

@@ -1,37 +1,36 @@
-[gd_scene load_steps=10 format=3 uid="uid://cicg5o0fso3c6"]
+[gd_scene load_steps=9 format=3 uid="uid://cicg5o0fso3c6"]
 
-[ext_resource type="PackedScene" uid="uid://bhcmqmqhpkqa6" path="res://scenes/gameplay/ConeEffectZone.tscn" id="1_ay50e"]
-[ext_resource type="Script" path="res://scripts/effects/DieIfStatusFoundEffect.gd" id="2_fq2je"]
 [ext_resource type="Script" path="res://scripts/effects/GiveStatusEffect.gd" id="3_gi0fj"]
-[ext_resource type="Resource" uid="uid://cvxarl7kkhtul" path="res://resources/statuses/TEAFireResistDown.tres" id="4_kj0mb"]
+[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="3_pevmg"]
+[ext_resource type="Script" path="res://scripts/effects/DamageEffect.gd" id="4_4ju3p"]
 [ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="5_qt8wu"]
 [ext_resource type="PackedScene" uid="uid://btekj8314tkye" path="res://scenes/tea/animations/FlareThrowerParticles.tscn" id="6_f5h4t"]
+[ext_resource type="Resource" uid="uid://cvxarl7kkhtul" path="res://resources/statuses/TEAFireResistDownStatus.tres" id="6_ywb4d"]
 
-[sub_resource type="Resource" id="Resource_2skdt"]
-script = ExtResource("2_fq2je")
-status_unique_name = &"magic_vuln"
-cause_of_death = "Flarethrower"
+[sub_resource type="Resource" id="Resource_v77yw"]
+script = ExtResource("4_4ju3p")
+damage = 5000
+type = 1
+tags = "fire_resist_down"
+source_name = "Flarethrower"
 snapshot_delay = 0.2
 
-[sub_resource type="Resource" id="Resource_g2f71"]
-script = ExtResource("2_fq2je")
-status_unique_name = &"fire_resist_down"
-cause_of_death = "Flarethrower"
-snapshot_delay = 0.2
-
-[sub_resource type="Resource" id="Resource_fuw2e"]
+[sub_resource type="Resource" id="Resource_rg7n0"]
 script = ExtResource("3_gi0fj")
-status = ExtResource("4_kj0mb")
-snapshot_delay = 0.0
+status = ExtResource("6_ywb4d")
+snapshot_delay = 0.2
 
 [node name="Flarethrower" type="Node3D"]
-
-[node name="ConeEffectZone" parent="." instance=ExtResource("1_ay50e")]
-radius = 35.0
-effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_2skdt"), SubResource("Resource_g2f71"), SubResource("Resource_fuw2e")])
 
 [node name="DelayActive" type="Node3D" parent="."]
 script = ExtResource("5_qt8wu")
 delay = 0.2
 
 [node name="FlareThrowerParticles" parent="DelayActive" instance=ExtResource("6_f5h4t")]
+
+[node name="EffectArea" type="Area3D" parent="."]
+script = ExtResource("3_pevmg")
+effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_v77yw"), SubResource("Resource_rg7n0")])
+shape = 3
+radius = 35.0
+inner_radius = 0.0

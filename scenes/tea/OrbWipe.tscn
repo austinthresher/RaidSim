@@ -1,0 +1,113 @@
+[gd_scene load_steps=13 format=3 uid="uid://bn3axd7uuq4ma"]
+
+[ext_resource type="Texture2D" uid="uid://cbjkw0jlgnvpo" path="res://assets/textures/kenney_particle-pack/flame_02.png" id="1_jrv43"]
+[ext_resource type="Script" path="res://scripts/misc/CPUParticlesOneShot.gd" id="2_jmr8g"]
+[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="3_2rasp"]
+[ext_resource type="Script" path="res://scripts/effects/DieEffect.gd" id="4_a4p45"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ctjex"]
+transparency = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_jrv43")
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_hrqu7"]
+material = SubResource("StandardMaterial3D_ctjex")
+orientation = 1
+
+[sub_resource type="Curve" id="Curve_oq6rv"]
+_data = [Vector2(0, 0), 0.0, -0.0803159, 0, 0, Vector2(0.242634, 0.468294), 3.83162, 3.83162, 0, 0, Vector2(0.459272, 0.975269), 0.648615, 0.648615, 0, 0, Vector2(0.833622, 0.983513), 0.0113937, 0.0113937, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_0x3e7"]
+offsets = PackedFloat32Array(0, 0.289617, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.901639, 0.901639, 0.901639, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_xt28v"]
+offsets = PackedFloat32Array(0, 0.495446, 1)
+colors = PackedColorArray(0.537786, 1, 0.506004, 1, 1, 1, 1, 1, 0, 0.719891, 0.684542, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s6u56"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_jrv43")
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_nrc3g"]
+material = SubResource("StandardMaterial3D_s6u56")
+orientation = 1
+
+[sub_resource type="Resource" id="Resource_4v6yf"]
+script = ExtResource("4_a4p45")
+cause_of_death = "Plasmasphere"
+snapshot_delay = 0.2
+
+[node name="PlasmasphereCollision" type="Node3D"]
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
+amount = 16
+lifetime = 0.5
+explosiveness = 1.0
+local_coords = true
+mesh = SubResource("QuadMesh_hrqu7")
+particle_flag_rotate_y = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 1.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+linear_accel_min = 10.0
+linear_accel_max = 10.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_oq6rv")
+color_ramp = SubResource("Gradient_0x3e7")
+color_initial_ramp = SubResource("Gradient_xt28v")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+script = ExtResource("2_jmr8g")
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="."]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
+sorting_offset = 1.0
+amount = 16
+lifetime = 0.5
+explosiveness = 1.0
+local_coords = true
+mesh = SubResource("QuadMesh_nrc3g")
+particle_flag_rotate_y = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+linear_accel_min = 10.0
+linear_accel_max = 10.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_oq6rv")
+color_ramp = SubResource("Gradient_0x3e7")
+color_initial_ramp = SubResource("Gradient_xt28v")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+script = ExtResource("2_jmr8g")
+
+[node name="EffectArea" type="Area3D" parent="."]
+script = ExtResource("3_2rasp")
+effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_4v6yf")])
+radius = 50.0
+editor_preview = 1

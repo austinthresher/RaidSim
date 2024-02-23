@@ -1,10 +1,38 @@
-[gd_scene load_steps=21 format=3 uid="uid://cc2xkpj53y8mf"]
+[gd_scene load_steps=29 format=3 uid="uid://cc2xkpj53y8mf"]
 
 [ext_resource type="Script" path="res://scripts/components/Rotate3D.gd" id="2_d8vtr"]
 [ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="2_mao6u"]
 [ext_resource type="Texture2D" uid="uid://cu7lt41wx4saa" path="res://assets/textures/kenney_particle-pack/flame_04.png" id="3_7tav3"]
 [ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://assets/textures/kenney_particle-pack/light_03.png" id="4_1twof"]
 [ext_resource type="PackedScene" uid="uid://lfgvhgjb7a76" path="res://scenes/tea/animations/RoundFlash.tscn" id="5_2mulg"]
+[ext_resource type="PackedScene" uid="uid://cvg5ws8cw6se" path="res://placeholder.tscn" id="6_okck7"]
+[ext_resource type="Texture2D" uid="uid://bw6pra0oeu5md" path="res://assets/textures/kenney_particle-pack/circle_05.png" id="7_t8i25"]
+[ext_resource type="Script" path="res://scripts/gameplay/Hitbox.gd" id="8_sm5eh"]
+
+[sub_resource type="GDScript" id="GDScript_li3nm"]
+resource_name = "Crystal"
+script/source = "extends Node3D
+
+func _ready():
+    add_to_group(\"crystal\")
+
+
+func _physics_process(_delta: float):
+    for c in Scene.nodes_in(\"crystal\"):
+        if c == self: continue
+        if global_position.distance_to(c.global_position) < 12.25:
+            set_physics_process(false)
+            %ProximityGlow.emitting = true
+            %Rotate3D.rotation_speed.y = 50
+            await Scene.delay(3.0)
+            var tw = create_tween()
+            tw.tween_property(%Scale, \"scale\", Vector3.ZERO, 0.25)
+            await tw.finished
+            queue_free()
+
+
+
+"
 
 [sub_resource type="GDScript" id="GDScript_jdw13"]
 resource_name = "Crystal"
@@ -18,6 +46,32 @@ func _process(dt : float):
     t += dt
     position.y = y + sin(t) * 0.2
 "
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p838e"]
+render_priority = 2
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.764706)
+albedo_texture = ExtResource("7_t8i25")
+disable_receive_shadows = true
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_oo2sk"]
+material = SubResource("StandardMaterial3D_p838e")
+
+[sub_resource type="Curve" id="Curve_i17eu"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.31875, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_pnyjb"]
+offsets = PackedFloat32Array(0, 0.164384, 0.643836, 0.941781)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.266667, 0.929412, 0.929412, 0.929412, 0.105882, 0, 0, 0, 0)
 
 [sub_resource type="Gradient" id="Gradient_gmnm3"]
 interpolation_mode = 2
@@ -105,34 +159,53 @@ resource_local_to_scene = true
 offsets = PackedFloat32Array(0, 0.0558464, 0.614311, 1)
 colors = PackedColorArray(0.996078, 0.996078, 0.952941, 0, 0.996078, 1, 1, 0.992157, 1, 1, 1, 0.870588, 1, 1, 1, 0)
 
-[node name="Node3D" type="Node3D"]
+[node name="JudgementCrystal" type="Node3D"]
+script = SubResource("GDScript_li3nm")
 
-[node name="Tween3Scale3D" type="Node3D" parent="."]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+[node name="Scale" type="Node3D" parent="."]
+unique_name_in_owner = true
 script = ExtResource("2_mao6u")
+initial_scale_multiplier = Vector3(0.1, 0.1, 0.1)
 first_duration = 0.3
 first_transition_type = 1
 second_transition_type = 1
 second_ease_type = 1
 
-[node name="Crystal" type="Node3D" parent="Tween3Scale3D"]
+[node name="Crystal" type="Node3D" parent="Scale"]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 4.50953, 0)
 script = SubResource("GDScript_jdw13")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Tween3Scale3D/Crystal"]
+[node name="ProximityGlow" type="CPUParticles3D" parent="Scale/Crystal"]
+unique_name_in_owner = true
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.0771488, 0)
+sorting_use_aabb_center = false
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.5
+local_coords = true
+mesh = SubResource("QuadMesh_oo2sk")
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 4.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_i17eu")
+color_ramp = SubResource("Gradient_pnyjb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Scale/Crystal"]
 mesh = SubResource("SphereMesh_7j62q")
 skeleton = NodePath("../../..")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Tween3Scale3D/Crystal"]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Scale/Crystal"]
 transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("SphereMesh_7j62q")
 skeleton = NodePath("../../..")
 
-[node name="Rotate3D" type="Node" parent="Tween3Scale3D/Crystal"]
+[node name="Rotate3D" type="Node" parent="Scale/Crystal"]
+unique_name_in_owner = true
 script = ExtResource("2_d8vtr")
 rotation_speed = Vector3(0, 20, 0)
 
-[node name="CPUParticles3D" type="CPUParticles3D" parent="Tween3Scale3D"]
+[node name="CPUParticles3D" type="CPUParticles3D" parent="Scale"]
 transform = Transform3D(15, 0, 0, 0, 1, 0, 0, 0, 15, 0, 0.01, 0)
 sorting_offset = -0.5
 cast_shadow = 0
@@ -152,7 +225,7 @@ color_initial_ramp = SubResource("Gradient_i66c2")
 hue_variation_min = -1.0
 hue_variation_max = 1.0
 
-[node name="CPUParticles3D2" type="CPUParticles3D" parent="Tween3Scale3D"]
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="Scale"]
 transform = Transform3D(15, 0, 0, 0, 1, 0, 0, 0, 15, 0, 0, 0)
 sorting_offset = -1.0
 cast_shadow = 0
@@ -174,6 +247,14 @@ hue_variation_max = 1.0
 
 [node name="RoundFlash" parent="." instance=ExtResource("5_2mulg")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.956296, 0)
+visible = false
 animation_transition_type = 1
 duration = 0.5
 time_gradient = SubResource("Gradient_2hqwj")
+
+[node name="OldEffect" parent="." instance=ExtResource("6_okck7")]
+
+[node name="Hitbox" type="Area3D" parent="."]
+script = ExtResource("8_sm5eh")
+radius = 6.15
+editor_preview = 1
