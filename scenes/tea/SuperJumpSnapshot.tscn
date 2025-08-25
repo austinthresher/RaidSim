@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://c5t2alty7ev6d"]
+
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="1_3vs2t"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="2_dx854"]
+
+[node name="SuperJumpSnapshot" type="Node3D"]
+
+[node name="EffectArea" type="Area3D" parent="."]
+script = ExtResource("1_3vs2t")
+radius = 13.0
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("2_dx854")

@@ -1,0 +1,165 @@
+[gd_scene load_steps=20 format=3 uid="uid://3tujo85nxm2k"]
+
+[ext_resource type="Texture2D" uid="uid://c2snbfakfnm70" path="res://scenes/tea/textures/kenney_particle-pack/spark_02.png" id="1_vyxx6"]
+[ext_resource type="Script" uid="uid://cqdjwwh6yiq14" path="res://scripts/misc/CPUParticlesOneShot.gd" id="2_wsfe8"]
+[ext_resource type="Texture2D" uid="uid://dpy2pci1lv16j" path="res://scenes/tea/textures/kenney_particle-pack/star_09.png" id="3_w57qh"]
+[ext_resource type="Texture2D" uid="uid://dquxiu8gpcu25" path="res://scenes/tea/textures/kenney_particle-pack/circle_01.png" id="4_ic08q"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="5_abs4t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_buyqh"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.639216)
+albedo_texture = ExtResource("1_vyxx6")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kau4c"]
+material = SubResource("StandardMaterial3D_buyqh")
+orientation = 2
+
+[sub_resource type="Curve" id="Curve_o20gv"]
+_data = [Vector2(0, 0.485035), 0.0, 0.0, 0, 0, Vector2(0.143541, 0.852273), 4.693, 4.693, 0, 0, Vector2(0.899522, 0.745909), -5.11643, -5.11643, 0, 0, Vector2(1, 0), -10.4922, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_tuvba"]
+offsets = PackedFloat32Array(0, 0.838462, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.376923, 0.376923, 0.376923, 1, 0, 0, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_trgl7"]
+colors = PackedColorArray(0.194378, 0.337456, 0.73766, 1, 1, 0.33, 0.8995, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iiimw"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_w57qh")
+disable_receive_shadows = true
+billboard_keep_scale = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_lvfe4"]
+material = SubResource("StandardMaterial3D_iiimw")
+radius = 10.0
+height = 20.0
+
+[sub_resource type="Curve" id="Curve_d7ujh"]
+_data = [Vector2(0.00239234, 0.527273), 0.0, 0.0, 0, 0, Vector2(0.114833, 0.822727), 3.64619, 3.64619, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_ogybr"]
+offsets = PackedFloat32Array(0, 0.635897, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.292308, 0.292308, 0.292308, 1, 0, 0, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_6nbn4"]
+offsets = PackedFloat32Array(0, 0.538462, 1)
+colors = PackedColorArray(0.663263, 0.620655, 1, 1, 1, 1, 1, 1, 0.893333, 0.68, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vmxm"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_ic08q")
+disable_receive_shadows = true
+billboard_keep_scale = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kaoc4"]
+material = SubResource("StandardMaterial3D_5vmxm")
+
+[sub_resource type="Curve" id="Curve_x0nc6"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.759091), 0.0, 7.22, 0, 0, Vector2(1, 2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_5w61s"]
+offsets = PackedFloat32Array(0, 0.453846, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.646931, 0.427906, 0.88273, 0.631373, 1, 1, 1, 0)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+amount = 32
+explosiveness = 1.0
+local_coords = true
+mesh = SubResource("PlaneMesh_kau4c")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.0
+emission_ring_radius = 10.0
+emission_ring_inner_radius = 5.0
+particle_flag_rotate_y = true
+direction = Vector3(0, 1, 0)
+spread = 25.0
+gravity = Vector3(0, 15, 0)
+initial_velocity_min = 7.0
+initial_velocity_max = 10.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+damping_min = 5.0
+damping_max = 10.0
+angle_min = -1.0
+angle_max = 1.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_o20gv")
+color_ramp = SubResource("Gradient_tuvba")
+color_initial_ramp = SubResource("Gradient_trgl7")
+script = ExtResource("2_wsfe8")
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="."]
+speed_scale = 1.5
+explosiveness = 1.0
+local_coords = true
+draw_order = 2
+mesh = SubResource("SphereMesh_lvfe4")
+particle_flag_align_y = true
+direction = Vector3(1, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.01
+initial_velocity_max = 0.01
+angular_velocity_min = -5.0
+scale_amount_min = 0.9
+scale_amount_max = 1.1
+scale_amount_curve = SubResource("Curve_d7ujh")
+color_ramp = SubResource("Gradient_ogybr")
+color_initial_ramp = SubResource("Gradient_6nbn4")
+script = ExtResource("2_wsfe8")
+
+[node name="CPUParticles3D3" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6899, 0)
+speed_scale = 1.5
+explosiveness = 1.0
+local_coords = true
+draw_order = 2
+mesh = SubResource("PlaneMesh_kaoc4")
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 5.0
+scale_amount_max = 8.0
+scale_amount_curve = SubResource("Curve_x0nc6")
+color = Color(0.737113, 0.835176, 0.851876, 1)
+color_ramp = SubResource("Gradient_5w61s")
+script = ExtResource("2_wsfe8")
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("5_abs4t")
+duration = 2.0

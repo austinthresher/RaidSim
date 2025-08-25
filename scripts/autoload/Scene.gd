@@ -54,9 +54,9 @@ func delay(duration : float):
     await get_tree().create_timer(duration).timeout
 
 func for_frames(frame_count : int):
-    const ft = preload("res://scripts/components/FrameTimer.gd")
-    #var t := FrameTimer.new()
-    var t = ft.new()
+    #const ft = preload("res://scripts/components/FrameTimer.gd")
+    var t := FrameTimer.new()
+    #var t = ft.new()
     add.call_deferred(t)
     t.start(frame_count)
     await t.timeout
@@ -70,4 +70,3 @@ func nodes_in(group_name : StringName) -> Array[Node]:
 
 func first_in(group_name : StringName) -> Node:
     return get_tree().get_first_node_in_group(group_name)
-

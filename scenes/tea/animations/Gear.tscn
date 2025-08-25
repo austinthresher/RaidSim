@@ -1,26 +1,36 @@
-[gd_scene load_steps=5 format=3 uid="uid://d07dibyup7hl1"]
+[gd_scene load_steps=6 format=3 uid="uid://d07dibyup7hl1"]
 
 [ext_resource type="PackedScene" uid="uid://dytew0pj3gbfv" path="res://assets/models/tea/gear.gltf" id="1_2p2bg"]
+[ext_resource type="Shader" uid="uid://d00uddgdqqj3x" path="res://shaders/inverse_hull.gdshader" id="3_ceiir"]
+[ext_resource type="Shader" uid="uid://bb1omkonr75qd" path="res://shaders/flat.gdshader" id="4_otofn"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_6kxjb"]
-noise_type = 2
-frequency = 0.0216
-fractal_type = 2
-cellular_return_type = 0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v4r7n"]
+render_priority = 0
+shader = ExtResource("3_ceiir")
+shader_parameter/hull_growth = 0.02
+shader_parameter/z_clip_center = 0.0
+shader_parameter/z_clip_width = 0.05
+shader_parameter/clip_strength = 0.75
+shader_parameter/screen_offset = Vector3(0, 0, 0)
+shader_parameter/hull_offset = Vector3(0, 0, 0)
+shader_parameter/hull_scale = Vector3(0, 0, 0)
+shader_parameter/hull_color = Color(0, 0, 0, 0.99)
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6f21f"]
-in_3d_space = true
-seamless = true
-as_normal_map = true
-noise = SubResource("FastNoiseLite_6kxjb")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ptiij"]
-albedo_color = Color(0.415686, 0.419608, 0.380392, 1)
-metallic = 1.0
-metallic_specular = 1.0
-normal_texture = SubResource("NoiseTexture2D_6f21f")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g33vc"]
+render_priority = 0
+shader = ExtResource("4_otofn")
+shader_parameter/color = Color(0.53, 0.53, 0.477, 1)
+shader_parameter/shading_intensity = 0.1
+shader_parameter/after_low = 0.2
+shader_parameter/after_high = 0.5
+shader_parameter/before_low = 0.4
+shader_parameter/before_high = 0.7
+shader_parameter/shading_exponent = 2.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
 
 [node name="Gear" instance=ExtResource("1_2p2bg")]
 
 [node name="Cylinder" parent="." index="0"]
-surface_material_override/0 = SubResource("StandardMaterial3D_ptiij")
+material_overlay = SubResource("ShaderMaterial_v4r7n")
+surface_material_override/0 = SubResource("ShaderMaterial_g33vc")

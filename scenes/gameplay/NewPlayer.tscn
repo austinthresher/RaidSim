@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://bl1s1522x438r"]
 
-[ext_resource type="Script" path="res://scripts/gameplay/NewPlayer.gd" id="1_ftjl5"]
+[ext_resource type="Script" uid="uid://dyhqe6v5hbfpu" path="res://scripts/gameplay/NewPlayer.gd" id="1_ftjl5"]
 [ext_resource type="PackedScene" uid="uid://ddaq2ss4s8mly" path="res://scenes/common/jobs/PlayerModel.tscn" id="1_fy4iq"]
 
 [node name="Player" type="Node3D"]

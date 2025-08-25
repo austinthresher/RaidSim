@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://kln7qj33m0ps"]
+
+[ext_resource type="Texture2D" uid="uid://banshrsm1kogx" path="res://scenes/ucob/textures/nael.png" id="1_ylqn4"]
+
+[node name="Nael" type="Node3D"]
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 5, 0)
+cast_shadow = 0
+pixel_size = 0.02
+billboard = 2
+alpha_cut = 2
+texture = ExtResource("1_ylqn4")

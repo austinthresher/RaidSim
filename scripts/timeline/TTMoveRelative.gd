@@ -28,11 +28,14 @@ func tick(dt : float) -> void:
         var node = t[0]
         var start = t[1]
         var dest = t[2]
+        if not is_instance_valid(node):
+            continue
         node.global_position = Tween.interpolate_value(
                 start, dest-start, progress, 1.0, transition_type, ease_type)
     advance(dt)
 
 func finished() -> void:
     for t in _targets:
-        t[0].global_position = t[2]
+        if is_instance_valid(t[0]):
+            t[0].global_position = t[2]
     _targets.clear()

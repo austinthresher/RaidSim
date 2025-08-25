@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Status" load_steps=4 format=3 uid="uid://r7w5td6bck1k"]
 
 [ext_resource type="Texture2D" uid="uid://c4l1g5ryitnq7" path="res://assets/ui/status/temporal_displacement.png" id="1_qdn7y"]
-[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_5ixds"]
-[ext_resource type="Script" path="res://scripts/gameplay/statuses/TemporalDisplacement.gd" id="3_ks4i4"]
+[ext_resource type="Script" uid="uid://rfwg338vhykq" path="res://scripts/resources/Status.gd" id="2_5ixds"]
+[ext_resource type="Script" uid="uid://dxix0wvrrb8bo" path="res://scripts/gameplay/statuses/TemporalDisplacement.gd" id="3_ks4i4"]
 
 [resource]
 script = ExtResource("2_5ixds")
@@ -16,4 +16,5 @@ hide_duration = true
 hidden = false
 esuna = false
 is_debuff = true
+stay_when_dead = false
 status_script = ExtResource("3_ks4i4")

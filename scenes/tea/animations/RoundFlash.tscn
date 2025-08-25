@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://lfgvhgjb7a76"]
 
-[ext_resource type="Script" path="res://scripts/components/AnimatedVisual.gd" id="1_bye0j"]
+[ext_resource type="Script" uid="uid://cpfj32ub754uj" path="res://scripts/components/AnimatedVisual.gd" id="1_bye0j"]
 [ext_resource type="Material" uid="uid://cmu5gb5ipkyld" path="res://assets/materials/flat_unshaded.tres" id="2_1ml1i"]
 
 [sub_resource type="Gradient" id="Gradient_volny"]
@@ -48,8 +48,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8xqln"]
 _data = {
-"Appear": SubResource("Animation_jvfee"),
-"RESET": SubResource("Animation_yg0sx")
+&"Appear": SubResource("Animation_jvfee"),
+&"RESET": SubResource("Animation_yg0sx")
 }
 
 [node name="RoundFlash" type="Node3D"]

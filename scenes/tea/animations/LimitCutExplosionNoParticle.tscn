@@ -3,7 +3,7 @@
 [ext_resource type="Material" uid="uid://cnbojp3k3h1d5" path="res://scenes/tea/assets/floor_cracks.tres" id="4_q8dxm"]
 [ext_resource type="Material" uid="uid://bbxfa6fakvwbl" path="res://scenes/tea/assets/floor_cracks_additive.tres" id="5_5p7x6"]
 [ext_resource type="PackedScene" uid="uid://b3w14hypxf4lw" path="res://scenes/tea/animations/BoringExplosion.tscn" id="6_d6e0r"]
-[ext_resource type="Script" path="res://scripts/components/ColorChange.gd" id="7_1ddw1"]
+[ext_resource type="Script" uid="uid://cuxlq1gbyro0q" path="res://scripts/components/ColorChange.gd" id="7_1ddw1"]
 [ext_resource type="PackedScene" uid="uid://c8x4g4bfp2gbv" path="res://scenes/tea/animations/DonutExplosion.tscn" id="9_r88bb"]
 
 [sub_resource type="Gradient" id="Gradient_uit13"]

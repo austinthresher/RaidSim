@@ -1,8 +1,8 @@
 [gd_scene load_steps=10 format=3 uid="uid://1qwl5q1qh4w4"]
 
-[ext_resource type="Script" path="res://scripts/components/Velocity3D.gd" id="1_hh0qa"]
+[ext_resource type="Script" uid="uid://06f42vv3qq8q" path="res://scripts/components/Velocity3D.gd" id="1_hh0qa"]
 [ext_resource type="PlaneMesh" uid="uid://eoe1m4rratai" path="res://scenes/tea/assets/lc_explosion_smoke_particle.tres" id="2_idp53"]
-[ext_resource type="Script" path="res://scripts/misc/CPUParticlesOneShot.gd" id="3_a6uce"]
+[ext_resource type="Script" uid="uid://cqdjwwh6yiq14" path="res://scripts/misc/CPUParticlesOneShot.gd" id="3_a6uce"]
 [ext_resource type="PlaneMesh" uid="uid://crk6fpvh5ae3e" path="res://scenes/tea/assets/lc_explosion_fire_particle.tres" id="4_kthxu"]
 
 [sub_resource type="Curve" id="Curve_4bab5"]
@@ -14,7 +14,7 @@ offsets = PackedFloat32Array(0, 0.133721, 0.810078, 1)
 colors = PackedColorArray(1, 1, 1, 0, 0.932127, 0.932127, 0.932127, 1, 0.223529, 0.223529, 0.223529, 0.976471, 0, 0, 0, 0)
 
 [sub_resource type="Curve" id="Curve_ieffv"]
-max_value = 2.0
+_limits = [0.0, 2.0, 0.0, 1.0]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.230425, 0.788226), 1.58381, 1.58381, 0, 0, Vector2(1, 0.979558), 0.149528, 0.149528, 0, 0]
 point_count = 3
 

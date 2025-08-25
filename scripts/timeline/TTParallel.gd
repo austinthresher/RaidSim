@@ -21,4 +21,3 @@ func _on_done(_elapsed : float):
     _waiting_on -= 1
     if _waiting_on <= 0:
         finish()
-

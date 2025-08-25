@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://d2jflpp5r26ot"]
 
-[ext_resource type="Script" path="res://scripts/components/AnimatedVisual.gd" id="1_i5nbk"]
-[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="2_b65kj"]
+[ext_resource type="Script" uid="uid://cpfj32ub754uj" path="res://scripts/components/AnimatedVisual.gd" id="1_i5nbk"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="2_b65kj"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_j6yfd"]
 cap_top = false
@@ -64,8 +64,8 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8xqln"]
 _data = {
-"Appear": SubResource("Animation_jvfee"),
-"RESET": SubResource("Animation_yg0sx")
+&"Appear": SubResource("Animation_jvfee"),
+&"RESET": SubResource("Animation_yg0sx")
 }
 
 [node name="PillarFlash" type="Node3D"]

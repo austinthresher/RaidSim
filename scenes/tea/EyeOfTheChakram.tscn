@@ -1,0 +1,66 @@
+[gd_scene load_steps=12 format=3 uid="uid://s5xnhx3cfp31"]
+
+[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://scenes/tea/textures/square.png" id="1_5x2ts"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="2_g6lgm"]
+[ext_resource type="Script" uid="uid://c81ucjsfwjwy8" path="res://scripts/resources/Effect.gd" id="2_l1itr"]
+[ext_resource type="Script" uid="uid://dshevptq87gf5" path="res://scripts/effects/DieEffect.gd" id="2_u1ng7"]
+[ext_resource type="Script" uid="uid://bqnh272y1ixv4" path="res://scripts/components/Tween3Scale3D.gd" id="4_cp1ir"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="6_1rt7d"]
+[ext_resource type="Script" uid="uid://dvivm7c8heft5" path="res://scripts/effects/KnockbackEffect.gd" id="7_3nqe1"]
+
+[sub_resource type="Resource" id="Resource_b0t4h"]
+script = ExtResource("2_u1ng7")
+cause_of_death = "Eye of the Chakram"
+snapshot_delay = 0.75
+
+[sub_resource type="Resource" id="Resource_velh7"]
+script = ExtResource("7_3nqe1")
+type = 1
+strength = 35.0
+duration = 2.0
+can_resist = false
+snapshot_delay = 0.3
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4xw3p"]
+size = Vector2(6, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vqbcr"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+albedo_color = Color(1, 0.443137, 0.109804, 1)
+albedo_texture = ExtResource("1_5x2ts")
+disable_receive_shadows = true
+billboard_keep_scale = true
+
+[node name="EyeOfTheChakram" type="Node3D"]
+
+[node name="EffectArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+script = ExtResource("2_g6lgm")
+effects = Array[ExtResource("2_l1itr")]([SubResource("Resource_b0t4h"), SubResource("Resource_velh7")])
+shape = 1
+length = 100.0
+width = 6.0
+editor_preview = 1
+
+[node name="Tween3Scale3D" type="Node3D" parent="."]
+script = ExtResource("4_cp1ir")
+initial_scale_multiplier = Vector3(0, 1, 0)
+third_target_scale = Vector3(0, 1, 1)
+first_duration = 0.15
+second_duration = 0.2
+third_duration = 0.15
+
+[node name="Mesh" type="MeshInstance3D" parent="Tween3Scale3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+mesh = SubResource("PlaneMesh_4xw3p")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_vqbcr")
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("6_1rt7d")
+duration = 0.5

@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://cnaymn5uxcs2d"]
 
 [ext_resource type="FontVariation" uid="uid://qd2gsai60xct" path="res://assets/ui/NameFont.tres" id="1_fax35"]
-[ext_resource type="Script" path="res://scripts/misc/Nameplate.gd" id="2_qdp8b"]
+[ext_resource type="Script" uid="uid://ce8bppl7ku8vw" path="res://scripts/misc/Nameplate.gd" id="2_qdp8b"]
 
 [node name="Nameplate" type="Label3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

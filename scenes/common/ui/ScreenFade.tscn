@@ -11,11 +11,15 @@ func _on_event(ev_name : String, _data):
     if ev_name == \"fade_and_restart\":
         _fade_and_restart()
 
+var fading = false
+
 func _fade_and_restart():
-    await get_tree().create_timer(1.0).timeout
-    var tween = get_tree().create_tween()
-    tween.tween_property($Color, \"color\", Color.BLACK, 0.25)
-    tween.tween_callback(func(): Scene.restart())
+    if not fading:
+        fading = true
+        await get_tree().create_timer(1.0).timeout
+        var tween = get_tree().create_tween()
+        tween.tween_property($Color, \"color\", Color.BLACK, 0.25)
+        tween.tween_callback(func(): Scene.restart())
 "
 
 [sub_resource type="GDScript" id="GDScript_07u86"]

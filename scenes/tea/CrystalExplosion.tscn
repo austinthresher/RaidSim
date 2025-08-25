@@ -1,0 +1,117 @@
+[gd_scene load_steps=16 format=3 uid="uid://vj3ohbiayrur"]
+
+[ext_resource type="Texture2D" uid="uid://cw1w3rc5cwrhu" path="res://scenes/tea/textures/kenney_particle-pack/fire_01.png" id="1_js8u2"]
+[ext_resource type="Script" uid="uid://cqdjwwh6yiq14" path="res://scripts/misc/CPUParticlesOneShot.gd" id="2_o02hu"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="3_6ihfg"]
+[ext_resource type="Script" uid="uid://c81ucjsfwjwy8" path="res://scripts/resources/Effect.gd" id="4_1c3uu"]
+[ext_resource type="Script" uid="uid://lyi8i1bjy40b" path="res://scripts/effects/DamageEffect.gd" id="4_goj7b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgqxh"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_js8u2")
+uv1_scale = Vector3(0.46, 0.46, 0.46)
+uv1_offset = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+disable_receive_shadows = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_epy10"]
+material = SubResource("StandardMaterial3D_hgqxh")
+rings = 16
+ring_segments = 4
+
+[sub_resource type="Curve" id="Curve_60lt4"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3, 0.633365), 0.0, 0.0, 0, 0, Vector2(1, 10), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_h8ch6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_825kg"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3, 0.633365), 0.0, 0.0, 0, 0, Vector2(1, 10), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_hungn"]
+offsets = PackedFloat32Array(0, 0.623656, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.462366, 0.462366, 0.462366, 1, 0, 0, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_gquu8"]
+offsets = PackedFloat32Array(0, 0.567204, 1)
+colors = PackedColorArray(0.443137, 0.443137, 1, 1, 0.760784, 0, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_804qt"]
+script = ExtResource("4_goj7b")
+damage = 20000
+type = 1
+tags = ""
+source_name = "Tetrashatter"
+snapshot_delay = 0.2
+
+[sub_resource type="Resource" id="Resource_3npv7"]
+script = ExtResource("4_goj7b")
+damage = 5000
+type = 1
+tags = ""
+source_name = "Tetrashatter"
+snapshot_delay = 0.2
+
+[sub_resource type="Resource" id="Resource_34uf4"]
+script = ExtResource("4_goj7b")
+damage = 1000
+type = 1
+tags = ""
+source_name = "Tetrashatter"
+snapshot_delay = 0.2
+
+[node name="CrystalExplosion" type="Node3D"]
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.341041, 0)
+cast_shadow = 0
+lifetime = 0.6
+explosiveness = 1.0
+local_coords = true
+mesh = SubResource("TorusMesh_epy10")
+particle_flag_rotate_y = true
+gravity = Vector3(0, 0, 0)
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+angle_min = -1.0
+angle_max = 1.0
+scale_amount_max = 10.0
+split_scale = true
+scale_curve_x = SubResource("Curve_60lt4")
+scale_curve_y = SubResource("Curve_h8ch6")
+scale_curve_z = SubResource("Curve_825kg")
+color_ramp = SubResource("Gradient_hungn")
+color_initial_ramp = SubResource("Gradient_gquu8")
+script = ExtResource("2_o02hu")
+
+[node name="Inner" type="Area3D" parent="."]
+script = ExtResource("3_6ihfg")
+effects = Array[ExtResource("4_1c3uu")]([SubResource("Resource_804qt")])
+radius = 12.0
+editor_preview = 1
+
+[node name="Mid" type="Area3D" parent="."]
+script = ExtResource("3_6ihfg")
+effects = Array[ExtResource("4_1c3uu")]([SubResource("Resource_3npv7")])
+shape = 2
+radius = 22.0
+inner_radius = 12.0
+
+[node name="Outer" type="Area3D" parent="."]
+script = ExtResource("3_6ihfg")
+effects = Array[ExtResource("4_1c3uu")]([SubResource("Resource_34uf4")])
+shape = 2
+radius = 100.0
+inner_radius = 22.0
+editor_preview = 1

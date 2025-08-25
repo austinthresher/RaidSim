@@ -18,14 +18,14 @@ enum Shape { CIRCLE, RECT, DONUT, ARC }
 var mesh_preview : MeshInstance3D = null
 var collision_shape : CollisionShape3D = null
 
-@export_range(0.1, 50.0, 0.05) var radius: float = 5.0:
+@export_range(0.1, 100.0, 0.05) var radius: float = 5.0:
     get:
         return radius
     set(val):
         radius = abs(val)
         _update_preview()
 
-@export_range(0.0, 50.0, 0.05) var inner_radius: float = 2.0:
+@export_range(0.0, 100.0, 0.05) var inner_radius: float = 2.0:
     get:
         return inner_radius
     set(val):
@@ -39,14 +39,14 @@ var collision_shape : CollisionShape3D = null
          arc_angle = abs(val)
          _update_preview()
 
-@export_range(0.1, 50.0, 0.05) var length: float = 5.0:
+@export_range(0.1, 100.0, 0.05) var length: float = 5.0:
     get:
         return length
     set(val):
         length = val
         _update_preview()
 
-@export_range(0.1, 50.0, 0.05) var width: float = 1.0:
+@export_range(0.1, 100.0, 0.05) var width: float = 1.0:
     get:
         return width
     set(val):

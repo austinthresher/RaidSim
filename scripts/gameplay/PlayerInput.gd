@@ -1,7 +1,7 @@
 extends Node3D
 
 
-@export var sensitivity = 0.0025
+
 @onready var player : Node3D = get_parent()
 @onready var camera_arm : SpringArm3D = $CameraArm
 @onready var camera : Camera3D = $CameraArm/Camera3D
@@ -10,6 +10,7 @@ extends Node3D
 
 const MIN_CAM_DIST = 4
 const MAX_CAM_DIST = 17
+const SCROLL_SENSITIVITY = 0.5;
 @onready var cam_dist : float = camera_arm.spring_length
 
 var old_mouse_pos : Vector2 = Vector2.ZERO
@@ -23,6 +24,11 @@ func recenter_camera():
     if c is Entity:
         rotation.y = c.move_angle
 
+func look_motion(angle:float, pitch:float):
+    camera_arm.rotate_x(pitch)
+    camera_arm.rotation.x = clamp(camera_arm.rotation.x, -PI/2 + 0.1, -0.02)
+    rotate_y(angle)
+
 func _unhandled_input(event):
     var lmb = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
     var rmb = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
@@ -31,20 +37,18 @@ func _unhandled_input(event):
             old_mouse_pos = get_viewport().get_mouse_position()
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
         if event is InputEventMouseMotion:
-            var angle = -event.relative.x
-            var pitch = -event.relative.y
-            camera_arm.rotate_x(pitch * sensitivity)
-            camera_arm.rotation.x = clamp(camera_arm.rotation.x, -PI/2 + 0.1, -0.02)
-            rotate_y(angle * sensitivity)
+            var angle = -event.relative.x * Config.mouse_sensitivity
+            var pitch = -event.relative.y * Config.mouse_sensitivity
+            look_motion(angle, pitch)
     else:
         if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
             Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
             get_viewport().warp_mouse(old_mouse_pos)
     if event is InputEventMouseButton:
         if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-            cam_dist += 0.25
+            cam_dist += SCROLL_SENSITIVITY
         if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-            cam_dist -= 0.25
+            cam_dist -= SCROLL_SENSITIVITY
         cam_dist = clamp(cam_dist, MIN_CAM_DIST, MAX_CAM_DIST)
 
 
@@ -55,6 +59,10 @@ func _physics_process(delta):
     if Input.is_action_pressed("tilt_down"):
         camera.rotation.x -= delta
     camera.rotation_degrees.x = clamp(camera.rotation_degrees.x, 2, 14)
+
+    var gamepad_cam = Input.get_vector("look_right", "look_left", "look_down", "look_up")
+    gamepad_cam *= Config.stick_sensitivity
+    look_motion(gamepad_cam.x, gamepad_cam.y)
 
     if spectator_mode: return
 

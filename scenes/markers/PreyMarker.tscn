@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://codie4d0bi3g1"]
 
-[ext_resource type="Script" path="res://scripts/components/Rotate3D.gd" id="2_ybiyp"]
+[ext_resource type="Script" uid="uid://brwylnai0d2mk" path="res://scripts/components/Rotate3D.gd" id="2_ybiyp"]
 
 [sub_resource type="GDScript" id="GDScript_lulg7"]
 resource_name = "PreyMarker"

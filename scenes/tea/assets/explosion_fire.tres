@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bde0x7ookxiqf"]
 
-[ext_resource type="Texture2D" uid="uid://b21q6yrq0va0y" path="res://assets/textures/smoke2.png" id="1_o6rni"]
+[ext_resource type="Texture2D" uid="uid://b21q6yrq0va0y" path="res://scenes/tea/textures/smoke2.png" id="1_o6rni"]
 
 [resource]
 render_priority = 1

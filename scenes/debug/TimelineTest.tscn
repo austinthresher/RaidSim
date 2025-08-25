@@ -1,10 +1,10 @@
 [gd_scene load_steps=6 format=3 uid="uid://6a3p8a1amvy3"]
 
-[ext_resource type="Script" path="res://scripts/timeline/Timeline.gd" id="1_5v66b"]
-[ext_resource type="Script" path="res://scripts/timeline/TTSequence.gd" id="2_xr0ao"]
-[ext_resource type="Script" path="res://scripts/timeline/TTParallel.gd" id="3_5ovyv"]
-[ext_resource type="Script" path="res://scripts/timeline/TTLogMessage.gd" id="3_s5588"]
-[ext_resource type="Script" path="res://scripts/timeline/TTDelay.gd" id="4_o6pb0"]
+[ext_resource type="Script" uid="uid://dg8muf3ynfco6" path="res://scripts/timeline/Timeline.gd" id="1_5v66b"]
+[ext_resource type="Script" uid="uid://sqm4awqkmy15" path="res://scripts/timeline/TTSequence.gd" id="2_xr0ao"]
+[ext_resource type="Script" uid="uid://je0uh5imcf5p" path="res://scripts/timeline/TTParallel.gd" id="3_5ovyv"]
+[ext_resource type="Script" uid="uid://c8qun5tiq8sbu" path="res://scripts/timeline/TTLogMessage.gd" id="3_s5588"]
+[ext_resource type="Script" uid="uid://3r7vf8j7vdhj" path="res://scripts/timeline/TTDelay.gd" id="4_o6pb0"]
 
 [node name="TestScene" type="Node3D"]
 

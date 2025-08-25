@@ -1,6 +1,6 @@
 [gd_resource type="PlaneMesh" load_steps=3 format=3 uid="uid://crk6fpvh5ae3e"]
 
-[ext_resource type="Texture2D" uid="uid://b21q6yrq0va0y" path="res://assets/textures/smoke2.png" id="1_im7uc"]
+[ext_resource type="Texture2D" uid="uid://b21q6yrq0va0y" path="res://scenes/tea/textures/smoke2.png" id="1_im7uc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cw7d3"]
 render_priority = 1

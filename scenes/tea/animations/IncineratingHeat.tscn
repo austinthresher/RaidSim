@@ -1,0 +1,112 @@
+[gd_scene load_steps=13 format=3 uid="uid://cu4i524x2i5rf"]
+
+[ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://scenes/tea/textures/kenney_particle-pack/light_03.png" id="1_bl2o1"]
+[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://scenes/tea/textures/square.png" id="1_h2r1d"]
+[ext_resource type="Script" uid="uid://cqdjwwh6yiq14" path="res://scripts/misc/CPUParticlesOneShot.gd" id="2_1kaii"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gljn3"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.784314)
+albedo_texture = ExtResource("1_bl2o1")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_fr1dj"]
+material = SubResource("StandardMaterial3D_gljn3")
+
+[sub_resource type="Curve" id="Curve_8yrrh"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.694737, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_mu703"]
+offsets = PackedFloat32Array(0, 0.856031, 1)
+colors = PackedColorArray(0.235294, 0.803922, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hthdw"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_h2r1d")
+uv1_offset = Vector3(0, 0.76, 0)
+uv1_triplanar_sharpness = 1.4641e-05
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u8tqq"]
+material = SubResource("StandardMaterial3D_hthdw")
+radial_segments = 8
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="Curve" id="Curve_mdupk"]
+_data = [Vector2(0, 1), 0.0, 0.435882, 0, 0, Vector2(1, 0), -4.20374, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_b2sd2"]
+_data = [Vector2(0, 1), 0.0, 0.435882, 0, 0, Vector2(1, 0), -4.20374, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_pq151"]
+offsets = PackedFloat32Array(0, 0.0453172, 0.848943, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.121569, 0.466667, 1, 1, 0.160486, 0.490295, 1, 0.955696, 1, 1, 1, 0)
+
+[node name="IncineratingHeat" type="Node3D"]
+
+[node name="BallFlash" type="CPUParticles3D" parent="."]
+transform = Transform3D(-3.49691e-07, -8, 0, 8, -3.49691e-07, 0, 0, 0, 8, -2.51476e-07, 8.75309, 0)
+sorting_offset = 1.0
+sorting_use_aabb_center = false
+amount = 20
+explosiveness = 1.0
+local_coords = true
+draw_order = 2
+mesh = SubResource("QuadMesh_fr1dj")
+direction = Vector3(0, 1, 0)
+spread = 0.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 3.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_8yrrh")
+color_ramp = SubResource("Gradient_mu703")
+script = ExtResource("2_1kaii")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(-8.74228e-07, -8, 0, 20, -3.49691e-07, 0, 0, 0, 8, -8.44436e-07, 19.3184, 0)
+explosiveness = 1.0
+randomness = 0.2
+lifetime_randomness = 0.2
+local_coords = true
+draw_order = 2
+mesh = SubResource("CylinderMesh_u8tqq")
+particle_flag_align_y = true
+particle_flag_rotate_y = true
+spread = 0.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.1
+angle_min = -2.0
+angle_max = 2.0
+scale_amount_min = 0.75
+scale_amount_max = 1.5
+split_scale = true
+scale_curve_x = null
+scale_curve_y = SubResource("Curve_mdupk")
+scale_curve_z = SubResource("Curve_b2sd2")
+color_ramp = SubResource("Gradient_pq151")
+script = ExtResource("2_1kaii")

@@ -1,0 +1,103 @@
+[gd_scene load_steps=10 format=3 uid="uid://bplx2pn8skgc7"]
+
+[ext_resource type="Script" uid="uid://bqnh272y1ixv4" path="res://scripts/components/Tween3Scale3D.gd" id="1_8r5ib"]
+[ext_resource type="Shader" uid="uid://bb1omkonr75qd" path="res://shaders/flat.gdshader" id="1_nqr1n"]
+[ext_resource type="Script" uid="uid://brwylnai0d2mk" path="res://scripts/components/Rotate3D.gd" id="2_t7cma"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="3_yrkbl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ul0fr"]
+render_priority = 0
+shader = ExtResource("1_nqr1n")
+shader_parameter/color = Color(0.271143, 1, 0.731712, 1)
+shader_parameter/shading_intensity = 0.47
+shader_parameter/after_low = 0.9
+shader_parameter/after_high = 0.1
+shader_parameter/before_low = 0.0
+shader_parameter/before_high = 1.0
+shader_parameter/shading_exponent = 2.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="SphereMesh" id="SphereMesh_purkp"]
+material = SubResource("ShaderMaterial_ul0fr")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ctqv4"]
+render_priority = 0
+shader = ExtResource("1_nqr1n")
+shader_parameter/color = Color(0.828172, 0.765696, 0.377242, 1)
+shader_parameter/shading_intensity = -1.0
+shader_parameter/after_low = 0.0
+shader_parameter/after_high = 0.13
+shader_parameter/before_low = 0.27
+shader_parameter/before_high = 1.0
+shader_parameter/shading_exponent = 2.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="TorusMesh" id="TorusMesh_qrqup"]
+material = SubResource("ShaderMaterial_ctqv4")
+inner_radius = 0.975
+ring_segments = 4
+
+[sub_resource type="TorusMesh" id="TorusMesh_5e6iu"]
+material = SubResource("ShaderMaterial_ctqv4")
+inner_radius = 0.875
+outer_radius = 0.95
+ring_segments = 4
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Tween3Scale3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+script = ExtResource("1_8r5ib")
+initial_scale_multiplier = Vector3(0, 1, 0)
+third_target_scale = Vector3(0, 0, 0)
+first_duration = 0.25
+first_transition_type = 1
+first_ease_type = 1
+second_duration = 4.75
+third_duration = 0.5
+third_transition_type = 4
+
+[node name="Node3D" type="Node3D" parent="Tween3Scale3D"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 3.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tween3Scale3D/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 0.15)
+mesh = SubResource("SphereMesh_purkp")
+skeleton = NodePath("../../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Tween3Scale3D/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, 0.15)
+mesh = SubResource("SphereMesh_purkp")
+skeleton = NodePath("../../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Tween3Scale3D/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.29)
+mesh = SubResource("SphereMesh_purkp")
+skeleton = NodePath("../../..")
+
+[node name="Rotate3D" type="Node" parent="Tween3Scale3D/Node3D"]
+script = ExtResource("2_t7cma")
+rotation_speed = Vector3(0, 200, 0)
+
+[node name="BallRing" type="MeshInstance3D" parent="Tween3Scale3D/Node3D"]
+transform = Transform3D(0.4, 0, 0, 0, 1, 0, 0, 0, 0.4, 0, 0, 0)
+mesh = SubResource("TorusMesh_qrqup")
+skeleton = NodePath("../../..")
+
+[node name="InnerRing" type="MeshInstance3D" parent="Tween3Scale3D"]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, 0, 0.5, 0)
+mesh = SubResource("TorusMesh_5e6iu")
+skeleton = NodePath("../..")
+
+[node name="OuterRing" type="MeshInstance3D" parent="Tween3Scale3D"]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, 0, 0.5, 0)
+mesh = SubResource("TorusMesh_qrqup")
+skeleton = NodePath("../..")
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("3_yrkbl")
+duration = 5.5

@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://ci05lh47mm3ww"]
 
-[ext_resource type="Script" path="res://scripts/components/AnimatedVisual.gd" id="1_tisei"]
+[ext_resource type="Script" uid="uid://cpfj32ub754uj" path="res://scripts/components/AnimatedVisual.gd" id="1_tisei"]
 
 [sub_resource type="GDScript" id="GDScript_d8fes"]
 resource_name = "PepsiMan"
@@ -13,14 +13,14 @@ func _ready():
     get_child(0).get_active_material(0).next_pass.albedo_color.a = 0.9
 
 var t := 0.0
-func _process(dt : float):
+func _physics_process(dt : float):
     t += dt
     for c in get_children():
         _wiggle_recur(c, t*10)
     if t > 5:
         # just needed a hack to fade him out
-        get_child(0).get_active_material(0).albedo_color.a *= 0.99
-        get_child(0).get_active_material(0).next_pass.albedo_color.a *= 0.9
+        get_child(0).get_active_material(0).albedo_color.a *= 0.95
+        get_child(0).get_active_material(0).next_pass.albedo_color.a *= 0.875
 
 
 func _wiggle_recur(n : Node, a : float):
@@ -597,8 +597,8 @@ tracks/21/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7ls4k"]
 _data = {
-"Die": SubResource("Animation_1iwml"),
-"RESET": SubResource("Animation_kkjla")
+&"Die": SubResource("Animation_1iwml"),
+&"RESET": SubResource("Animation_kkjla")
 }
 
 [node name="PepsiMan" type="Node3D"]

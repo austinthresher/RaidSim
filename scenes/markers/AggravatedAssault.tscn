@@ -1,11 +1,11 @@
 [gd_scene load_steps=21 format=3 uid="uid://bav3jom86evwt"]
 
 [ext_resource type="PackedScene" uid="uid://cf3ppq7r2ya5m" path="res://scenes/tea/animations/TimeStopGears.tscn" id="1_02u5j"]
-[ext_resource type="Texture2D" uid="uid://c2snbfakfnm70" path="res://assets/textures/kenney_particle-pack/spark_02.png" id="5_eamj7"]
-[ext_resource type="Script" path="res://scripts/misc/CPUParticlesOneShot.gd" id="6_b160u"]
-[ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://assets/textures/kenney_particle-pack/light_03.png" id="6_ek534"]
-[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="6_jvwj2"]
-[ext_resource type="Texture2D" uid="uid://cn685g4yk0lc7" path="res://assets/textures/kenney_particle-pack/muzzle_04.png" id="7_tu34m"]
+[ext_resource type="Texture2D" uid="uid://c2snbfakfnm70" path="res://scenes/tea/textures/kenney_particle-pack/spark_02.png" id="5_eamj7"]
+[ext_resource type="Script" uid="uid://cqdjwwh6yiq14" path="res://scripts/misc/CPUParticlesOneShot.gd" id="6_b160u"]
+[ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://scenes/tea/textures/kenney_particle-pack/light_03.png" id="6_ek534"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="6_jvwj2"]
+[ext_resource type="Texture2D" uid="uid://cn685g4yk0lc7" path="res://scenes/tea/textures/kenney_particle-pack/muzzle_04.png" id="7_tu34m"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6fnd5"]
 transparency = 1
@@ -55,7 +55,7 @@ _data = [Vector2(0.00701755, 1), 0.0, 0.0, 0, 0, Vector2(0.245614, 0.24893), 0.6
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_fjr1k"]
-max_value = 10.0
+_limits = [0.0, 10.0, 0.0, 1.0]
 _data = [Vector2(0, 0.912982), 0.0, 0.0, 0, 0, Vector2(0.0807018, 2.4893), 26.5306, 26.5306, 0, 0, Vector2(0.266667, 7.58916), 10.4477, 0.0, 0, 0]
 point_count = 3
 

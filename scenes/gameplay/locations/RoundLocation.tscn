@@ -1,12 +1,11 @@
 [gd_scene load_steps=5 format=3 uid="uid://chx0tnciyplgo"]
 
-[ext_resource type="Script" path="res://scripts/gameplay/locations/RoundLocation.gd" id="1_ljjln"]
-[ext_resource type="Script" path="res://scripts/misc/debug/DebugVisibility.gd" id="1_xmw77"]
+[ext_resource type="Script" uid="uid://b5b3httqkkk11" path="res://scripts/gameplay/locations/RoundLocation.gd" id="1_ljjln"]
+[ext_resource type="Script" uid="uid://dsk2idl11r1ar" path="res://scripts/misc/debug/DebugVisibility.gd" id="1_xmw77"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_eahkj"]
-height = 0.05
-cap_top = false
-cap_bottom = false
+[sub_resource type="TorusMesh" id="TorusMesh_0e8xu"]
+inner_radius = 0.45
+outer_radius = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6apee"]
 cull_mode = 2
@@ -22,7 +21,7 @@ script = ExtResource("1_ljjln")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
-mesh = SubResource("CylinderMesh_eahkj")
+mesh = SubResource("TorusMesh_0e8xu")
 surface_material_override/0 = SubResource("StandardMaterial3D_6apee")
 script = ExtResource("1_xmw77")
 

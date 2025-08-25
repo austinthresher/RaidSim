@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://y8roi45uxe0n"]
+[gd_resource type="Resource" script_class="Status" load_steps=4 format=3 uid="uid://y8roi45uxe0n"]
 
 [ext_resource type="Texture2D" uid="uid://cd7w6i1g8voly" path="res://assets/ui/status/shared_sentence.png" id="1_5t1s8"]
-[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_gf6ky"]
+[ext_resource type="Script" uid="uid://rfwg338vhykq" path="res://scripts/resources/Status.gd" id="2_gf6ky"]
+[ext_resource type="PackedScene" uid="uid://psq6hmmrb327" path="res://scenes/tea/SharedSentenceStack.tscn" id="3_ee035"]
 
 [resource]
 script = ExtResource("2_gf6ky")
@@ -15,3 +16,5 @@ hide_duration = true
 hidden = false
 esuna = false
 is_debuff = true
+stay_when_dead = false
+spawn_on_expiration = ExtResource("3_ee035")

@@ -53,4 +53,3 @@ func animate(forward: Vector2, velocity: Vector2, state: String):
             anim_tree.set("parameters/MoveBlend/blend_amount", move_tween)
 
     prev_state = state
-

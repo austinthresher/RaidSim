@@ -1,10 +1,10 @@
 [gd_scene load_steps=16 format=3 uid="uid://lr3303jh1xpx"]
 
-[ext_resource type="Texture2D" uid="uid://b21q6yrq0va0y" path="res://assets/textures/smoke2.png" id="1_2hbl8"]
-[ext_resource type="Texture2D" uid="uid://b0n71arih08n7" path="res://assets/textures/kenney_particle-pack/twirl_03.png" id="2_y1ere"]
-[ext_resource type="Texture2D" uid="uid://da66swo2sj3f0" path="res://assets/textures/kenney_particle-pack/spark_03.png" id="3_qv0wi"]
+[ext_resource type="Texture2D" uid="uid://b21q6yrq0va0y" path="res://scenes/tea/textures/smoke2.png" id="1_2hbl8"]
+[ext_resource type="Texture2D" uid="uid://b0n71arih08n7" path="res://scenes/tea/textures/kenney_particle-pack/twirl_03.png" id="2_y1ere"]
+[ext_resource type="Texture2D" uid="uid://da66swo2sj3f0" path="res://scenes/tea/textures/kenney_particle-pack/spark_03.png" id="3_qv0wi"]
 [ext_resource type="PackedScene" uid="uid://68u72esfcapi" path="res://scenes/markers/OrbTether.tscn" id="4_epttr"]
-[ext_resource type="Script" path="res://scripts/gameplay/Hitbox.gd" id="5_oq01q"]
+[ext_resource type="Script" uid="uid://dxujfpmdx2k7k" path="res://scripts/gameplay/Hitbox.gd" id="5_oq01q"]
 
 [sub_resource type="GDScript" id="GDScript_munjk"]
 resource_name = "InceptionOrb"
@@ -20,9 +20,9 @@ const statuses = [
 const bubble = preload(\"res://scenes/tea/InceptionBubble.tscn\")
 
 static var status_idx := 0
-const speed := 4.5
+const speed := 4.0
 var following: Node3D = null
-var safe := false
+var damage = 200000
 @onready var tether = %OrbTether
 
 var moving := false
@@ -35,7 +35,7 @@ func _ready() -> void:
         following = tether.other
     else:
         following = Character.target_living(Scene.nodes_in(\"players\").pick_random())
-    await Scene.delay(2.9)
+    await Scene.delay(4.9)
     moving = true
     shrink()
 
@@ -45,16 +45,17 @@ func shrink():
     await Scene.delay(2.0)
     if is_instance_valid(tether):
         tether.visible = false
-    await Scene.delay(2.0)
+    await Scene.delay(4.0)
     var initial_scale = %Particles.scale
     tw = create_tween()
-    tw.tween_property(%Particles, \"scale\", initial_scale * 0.66, 0.25)
+    tw.tween_property(%Particles, \"scale\", initial_scale * 0.75, 0.25)
     await tw.finished
+    damage /= 10
     await Scene.delay(2.0)
     tw = create_tween()
-    tw.tween_property(%Particles, \"scale\", initial_scale * 0.33, 0.25)
+    tw.tween_property(%Particles, \"scale\", initial_scale * 0.5, 0.25)
     await tw.finished
-    safe = true
+    damage /= 10
 
 var velocity := Vector3.ZERO
 func _physics_process(delta: float) -> void:
@@ -65,20 +66,23 @@ func _physics_process(delta: float) -> void:
         if not is_instance_valid(following):
             return
     var target_position = following.global_position
-    await Scene.delay(0.5)
+    await Scene.delay(0.25)
     var dir = global_position.direction_to(target_position)
-    velocity += dir * 0.05
+    velocity += dir * 0.15
     if velocity.length() > 1.0: velocity = velocity.normalized()
     global_position += velocity * delta * speed
-    %Hitbox.global_position = global_position + dir * speed * 0.5
+    %Hitbox.global_position = global_position + dir * speed * 0.25
 
 var exploding := false
 func _on_hitbox_area_entered(area: Area3D) -> void:
-    if not exploding and area.get_parent().is_in_group(\"players\"):
-        exploding = true
-        await Scene.delay(0.75)
-        Scene.instantiate_at(bubble, global_position)
-        queue_free()
+    if area.get_parent().is_in_group(\"players\"):
+        var dmg = damage
+        await Scene.delay(0.33)
+        area.get_parent().take_damage(dmg, \"Aetheroplasm\")
+        if not exploding:
+            exploding = true
+            Scene.instantiate_at(bubble, global_position)
+            queue_free()
 "
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q5kfv"]
@@ -222,7 +226,7 @@ color_ramp = SubResource("Gradient_uixyg")
 [node name="Hitbox" type="Area3D" parent="."]
 unique_name_in_owner = true
 script = ExtResource("5_oq01q")
-radius = 3.0
+radius = 1.5
 editor_preview = 1
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

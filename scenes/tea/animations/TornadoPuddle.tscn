@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://dg3o6mjbajyga"]
 
-[ext_resource type="Script" path="res://scripts/components/ColorChange.gd" id="1_krq3p"]
-[ext_resource type="Texture2D" uid="uid://dwmhlt1x6av1x" path="res://assets/textures/circle.png" id="1_nlyhi"]
-[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="3_71bhq"]
+[ext_resource type="Script" uid="uid://cuxlq1gbyro0q" path="res://scripts/components/ColorChange.gd" id="1_krq3p"]
+[ext_resource type="Texture2D" uid="uid://dwmhlt1x6av1x" path="res://scenes/tea/textures/circle.png" id="1_nlyhi"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="3_71bhq"]
 
 [sub_resource type="Gradient" id="Gradient_tupym"]
 offsets = PackedFloat32Array(0, 0.539106, 1)

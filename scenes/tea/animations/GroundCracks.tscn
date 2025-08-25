@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://dxfxhgjv0oagi"]
 
-[ext_resource type="Script" path="res://scripts/components/ColorChange.gd" id="1_q56ci"]
-[ext_resource type="Texture2D" uid="uid://suf0otffwbin" path="res://assets/textures/cracks.png" id="2_ao5od"]
+[ext_resource type="Script" uid="uid://cuxlq1gbyro0q" path="res://scripts/components/ColorChange.gd" id="1_q56ci"]
+[ext_resource type="Texture2D" uid="uid://suf0otffwbin" path="res://scenes/tea/textures/cracks.png" id="2_ao5od"]
 
 [sub_resource type="Gradient" id="Gradient_uit13"]
 offsets = PackedFloat32Array(0, 0.221219, 0.478555, 0.848758, 1)

@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://68u72esfcapi"]
 
-[ext_resource type="Script" path="res://scripts/misc/Tether.gd" id="1_0vov8"]
-[ext_resource type="Texture2D" uid="uid://bdgpt68lr2xgr" path="res://assets/textures/orb tether.png" id="2_hu8bx"]
+[ext_resource type="Script" uid="uid://cx7cp2l8aw1wp" path="res://scripts/misc/Tether.gd" id="1_0vov8"]
+[ext_resource type="Texture2D" uid="uid://bdgpt68lr2xgr" path="res://scenes/tea/textures/orb tether.png" id="2_hu8bx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_760xc"]
 resource_local_to_scene = true

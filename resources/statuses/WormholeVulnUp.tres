@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://ciuut11u1jdhi"]
+
+[ext_resource type="Texture2D" uid="uid://n6cb0qsxm3qf" path="res://assets/ui/status/vuln_up.png" id="1_w16i2"]
+[ext_resource type="Script" uid="uid://rfwg338vhykq" path="res://scripts/resources/Status.gd" id="2_p42rj"]
+
+[resource]
+script = ExtResource("2_p42rj")
+display_name = "Vulnerability Up"
+icon = ExtResource("1_w16i2")
+tooltip = "Damage taken is increased"
+unique_name = &"vuln_up"
+multiple_behavior = 2
+duration = 2.0
+hide_duration = false
+hidden = false
+esuna = false
+is_debuff = true
+stay_when_dead = false

@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://bdc26xrbjkrh3"]
 
 [ext_resource type="PackedScene" uid="uid://dhidb6qq42u1v" path="res://scenes/gameplay/Character.tscn" id="1_vjhsm"]
-[ext_resource type="Script" path="res://scripts/gameplay/BotLowLevelController.gd" id="2_3e0m0"]
-[ext_resource type="Script" path="res://scripts/gameplay/BotHighLevelController.gd" id="3_egnkl"]
+[ext_resource type="Script" uid="uid://bdc2nnn5libpk" path="res://scripts/gameplay/BotLowLevelController.gd" id="2_3e0m0"]
+[ext_resource type="Script" uid="uid://bibhppokjyf2m" path="res://scripts/gameplay/BotHighLevelController.gd" id="3_egnkl"]
 
 [node name="NewBot" instance=ExtResource("1_vjhsm")]
 

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Status" load_steps=4 format=3 uid="uid://bjl3232bmvk5w"]
+
+[ext_resource type="Script" uid="uid://rfwg338vhykq" path="res://scripts/resources/Status.gd" id="1_5c1c2"]
+[ext_resource type="PackedScene" uid="uid://d31r56nckdr10" path="res://scenes/tea/Stack8.tscn" id="2_46ght"]
+[ext_resource type="PackedScene" uid="uid://b6ghv21bml3g2" path="res://scenes/markers/StackMarker.tscn" id="3_37p1m"]
+
+[resource]
+script = ExtResource("1_5c1c2")
+display_name = "Stack"
+tooltip = ""
+unique_name = &"stack"
+multiple_behavior = 0
+duration = 5.5
+hide_duration = true
+hidden = true
+esuna = false
+is_debuff = true
+stay_when_dead = false
+visual_effect = ExtResource("3_37p1m")
+spawn_on_expiration = ExtResource("2_46ght")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://dr8vqr58tujg4"]
+
+[ext_resource type="Script" uid="uid://rfwg338vhykq" path="res://scripts/resources/Status.gd" id="1_35w0q"]
+[ext_resource type="Texture2D" uid="uid://bxg55pd7b2d4u" path="res://assets/ui/status/vuln_down.png" id="1_nvmsk"]
+
+[resource]
+script = ExtResource("1_35w0q")
+display_name = "Vulnerability Down"
+icon = ExtResource("1_nvmsk")
+tooltip = "Damage taken from all sources is reduced."
+unique_name = &"vuln_down"
+multiple_behavior = 3
+duration = 0.0
+hide_duration = false
+hidden = false
+esuna = false
+is_debuff = false
+stay_when_dead = false

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Status" load_steps=4 format=3 uid="uid://cthlvd1tqqpxh"]
 
 [ext_resource type="Texture2D" uid="uid://c0wdfwrkeddx8" path="res://assets/ui/status/aggravated_assault.png" id="1_dwe0a"]
-[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="1_mshfg"]
+[ext_resource type="Script" uid="uid://rfwg338vhykq" path="res://scripts/resources/Status.gd" id="1_mshfg"]
 [ext_resource type="PackedScene" uid="uid://27nur4oned7h" path="res://scenes/tea/AggravatedAssaultVulns.tscn" id="3_pex45"]
 
 [resource]
@@ -16,4 +16,5 @@ hide_duration = true
 hidden = false
 esuna = false
 is_debuff = true
+stay_when_dead = false
 spawn_on_expiration = ExtResource("3_pex45")

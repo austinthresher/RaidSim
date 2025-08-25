@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://dnpkntshdu4xp"]
 
-[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_t2jq2"]
-[ext_resource type="Script" path="res://scripts/gameplay/statuses/TetherConnector.gd" id="3_a3qvd"]
+[ext_resource type="Script" uid="uid://rfwg338vhykq" path="res://scripts/resources/Status.gd" id="2_t2jq2"]
+[ext_resource type="Script" uid="uid://vttyloax24b4" path="res://scripts/gameplay/statuses/TetherConnector.gd" id="3_a3qvd"]
 
 [resource]
 script = ExtResource("2_t2jq2")
@@ -14,4 +14,5 @@ hide_duration = false
 hidden = true
 esuna = false
 is_debuff = true
+stay_when_dead = false
 status_script = ExtResource("3_a3qvd")

@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://psq6hmmrb327"]
+
+[ext_resource type="PackedScene" uid="uid://ca6uvn8r2lycv" path="res://scenes/markers/SharedSentence.tscn" id="1_c2t1w"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="2_cmefl"]
+
+[sub_resource type="GDScript" id="GDScript_o2kru"]
+resource_name = "SharedSentenceStack"
+script/source = "extends Node3D
+
+const vuln = preload(\"res://resources/statuses/LCPhysVulnStatus.tres\")
+
+func _ready():
+    var ps = Scene.nodes_in(\"players\")
+    var near = ps.filter(func(x): return Util.pos(x).distance_to(global_position) < 7)
+    var alive = near.filter(func(x): return x.alive)
+    if alive:
+        var dmg = 18000 / alive.size()
+        for p in alive:
+            p.take_damage(dmg, \"Shared Sentence\")
+            p.add_status(vuln)
+"
+
+[node name="SharedSentenceStack" type="Node3D"]
+script = SubResource("GDScript_o2kru")
+
+[node name="SharedSentence" parent="." instance=ExtResource("1_c2t1w")]
+
+[node name="DummySnapshot" type="Area3D" parent="."]
+script = ExtResource("2_cmefl")
+radius = 8.0

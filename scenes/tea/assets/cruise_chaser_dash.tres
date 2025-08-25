@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://doetbb7wyyrt8"]
 
-[ext_resource type="Texture2D" uid="uid://suf0otffwbin" path="res://assets/textures/cracks.png" id="1_mb4wq"]
+[ext_resource type="Texture2D" uid="uid://suf0otffwbin" path="res://scenes/tea/textures/cracks.png" id="1_mb4wq"]
 
 [resource]
 transparency = 2

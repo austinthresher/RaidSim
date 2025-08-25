@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://dqur8oqxp3sxp"]
 
-[ext_resource type="Texture2D" uid="uid://clwxida7ae8rg" path="res://assets/textures/grid.png" id="2_xi7d1"]
+[ext_resource type="Texture2D" uid="uid://clwxida7ae8rg" path="res://scenes/tea/textures/grid.png" id="2_xi7d1"]
 [ext_resource type="PackedScene" uid="uid://bl1s1522x438r" path="res://scenes/gameplay/NewPlayer.tscn" id="2_xpm3i"]
 [ext_resource type="PackedScene" uid="uid://chceehblv74i" path="res://scenes/gameplay/PlayerInput.tscn" id="3_rwuak"]
 

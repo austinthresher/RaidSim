@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bdssubi11blsp"]
 
-[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/textures/square.png" id="1_a5tpy"]
+[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://scenes/tea/textures/square.png" id="1_a5tpy"]
 
 [resource]
 resource_local_to_scene = true

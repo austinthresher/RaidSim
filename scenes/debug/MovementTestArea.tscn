@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_yeemg"]
 [ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_qyqat"]
-[ext_resource type="Texture2D" uid="uid://clwxida7ae8rg" path="res://assets/textures/grid.png" id="3_12t58"]
-[ext_resource type="Script" path="res://scripts/gameplay/Director.gd" id="4_u21pp"]
+[ext_resource type="Texture2D" uid="uid://clwxida7ae8rg" path="res://scenes/tea/textures/grid.png" id="3_12t58"]
+[ext_resource type="Script" uid="uid://et681giy8ffy" path="res://scripts/gameplay/Director.gd" id="4_u21pp"]
 [ext_resource type="PackedScene" uid="uid://bfexexrr3qloa" path="res://scenes/common/waymarks/WaymarkA.tscn" id="5_8y363"]
 [ext_resource type="PackedScene" uid="uid://cdf2fls1srkuo" path="res://scenes/common/waymarks/WaymarkB.tscn" id="6_b5cgm"]
 

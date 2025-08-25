@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="Status" load_steps=6 format=3 uid="uid://cgd0uptwp405u"]
 
 [ext_resource type="Texture2D" uid="uid://coi8kxln2bws7" path="res://assets/ui/status/restraining_order.png" id="1_isfg4"]
-[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="2_urlwp"]
+[ext_resource type="Script" uid="uid://rfwg338vhykq" path="res://scripts/resources/Status.gd" id="2_urlwp"]
 [ext_resource type="PackedScene" uid="uid://drkbpkm5i1eko" path="res://scenes/markers/FarTether.tscn" id="3_0peoy"]
 [ext_resource type="PackedScene" uid="uid://bav3jom86evwt" path="res://scenes/markers/AggravatedAssault.tscn" id="3_8pg2a"]
-[ext_resource type="Script" path="res://scripts/gameplay/statuses/ProximityTether.gd" id="4_puu7v"]
+[ext_resource type="Script" uid="uid://b0vgasfoso4mm" path="res://scripts/gameplay/statuses/ProximityTether.gd" id="4_puu7v"]
 
 [resource]
 script = ExtResource("2_urlwp")
@@ -18,6 +18,7 @@ hide_duration = true
 hidden = false
 esuna = false
 is_debuff = true
+stay_when_dead = false
 visual_effect = ExtResource("3_0peoy")
 spawn_on_expiration = ExtResource("3_8pg2a")
 status_script = ExtResource("4_puu7v")

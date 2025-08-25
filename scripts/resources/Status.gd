@@ -43,6 +43,8 @@ enum MultipleBehavior { ## How to resolve multiple applications of a [Status]
 ## Debuffs are shown first in the party list
 @export var is_debuff : bool = false
 
+@export var stay_when_dead : bool = false
+
 ## This scene will be added to an [Entity] when they gain this [Status].
 ## It will not be removed automatically.
 ## The root node is assumed to be a [Node3D].

@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://dy8tf2kgosktb"]
+
+[ext_resource type="Shader" uid="uid://5wgqbdg0jmvh" path="res://shaders/line_art.gdshader" id="1_1mynb"]
+[ext_resource type="Script" uid="uid://ba5vvfdyb805l" path="res://scripts/resources/ToonMaterial.gd" id="2_ykgt3"]
+[ext_resource type="Shader" uid="uid://bb1omkonr75qd" path="res://shaders/flat.gdshader" id="3_bcwvy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_55sxf"]
+render_priority = 0
+shader = ExtResource("1_1mynb")
+shader_parameter/edge_low = 0.0
+shader_parameter/edge_high = 1.0
+shader_parameter/edge_intensity = 1.0
+shader_parameter/line_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_we6y5"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_55sxf")
+shader = ExtResource("3_bcwvy")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/shading_intensity = 0.58
+shader_parameter/after_low = 0.2
+shader_parameter/after_high = 0.5
+shader_parameter/before_low = 0.4
+shader_parameter/before_high = 0.7
+shader_parameter/shading_exponent = 2.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+script = ExtResource("2_ykgt3")
+
+[sub_resource type="BoxMesh" id="BoxMesh_kn1n3"]
+material = SubResource("ShaderMaterial_we6y5")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_kn1n3")

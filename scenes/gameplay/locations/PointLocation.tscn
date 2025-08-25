@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://cpvcrhyu0il41"]
 
-[ext_resource type="Script" path="res://scripts/misc/debug/DebugVisibility.gd" id="1_fvgyq"]
-[ext_resource type="Script" path="res://scripts/gameplay/locations/PointLocation.gd" id="1_qn38i"]
+[ext_resource type="Script" uid="uid://dsk2idl11r1ar" path="res://scripts/misc/debug/DebugVisibility.gd" id="1_fvgyq"]
+[ext_resource type="Script" uid="uid://8gma3nnmqrgk" path="res://scripts/gameplay/locations/PointLocation.gd" id="1_qn38i"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2ru4o"]
 shading_mode = 0

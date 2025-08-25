@@ -1,0 +1,635 @@
+[gd_scene load_steps=43 format=3 uid="uid://bn2ipb344llw1"]
+
+[ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="1_pu0rm"]
+[ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="2_dxm6u"]
+[ext_resource type="Material" uid="uid://b5lsiyhu8110b" path="res://assets/materials/desaturated_shader.tres" id="3_qqqxy"]
+[ext_resource type="PackedScene" uid="uid://bn8gqwvghodnb" path="res://scenes/tea/AlexPrimeArena.tscn" id="4_7o20d"]
+[ext_resource type="Script" uid="uid://kblg3miaham5" path="res://scripts/ai/TEA_Wormhole_AI.gd" id="6_od7e7"]
+[ext_resource type="Script" uid="uid://et681giy8ffy" path="res://scripts/gameplay/Director.gd" id="7_hdq0w"]
+[ext_resource type="PackedScene" uid="uid://cpvcrhyu0il41" path="res://scenes/gameplay/locations/PointLocation.tscn" id="7_puxuq"]
+[ext_resource type="PackedScene" uid="uid://05rvk73aqyy1" path="res://scenes/gameplay/locations/SpreadLocation.tscn" id="10_25sof"]
+[ext_resource type="Script" uid="uid://bx3f144ry3wla" path="res://scripts/timeline/TTRandomChoice.gd" id="12_7h5r5"]
+[ext_resource type="PackedScene" uid="uid://dc6wcgw8hgbw8" path="res://scenes/tea/CruiseChaser.tscn" id="14_h1s1v"]
+[ext_resource type="PackedScene" uid="uid://iumfatlntg2e" path="res://scenes/tea/BruteJustice.tscn" id="15_6fvwr"]
+[ext_resource type="Script" uid="uid://bhbbu6rl6gxh2" path="res://scripts/timeline/TTAddToEnemyList.gd" id="16_ekncb"]
+[ext_resource type="Script" uid="uid://coq06tlhsfn45" path="res://scripts/timeline/TTEnemyCast.gd" id="17_lt1m3"]
+[ext_resource type="PackedScene" uid="uid://chx0tnciyplgo" path="res://scenes/gameplay/locations/RoundLocation.tscn" id="18_jgqga"]
+[ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/locations/DirectionalLocation.tscn" id="21_a8x45"]
+[ext_resource type="Script" uid="uid://xion27nkkidp" path="res://scripts/timeline/TTSpawnAtNode.gd" id="21_b03kv"]
+[ext_resource type="PackedScene" uid="uid://ciynkn8kh4cet" path="res://scenes/tea/AlexPrime.tscn" id="22_hh7vh"]
+[ext_resource type="PackedScene" uid="uid://ywa6keq8yp4" path="res://scenes/tea/Chakram.tscn" id="23_i8pn4"]
+[ext_resource type="Script" uid="uid://dg8muf3ynfco6" path="res://scripts/timeline/Timeline.gd" id="23_xisif"]
+[ext_resource type="Script" uid="uid://sqm4awqkmy15" path="res://scripts/timeline/TTSequence.gd" id="24_e30kk"]
+[ext_resource type="Resource" uid="uid://bv7dmveriap1x" path="res://resources/statuses/limitcut/LC1Status.tres" id="24_rgg04"]
+[ext_resource type="Script" uid="uid://nj2e77kofwep" path="res://scripts/timeline/TTMoveRelative.gd" id="24_yi1l2"]
+[ext_resource type="Resource" uid="uid://cfsge68dqwo63" path="res://resources/statuses/limitcut/LC2Status.tres" id="25_qkvnp"]
+[ext_resource type="Resource" uid="uid://u1t0667b3kmu" path="res://resources/statuses/limitcut/LC3Status.tres" id="26_i1ds7"]
+[ext_resource type="Script" uid="uid://dmt322k658peo" path="res://scripts/timeline/TTEvent.gd" id="27_224p0"]
+[ext_resource type="Resource" uid="uid://ca5840aaif7v8" path="res://resources/statuses/limitcut/LC4Status.tres" id="27_f3ptq"]
+[ext_resource type="Script" uid="uid://3r7vf8j7vdhj" path="res://scripts/timeline/TTDelay.gd" id="28_kc0gs"]
+[ext_resource type="Resource" uid="uid://b3ix56nb2jaq7" path="res://resources/statuses/limitcut/LC5Status.tres" id="28_ml3nj"]
+[ext_resource type="Resource" uid="uid://dmx0vdw6qgfw" path="res://resources/statuses/limitcut/LC6Status.tres" id="29_2kx1q"]
+[ext_resource type="Script" uid="uid://dn0bc83q14tk2" path="res://scripts/timeline/TTFreeGroup.gd" id="30_eajuy"]
+[ext_resource type="Resource" uid="uid://dxdqi8mwah5bv" path="res://resources/statuses/limitcut/LC7Status.tres" id="30_wvyqa"]
+[ext_resource type="Resource" uid="uid://c4bjspliua6nl" path="res://resources/statuses/limitcut/LC8Status.tres" id="31_psykm"]
+[ext_resource type="PackedScene" uid="uid://bwsybuqkr1x5" path="res://scenes/tea/Wormhole.tscn" id="33_ak21w"]
+[ext_resource type="PackedScene" uid="uid://hwhs1k16d6m6" path="res://scenes/tea/Sacrament.tscn" id="33_awvsx"]
+[ext_resource type="Resource" uid="uid://bjl3232bmvk5w" path="res://resources/statuses/Stack8Status.tres" id="34_fuw5p"]
+[ext_resource type="Resource" uid="uid://cyjy8hre16h06" path="res://resources/statuses/EnumerationStatus.tres" id="35_kindv"]
+[ext_resource type="Script" uid="uid://c8qun5tiq8sbu" path="res://scripts/timeline/TTLogMessage.gd" id="37_tbc8w"]
+[ext_resource type="Script" uid="uid://bkuk211bjuwcr" path="res://scripts/timeline/TTAssignStatuses.gd" id="39_pf6gy"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vcmyr"]
+sky_top_color = Color(0.70176, 0.6912, 0.72, 1)
+sky_horizon_color = Color(0.81, 0.71874, 0.5994, 1)
+sky_curve = 0.15529
+ground_bottom_color = Color(0.454902, 0.509804, 0.541176, 1)
+ground_horizon_color = Color(0.78, 0.702, 0.624, 1)
+ground_curve = 0.288398
+
+[sub_resource type="Sky" id="Sky_p0vj2"]
+sky_material = SubResource("ProceduralSkyMaterial_vcmyr")
+
+[sub_resource type="Environment" id="Environment_ij5tv"]
+background_mode = 2
+sky = SubResource("Sky_p0vj2")
+sky_custom_fov = 78.0
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.960784, 0.941176, 1)
+reflected_light_source = 2
+tonemap_mode = 3
+adjustment_contrast = 1.09
+
+[sub_resource type="GDScript" id="GDScript_5bf2c"]
+resource_name = "CCTimer"
+script/source = "extends Timer
+
+const CC = preload(\"res://scenes/tea/CruiseChaser.tscn\")
+
+var counter = 1
+
+func _on_initial_start_timeout():
+    start(5.75)
+
+#func bj_cc_entrance():
+#    var cc = CC.instantiate()
+#    cc.position = Vector3(4, 5, 0)
+#    cc.rotation.y = PI
+#    add_child(cc)
+
+func _on_timeout():
+    if counter == 9:
+        Events.notify(\"tea_lc_finish\")
+        stop()
+        return
+    else:
+        start(4.65)
+    var ps = get_tree().get_nodes_in_group(\"players\")
+    var cc
+    var target = null
+    for p in ps:
+        ## FIXME: This is brittle
+        var lc = p.find_child(\"LimitCutMarker\", true, false)
+        if lc.number == counter:
+            cc = CC.instantiate()
+            cc.slash_target = Character.target_living(p)
+            add_child(cc)
+        elif lc.number == counter+1:
+            target = Character.target_living(p)
+    counter += 2
+    cc.dash_target = target
+
+"
+
+[node name="Main" type="Node3D"]
+
+[node name="ScreenFade" parent="." instance=ExtResource("1_pu0rm")]
+unique_name_in_owner = true
+
+[node name="HUD" parent="." instance=ExtResource("2_dxm6u")]
+unique_name_in_owner = true
+
+[node name="ScreenTint" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 0
+visible = false
+
+[node name="Container" type="VBoxContainer" parent="ScreenTint"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="ScreenTint/Container"]
+material = ExtResource("3_qqqxy")
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Color" type="CanvasModulate" parent="ScreenTint"]
+color = Color(0.996078, 0.956863, 0.886275, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ij5tv")
+
+[node name="AlexPrimeArena" parent="." instance=ExtResource("4_7o20d")]
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1.14286, 0, 0, 0, 1, 0, 0, 0, 1.14286, 0, 0, 0)
+gizmo_extents = 2.0
+
+[node name="Director" type="Node" parent="."]
+script = ExtResource("7_hdq0w")
+bot_ai_script = ExtResource("6_od7e7")
+duty_level = 80
+
+[node name="PointsOfInterest" type="Node3D" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="SacramentSpawn" parent="PointsOfInterest" instance=ExtResource("21_a8x45")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30.898)
+
+[node name="NE6" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7114, 0, -4.43934)
+precision = 0.1
+
+[node name="NE8" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5291, 0, -4.98717)
+precision = 0.1
+
+[node name="SE6" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7114, 0, 4.02601)
+precision = 0.1
+
+[node name="SE8" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2851, 0, 4.02601)
+precision = 0.1
+
+[node name="NW5" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.711, 0, -4.439)
+precision = 0.1
+
+[node name="NW7" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.6863, 0, -4.439)
+precision = 0.1
+
+[node name="SW5" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.711, 0, 4.026)
+precision = 0.1
+
+[node name="SW7" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5008, 0, 4.026)
+precision = 0.1
+
+[node name="OddS" parent="PointsOfInterest" instance=ExtResource("21_a8x45")]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, -16.7185, -9.53674e-07, 16.7374)
+
+[node name="OddN" parent="PointsOfInterest" instance=ExtResource("21_a8x45")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -16.4493, 0, -16.4683)
+
+[node name="EvenN" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 16.426, 0, -16.445)
+precision = 0.1
+
+[node name="EvenSJump" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 15.4, 0, 15.419)
+precision = 0.1
+
+[node name="OddSJump" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -15.2976, 0, 15.3166)
+precision = 0.1
+
+[node name="EvenS" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 16.7436, 0, 16.7626)
+precision = 0.1
+
+[node name="EvenSSacrament" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 19.0622, 0, 12.7594)
+
+[node name="OddSSacrament" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -19.062, 0, 12.759)
+
+[node name="WormholeSW" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, 5.5)
+
+[node name="WormholeNW" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, -5.5)
+
+[node name="WormholeSE" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, 5.5)
+
+[node name="WormholeNE" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -5.5)
+
+[node name="WChakram" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 0)
+
+[node name="EChakram" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 0)
+
+[node name="SChakram" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)
+
+[node name="ESpawn" parent="PointsOfInterest" instance=ExtResource("21_a8x45")]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 19.134, 0, -19.0019)
+
+[node name="WSpawn" parent="PointsOfInterest" instance=ExtResource("21_a8x45")]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, -19.0857, 0, -19.0731)
+
+[node name="NumberSpread" parent="PointsOfInterest" instance=ExtResource("18_jgqga")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, -0.0146961, 0, 0)
+
+[node name="EvenChakramSafe" parent="PointsOfInterest" instance=ExtResource("18_jgqga")]
+transform = Transform3D(1.00519, 0, -1.37341, 0, 1, 0, 2.28902, 0, 0.603113, 20.687, 0, -9.65651)
+
+[node name="EvenWait" parent="PointsOfInterest" instance=ExtResource("18_jgqga")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, 21, 0, 0)
+
+[node name="OddWait" parent="PointsOfInterest" instance=ExtResource("18_jgqga")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, -21, 0, 0)
+
+[node name="OddChakramSafe" parent="PointsOfInterest" instance=ExtResource("18_jgqga")]
+transform = Transform3D(1.00487, 0, 1.37349, 0, 1, 0, -2.28916, 0, 0.602922, -20.687, 0, -9.657)
+
+[node name="EEnum" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="EEnumSpread" parent="PointsOfInterest/EEnum" groups=["enum_spread"] instance=ExtResource("10_25sof")]
+spread_distance = 10.0
+spread_from = "dps"
+spread_response = 0.1
+return_response = 0.1
+
+[node name="TankEnum" parent="PointsOfInterest/EEnum/EEnumSpread" instance=ExtResource("18_jgqga")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0)
+
+[node name="WEnum" parent="PointsOfInterest" instance=ExtResource("7_puxuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+
+[node name="WEnumSpread" parent="PointsOfInterest/WEnum" groups=["enum_spread"] instance=ExtResource("10_25sof")]
+spread_distance = 10.0
+spread_from = "dps"
+spread_response = 0.1
+return_response = 0.1
+
+[node name="HealerEnum" parent="PointsOfInterest/WEnum/WEnumSpread" instance=ExtResource("18_jgqga")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0)
+
+[node name="NoEnum" parent="PointsOfInterest" instance=ExtResource("18_jgqga")]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0, -6.98197)
+
+[node name="Timeline" type="Node" parent="."]
+script = ExtResource("23_xisif")
+
+[node name="Wormhole" type="Node" parent="Timeline"]
+script = ExtResource("24_e30kk")
+
+[node name="TTRandomChoice" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("12_7h5r5")
+
+[node name="CCE BJW" type="Node" parent="Timeline/Wormhole/TTRandomChoice"]
+script = ExtResource("24_e30kk")
+
+[node name="CCE" type="Node" parent="Timeline/Wormhole/TTRandomChoice/CCE BJW" node_paths=PackedStringArray("location")]
+script = ExtResource("21_b03kv")
+scene = ExtResource("14_h1s1v")
+group = "cc"
+location = NodePath("../../../../../PointsOfInterest/ESpawn")
+
+[node name="BJW" type="Node" parent="Timeline/Wormhole/TTRandomChoice/CCE BJW" node_paths=PackedStringArray("location")]
+script = ExtResource("21_b03kv")
+scene = ExtResource("15_6fvwr")
+group = "bj"
+location = NodePath("../../../../../PointsOfInterest/WSpawn")
+
+[node name="TTEvent" type="Node" parent="Timeline/Wormhole/TTRandomChoice/CCE BJW"]
+script = ExtResource("27_224p0")
+event_name = "bj14"
+
+[node name="CCW BJE" type="Node" parent="Timeline/Wormhole/TTRandomChoice"]
+script = ExtResource("24_e30kk")
+
+[node name="CCW" type="Node" parent="Timeline/Wormhole/TTRandomChoice/CCW BJE" node_paths=PackedStringArray("location")]
+script = ExtResource("21_b03kv")
+scene = ExtResource("14_h1s1v")
+group = "cc"
+location = NodePath("../../../../../PointsOfInterest/WSpawn")
+
+[node name="BJE" type="Node" parent="Timeline/Wormhole/TTRandomChoice/CCW BJE" node_paths=PackedStringArray("location")]
+script = ExtResource("21_b03kv")
+scene = ExtResource("15_6fvwr")
+group = "bj"
+location = NodePath("../../../../../PointsOfInterest/ESpawn")
+
+[node name="TTEvent2" type="Node" parent="Timeline/Wormhole/TTRandomChoice/CCW BJE"]
+script = ExtResource("27_224p0")
+event_name = "bj23"
+
+[node name="TTAddToEnemyList" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("16_ekncb")
+enemy_name = "Alexander Prime"
+letter = "A"
+
+[node name="TTAddToEnemyList2" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("16_ekncb")
+enemy_name = "Brute Justice"
+letter = "B"
+
+[node name="TTAddToEnemyList3" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("16_ekncb")
+enemy_name = "Cruise Chaser"
+letter = "C"
+
+[node name="TTEnemyCast" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("17_lt1m3")
+letter = "C"
+cast_name = "Limit Cut"
+cast_duration = 1.7
+
+[node name="Initial Delay" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 2.3
+
+[node name="TTEnemyCast2" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("17_lt1m3")
+letter = "B"
+cast_name = "Link Up"
+cast_duration = 2.7
+
+[node name="Initial Delay2" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 2.7
+
+[node name="TTEnemyCast3" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("17_lt1m3")
+letter = "A"
+cast_name = "Void of Repentance"
+cast_duration = 2.7
+
+[node name="Chakram1" type="Node" parent="Timeline/Wormhole" node_paths=PackedStringArray("location")]
+script = ExtResource("21_b03kv")
+scene = ExtResource("23_i8pn4")
+group = "chakram"
+location = NodePath("../../../PointsOfInterest/SChakram")
+offset = Vector3(0, 10, 0)
+
+[node name="TTRandomChoice3" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("12_7h5r5")
+
+[node name="Chakram2" type="Node" parent="Timeline/Wormhole/TTRandomChoice3" node_paths=PackedStringArray("location")]
+script = ExtResource("21_b03kv")
+scene = ExtResource("23_i8pn4")
+group = "chakram"
+location = NodePath("../../../../PointsOfInterest/EChakram")
+offset = Vector3(0, 10, 0)
+
+[node name="Chakram3" type="Node" parent="Timeline/Wormhole/TTRandomChoice3" node_paths=PackedStringArray("location")]
+script = ExtResource("21_b03kv")
+scene = ExtResource("23_i8pn4")
+group = "chakram"
+location = NodePath("../../../../PointsOfInterest/WChakram")
+offset = Vector3(0, 10, 0)
+
+[node name="TTMoveRelative" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("24_yi1l2")
+group_to_move = "chakram"
+relative_destination = Vector3(0, -10, 0)
+transition_type = 7
+ease_type = 1
+duration = 0.5
+
+[node name="TTAddToEnemyList4" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("16_ekncb")
+enemy_name = "Steam Chakram"
+letter = "D"
+
+[node name="TTAddToEnemyList5" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("16_ekncb")
+enemy_name = "Steam Chakram"
+letter = "E"
+
+[node name="TTAssignStatuses" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("39_pf6gy")
+reassign_when_invalid = false
+slot1_group = "players"
+slot1_status = ExtResource("24_rgg04")
+slot2_group = "players"
+slot2_status = ExtResource("25_qkvnp")
+slot3_group = "players"
+slot3_status = ExtResource("26_i1ds7")
+slot4_group = "players"
+slot4_status = ExtResource("27_f3ptq")
+slot5_group = "players"
+slot5_status = ExtResource("28_ml3nj")
+slot6_group = "players"
+slot6_status = ExtResource("29_2kx1q")
+slot7_group = "players"
+slot7_status = ExtResource("30_wvyqa")
+slot8_group = "players"
+slot8_status = ExtResource("31_psykm")
+
+[node name="tea_lc_numbers" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("27_224p0")
+event_name = "tea_lc_numbers"
+
+[node name="TTMoveRelative2" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("24_yi1l2")
+group_to_move = "cc"
+relative_destination = Vector3(0, 40, 0)
+transition_type = 1
+ease_type = 0
+duration = 0.5
+
+[node name="TTFreeGroup" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("30_eajuy")
+group_name = "cc"
+
+[node name="After Numbers Delay" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 2.0
+
+[node name="TTEnemyCast4" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("17_lt1m3")
+letter = "E"
+cast_name = "Eye of the Chakram"
+cast_duration = 4.0
+
+[node name="TTEnemyCast5" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("17_lt1m3")
+letter = "D"
+cast_name = "Eye of the Chakram"
+cast_duration = 4.0
+
+[node name="Wormhole Delay" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 1.5
+
+[node name="TTRandomChoice2" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("12_7h5r5")
+
+[node name="NE SW" type="Node" parent="Timeline/Wormhole/TTRandomChoice2"]
+script = ExtResource("24_e30kk")
+
+[node name="TTSpawnAtNode" type="Node" parent="Timeline/Wormhole/TTRandomChoice2/NE SW" node_paths=PackedStringArray("location")]
+script = ExtResource("21_b03kv")
+scene = ExtResource("33_ak21w")
+group = "wormhole"
+location = NodePath("../../../../../PointsOfInterest/WormholeNE")
+
+[node name="TTSpawnAtNode2" type="Node" parent="Timeline/Wormhole/TTRandomChoice2/NE SW" node_paths=PackedStringArray("location")]
+script = ExtResource("21_b03kv")
+scene = ExtResource("33_ak21w")
+group = "wormhole"
+location = NodePath("../../../../../PointsOfInterest/WormholeSW")
+
+[node name="TTEvent" type="Node" parent="Timeline/Wormhole/TTRandomChoice2/NE SW"]
+script = ExtResource("27_224p0")
+event_name = "wormhole_nesw"
+
+[node name="SE NW" type="Node" parent="Timeline/Wormhole/TTRandomChoice2"]
+script = ExtResource("24_e30kk")
+
+[node name="TTSpawnAtNode2" type="Node" parent="Timeline/Wormhole/TTRandomChoice2/SE NW" node_paths=PackedStringArray("location")]
+script = ExtResource("21_b03kv")
+scene = ExtResource("33_ak21w")
+group = "wormhole"
+location = NodePath("../../../../../PointsOfInterest/WormholeSE")
+
+[node name="TTSpawnAtNode" type="Node" parent="Timeline/Wormhole/TTRandomChoice2/SE NW" node_paths=PackedStringArray("location")]
+script = ExtResource("21_b03kv")
+scene = ExtResource("33_ak21w")
+group = "wormhole"
+location = NodePath("../../../../../PointsOfInterest/WormholeNW")
+
+[node name="TTEvent" type="Node" parent="Timeline/Wormhole/TTRandomChoice2/SE NW"]
+script = ExtResource("27_224p0")
+event_name = "wormhole_nwse"
+
+[node name="Super Jump Delay" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 0.5
+
+[node name="TTEnemyCast6" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("17_lt1m3")
+letter = "B"
+cast_name = "Super Jump"
+cast_duration = 3.6
+
+[node name="Super Jump Cast" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 3.75
+
+[node name="Super Jump" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("27_224p0")
+event_name = "super_jump"
+
+[node name="TTEnemyCast7" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("17_lt1m3")
+letter = "A"
+cast_name = "Sacrament"
+cast_duration = 5.7
+
+[node name="Sacrament Cast Delay" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 2.5
+
+[node name="Apoc Ray" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("27_224p0")
+event_name = "apoc_ray"
+
+[node name="Sacrament Cast Delay2" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 5.5
+
+[node name="TTSpawnAtNode" type="Node" parent="Timeline/Wormhole" node_paths=PackedStringArray("location")]
+script = ExtResource("21_b03kv")
+scene = ExtResource("33_awvsx")
+group = "sacrament"
+location = NodePath("../../../PointsOfInterest/SacramentSpawn")
+
+[node name="Stack Delay" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 6.0
+
+[node name="TTAssignStatuses2" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("39_pf6gy")
+slot1_group = "players"
+slot1_status = ExtResource("34_fuw5p")
+
+[node name="TTEnemyCast8" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("17_lt1m3")
+letter = "B"
+cast_name = "Missile Command"
+cast_duration = 4.0
+
+[node name="Enum Delay2" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 2.0
+
+[node name="TTEnemyCast9" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("17_lt1m3")
+letter = "A"
+cast_name = "Incinerating Heat"
+cast_duration = 4.0
+
+[node name="Enum Delay" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 3.0
+
+[node name="TTEvent" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("27_224p0")
+event_name = "enums"
+
+[node name="TTAssignStatuses3" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("39_pf6gy")
+slot1_group = "dps"
+slot1_status = ExtResource("35_kindv")
+slot2_group = "dps"
+slot2_status = ExtResource("35_kindv")
+
+[node name="TTMoveRelative3" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("24_yi1l2")
+group_to_move = "bj"
+relative_destination = Vector3(0, 50, 0)
+transition_type = 2
+ease_type = 0
+duration = 0.5
+
+[node name="TTFreeGroup2" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("30_eajuy")
+group_name = "bj"
+
+[node name="TTDelay" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 6.0
+
+[node name="TTLogMessage" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("37_tbc8w")
+message = "Wormhole complete!"
+
+[node name="TTDelay2" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("28_kc0gs")
+duration = 2.0
+
+[node name="Restart" type="Node" parent="Timeline/Wormhole"]
+script = ExtResource("27_224p0")
+event_name = "fade_and_restart"
+
+[node name="CCTimer" type="Timer" parent="."]
+script = SubResource("GDScript_5bf2c")
+
+[node name="InitialStart" type="Timer" parent="."]
+wait_time = 6.5
+one_shot = true
+autostart = true
+
+[node name="AlexPrime" parent="." instance=ExtResource("22_hh7vh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 27.2493)
+
+[connection signal="timeout" from="CCTimer" to="CCTimer" method="_on_timeout"]
+[connection signal="timeout" from="InitialStart" to="CCTimer" method="_on_initial_start_timeout"]

@@ -1,0 +1,278 @@
+[gd_scene load_steps=28 format=3 uid="uid://bwsybuqkr1x5"]
+
+[ext_resource type="Texture2D" uid="uid://cw1w3rc5cwrhu" path="res://scenes/tea/textures/kenney_particle-pack/fire_01.png" id="1_msuyn"]
+[ext_resource type="Script" uid="uid://bqnh272y1ixv4" path="res://scripts/components/Tween3Scale3D.gd" id="1_vlcyc"]
+[ext_resource type="Texture2D" uid="uid://cbwsx7u30fa4f" path="res://scenes/tea/textures/kenney_particle-pack/fire_02.png" id="2_hl8jj"]
+[ext_resource type="Texture2D" uid="uid://bc5he7fcxnuo7" path="res://scenes/tea/textures/kenney_particle-pack/light_02.png" id="3_lc6ap"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="4_hb6gu"]
+[ext_resource type="Script" uid="uid://cfdhxc04vc2vg" path="res://scripts/components/DelayActive.gd" id="5_rsjwv"]
+
+[sub_resource type="GDScript" id="GDScript_rwoeb"]
+resource_name = "Wormhole"
+script/source = "extends Node3D
+
+const soak = preload(\"res://scenes/tea/animations/WormholeSoak.tscn\")
+const wipe = preload(\"res://scenes/tea/WormholeWipe.tscn\")
+const vuln_up = preload(\"res://resources/statuses/WormholeVulnUp.tres\")
+const mag_vuln = preload(\"res://resources/statuses/LCMagicVulnStatus.tres\")
+
+func shrink():
+    var tw = create_tween()
+    tw.set_ease(Tween.EASE_OUT)
+    tw.set_trans(Tween.TRANS_QUAD)
+    tw.tween_property(%ParticleScale, \"scale\", Vector3.ONE * 0.001, 0.2)
+    await tw.finished
+
+func regrow(sz):
+    var found = false
+    for p in Scene.nodes_in(\"players\"):
+        if p.alive and global_position.distance_to(p.global_position) < 10 * (sz+0.33):
+            found = true
+            var d = 1000
+            if p.has_status(\"magic_vuln\"): d *= 50
+            if p.has_status(\"vuln_up\"): d *= 50
+            p.take_damage(d, \"Repentance\")
+            p.add_status(vuln_up)
+            p.add_status(mag_vuln)
+    if not found:
+        Scene.instantiate_at(wipe, global_position)
+    var eff = Scene.instantiate_at(soak, global_position)
+    eff.scale = Vector3.ONE * (sz + 0.33)
+    var tw = create_tween()
+    tw.tween_property(%ParticleScale, \"scale\", Vector3.ONE * sz, 1.0)
+
+func _ready():
+    await Scene.delay(9.05)
+    await shrink()
+    Events.notify(\"wormhole_soak\")
+    regrow(0.66)
+    await Scene.delay(4.45)
+    await shrink()
+    Events.notify(\"wormhole_soak\")
+    regrow(0.33)
+    await Scene.delay(4.45)
+    await shrink()
+    Events.notify(\"wormhole_soak\")
+    regrow(0)
+    await Scene.delay(0.5)
+    queue_free()
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfrq4"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_msuyn")
+disable_receive_shadows = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_olx7p"]
+material = SubResource("StandardMaterial3D_wfrq4")
+
+[sub_resource type="Curve" id="Curve_jflnh"]
+_limits = [0.0, 5.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 3.05), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_ijt3f"]
+offsets = PackedFloat32Array(0, 0.858974, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.879487, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_gaqmm"]
+offsets = PackedFloat32Array(0.00769231, 1)
+colors = PackedColorArray(0.972536, 0.778318, 0.392767, 1, 1, 1, 0.69, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3yduc"]
+render_priority = -1
+transparency = 1
+depth_draw_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_hl8jj")
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_f22gw"]
+material = SubResource("StandardMaterial3D_3yduc")
+orientation = 1
+
+[sub_resource type="Curve" id="Curve_70x2x"]
+_limits = [0.0, 7.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 26.3109, 0, 0, Vector2(0.854067, 7), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_q5kyc"]
+offsets = PackedFloat32Array(0, 0.835897, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.946255, 0, 0, 0, 0.639344)
+
+[sub_resource type="Gradient" id="Gradient_bxjye"]
+offsets = PackedFloat32Array(0, 0.497436, 1)
+colors = PackedColorArray(0.454121, 0.00266741, 0.974707, 1, 0.719736, 0.912366, 1, 1, 0.3373, 0.402209, 0.999971, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dgplj"]
+render_priority = -2
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_lc6ap")
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_evvbc"]
+material = SubResource("StandardMaterial3D_dgplj")
+orientation = 1
+
+[sub_resource type="Gradient" id="Gradient_xgwix"]
+offsets = PackedFloat32Array(0, 0.861566, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0.946255, 0, 0, 0, 0.639344)
+
+[sub_resource type="Gradient" id="Gradient_yfh0q"]
+offsets = PackedFloat32Array(0, 0.491803)
+colors = PackedColorArray(0.626668, 0.526782, 1, 1, 0.32549, 0.576471, 0.988235, 1)
+
+[sub_resource type="Gradient" id="Gradient_crm5f"]
+offsets = PackedFloat32Array(0, 0.658192, 0.793785, 0.940678, 0.966102)
+colors = PackedColorArray(1, 1, 1, 1, 0.252027, 0.252028, 0.252025, 0.989456, 0, 0, 0, 0.970072, 0.584746, 0.584746, 0.584746, 0.584746, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t25v4"]
+gradient = SubResource("Gradient_crm5f")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k8lgy"]
+render_priority = -3
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_t25v4")
+disable_receive_shadows = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5j8ch"]
+material = SubResource("StandardMaterial3D_k8lgy")
+
+[sub_resource type="Gradient" id="Gradient_jlb3w"]
+offsets = PackedFloat32Array(0, 0.497436, 0.771795, 1)
+colors = PackedColorArray(1, 1, 1, 0.168627, 0.952159, 0.952159, 0.952159, 0.991206, 0.68, 0.68, 0.68, 0.941176, 0, 0, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_xxp1j"]
+colors = PackedColorArray(0.1188, 0.13206, 0.18, 1, 0.0735425, 5.29438e-07, 0.521186, 1)
+
+[node name="Wormhole" type="Node3D"]
+script = SubResource("GDScript_rwoeb")
+
+[node name="ParticleScale" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_vlcyc")
+initial_scale_multiplier = Vector3(0, 0, 0)
+first_duration = 0.5
+first_transition_type = 8
+first_ease_type = 1
+
+[node name="Particles" type="Node3D" parent="ParticleScale"]
+transform = Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 0.9, 0, 0, 0)
+
+[node name="Yellow Center" type="CPUParticles3D" parent="ParticleScale/Particles"]
+speed_scale = 0.5
+local_coords = true
+mesh = SubResource("PlaneMesh_olx7p")
+particle_flag_rotate_y = true
+gravity = Vector3(0, 0, 0)
+angle_min = 0.5
+angle_max = 0.5
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_jflnh")
+color_ramp = SubResource("Gradient_ijt3f")
+color_initial_ramp = SubResource("Gradient_gaqmm")
+
+[node name="Light Blue Spin" type="CPUParticles3D" parent="ParticleScale/Particles"]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0.01, 0)
+sorting_offset = -0.5
+cast_shadow = 0
+lifetime = 2.0
+speed_scale = 0.5
+local_coords = true
+mesh = SubResource("QuadMesh_f22gw")
+particle_flag_rotate_y = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+angle_min = 0.5
+angle_max = 0.5
+scale_amount_min = 0.75
+scale_amount_max = 1.25
+scale_amount_curve = SubResource("Curve_70x2x")
+color_ramp = SubResource("Gradient_q5kyc")
+color_initial_ramp = SubResource("Gradient_bxjye")
+
+[node name="Outer Circle" type="CPUParticles3D" parent="ParticleScale/Particles"]
+transform = Transform3D(25, 0, 0, 0, 1, 0, 0, 0, 25, 0, 0, 0)
+sorting_offset = -1.0
+cast_shadow = 0
+amount = 4
+speed_scale = 0.5
+local_coords = true
+mesh = SubResource("QuadMesh_evvbc")
+particle_flag_rotate_y = true
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+angle_min = -0.5
+angle_max = 0.5
+color = Color(1, 1, 1, 0.780392)
+color_ramp = SubResource("Gradient_xgwix")
+color_initial_ramp = SubResource("Gradient_yfh0q")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="Sharp Circle" type="CPUParticles3D" parent="ParticleScale/Particles"]
+amount = 4
+local_coords = true
+mesh = SubResource("PlaneMesh_5j8ch")
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 11.5
+scale_amount_max = 11.5
+color = Color(1, 1, 1, 0.890196)
+color_ramp = SubResource("Gradient_jlb3w")
+color_initial_ramp = SubResource("Gradient_xxp1j")
+
+[node name="DelayActive" type="Node3D" parent="."]
+script = ExtResource("5_rsjwv")
+delay = 9.25
+
+[node name="EffectArea" type="Area3D" parent="DelayActive"]
+script = ExtResource("4_hb6gu")
+radius = 10.0
+editor_preview = 1
+
+[node name="DelayActive2" type="Node3D" parent="."]
+script = ExtResource("5_rsjwv")
+delay = 13.9
+
+[node name="EffectArea" type="Area3D" parent="DelayActive2"]
+script = ExtResource("4_hb6gu")
+radius = 6.6
+editor_preview = 1
+
+[node name="DelayActive3" type="Node3D" parent="."]
+script = ExtResource("5_rsjwv")
+delay = 18.55
+
+[node name="EffectArea" type="Area3D" parent="DelayActive3"]
+script = ExtResource("4_hb6gu")
+radius = 3.3
+editor_preview = 1

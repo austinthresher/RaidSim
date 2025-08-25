@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://dhidb6qq42u1v"]
 
-[ext_resource type="Script" path="res://scripts/gameplay/Character.gd" id="1_qa5a2"]
+[ext_resource type="Script" uid="uid://dpn58abo7a7lw" path="res://scripts/gameplay/Character.gd" id="1_qa5a2"]
 [ext_resource type="PackedScene" uid="uid://cnaymn5uxcs2d" path="res://scenes/common/ui/Nameplate.tscn" id="2_6xatn"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_b0667"]

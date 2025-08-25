@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://bk82axrcd8m4b"]
+[gd_scene load_steps=8 format=3 uid="uid://bk82axrcd8m4b"]
 
 [ext_resource type="Texture2D" uid="uid://xl2uswhjhejo" path="res://assets/ui/status/magic_vuln.png" id="1_1eden"]
 [ext_resource type="FontFile" uid="uid://wmu3thpyxbak" path="res://assets/ui/font/Gidole-Regular.ttf" id="2_7p3ax"]
+[ext_resource type="FontFile" uid="uid://be3sep37ppdbu" path="res://assets/ui/font/Kelvinch-Italic.otf" id="2_yb0sh"]
 
 [sub_resource type="GDScript" id="GDScript_lk3xy"]
 resource_name = "StatusEntry"
@@ -29,14 +30,27 @@ func update(s : StatusInstance):
         $Timer.text = \" \"
     else:
         timer = s.remaining
+    if s.stacks > 0:
+        %Stacks.visible = true
+        %Stacks.text = str(s.stacks)
 "
+
+[sub_resource type="FontVariation" id="FontVariation_bwsi8"]
+base_font = ExtResource("2_yb0sh")
+variation_embolden = 0.5
+
+[sub_resource type="LabelSettings" id="LabelSettings_7sfnb"]
+font = SubResource("FontVariation_bwsi8")
+font_size = 28
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_we2py"]
 font = ExtResource("2_7p3ax")
-font_size = 28
+font_size = 24
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
-shadow_size = 2
+shadow_offset = Vector2(0, 0)
 
 [node name="StatusEntry" type="VBoxContainer"]
 tooltip_text = "Sprint
@@ -51,6 +65,17 @@ size_flags_vertical = 3
 texture = ExtResource("1_1eden")
 expand_mode = 3
 stretch_mode = 5
+
+[node name="Stacks" type="Label" parent="Icon"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+offset_left = 20.0
+offset_top = -6.0
+offset_right = 56.0
+offset_bottom = 32.0
+text = "2"
+label_settings = SubResource("LabelSettings_7sfnb")
 
 [node name="Timer" type="Label" parent="."]
 layout_mode = 2

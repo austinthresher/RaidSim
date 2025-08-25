@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3 uid="uid://ca8spsjs8jija"]
+
+[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://scenes/tea/textures/square.png" id="1_c5h8b"]
+[ext_resource type="Script" uid="uid://cqdjwwh6yiq14" path="res://scripts/misc/CPUParticlesOneShot.gd" id="2_qdidv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hthdw"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_c5h8b")
+uv1_offset = Vector3(0, 0.76, 0)
+uv1_triplanar_sharpness = 1.4641e-05
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u8tqq"]
+material = SubResource("StandardMaterial3D_hthdw")
+radial_segments = 8
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="Curve" id="Curve_6tt23"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_qg7vs"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_pq151"]
+offsets = PackedFloat32Array(0, 0.0453172, 0.848943, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.121569, 0.466667, 1, 1, 0.160486, 0.490295, 1, 0.955696, 1, 1, 1, 0)
+
+[node name="SacramentBeam" type="Node3D"]
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(-2.18557e-06, 0, 20, 0, 20, 0, -50, 0, -8.74228e-07, 0, 0, 0)
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 0.2
+lifetime_randomness = 0.2
+local_coords = true
+draw_order = 2
+mesh = SubResource("CylinderMesh_u8tqq")
+particle_flag_align_y = true
+particle_flag_rotate_y = true
+spread = 0.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.1
+angle_min = -2.0
+angle_max = 2.0
+scale_amount_min = 0.9
+scale_amount_max = 1.1
+split_scale = true
+scale_curve_x = null
+scale_curve_y = SubResource("Curve_6tt23")
+scale_curve_z = SubResource("Curve_qg7vs")
+color_ramp = SubResource("Gradient_pq151")
+script = ExtResource("2_qdidv")

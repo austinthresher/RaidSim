@@ -43,9 +43,12 @@ var _scenes = [
     round_waymark, round_waymark, round_waymark, round_waymark
 ]
 
+@onready var should_be_visible = get_parent().visible
+
 func _ready():
     if not Engine.is_editor_hint():
-        _spawn.call_deferred()
+        if should_be_visible:
+            _spawn.call_deferred()
         visible = false
 
 func _spawn():

@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://cm78g3xaimko5"]
 
-[ext_resource type="Script" path="res://scripts/misc/WaymarkSpawner.gd" id="1_xhqyy"]
-[ext_resource type="Texture2D" uid="uid://c74jnadoira0m" path="res://assets/textures/square_border.png" id="1_yvnen"]
-[ext_resource type="Texture2D" uid="uid://dwmhlt1x6av1x" path="res://assets/textures/circle.png" id="3_mk51b"]
+[ext_resource type="Script" uid="uid://c8p5k7mhj7d41" path="res://scripts/misc/WaymarkSpawner.gd" id="1_xhqyy"]
+[ext_resource type="Texture2D" uid="uid://c74jnadoira0m" path="res://scenes/tea/textures/square_border.png" id="1_yvnen"]
+[ext_resource type="Texture2D" uid="uid://dwmhlt1x6av1x" path="res://scenes/tea/textures/circle.png" id="3_mk51b"]
 
 [node name="WaymarkSpawner" type="Node3D"]
 script = ExtResource("1_xhqyy")

@@ -1,94 +1,180 @@
-[gd_scene load_steps=6 format=3 uid="uid://iumfatlntg2e"]
+[gd_scene load_steps=8 format=3 uid="uid://iumfatlntg2e"]
 
 [ext_resource type="PackedScene" uid="uid://b33jxlxkdvfc5" path="res://assets/models/tea/brutejustice.gltf" id="1_vuj64"]
 [ext_resource type="Texture2D" uid="uid://dx66k5pgrpdb5" path="res://assets/models/tea/brutejustice_Atlas.png" id="2_jjqml"]
+[ext_resource type="Shader" uid="uid://d00uddgdqqj3x" path="res://shaders/inverse_hull.gdshader" id="3_sya70"]
+[ext_resource type="Shader" uid="uid://bb1omkonr75qd" path="res://shaders/flat.gdshader" id="4_wemqq"]
 
 [sub_resource type="GDScript" id="GDScript_kjkso"]
 resource_name = "BJ"
 script/source = "extends Node3D
 
 const flarethrower = preload(\"res://scenes/tea/Flarethrower.tscn\")
+const snapshot = preload(\"res://scenes/tea/SuperJumpSnapshot.tscn\")
+const apoc = preload(\"res://scenes/tea/ApocRay.tscn\")
+
 
 @onready var animation = $AnimationPlayer
 
-var targets = []
+var already_targeted = []
 
 func _ready():
     Events.event_signal.connect(_on_event)
+    animation.play(\"Idle\")
 
 func _on_event(ev_name : String, _data : Dictionary):
     match ev_name:
         \"timestop_flarethrower\":
-            _timestop_flarethrower()
+            repeat_flarethrower(2)
+        \"inception_flarethrower\":
+            repeat_flarethrower(3)
+        \"super_jump\":
+            super_jump()
+        \"apoc_ray\":
+            apoc_ray()
 
-func _timestop_flarethrower():
-    targets = Game.target_proximity(self)
-    for n in 2:
-        while not targets.is_empty() and not targets.front().alive:
-            targets.pop_front()
-        if targets.is_empty(): return
+func apoc_ray():
+    already_targeted.clear()
+    var targets = valid_targets()
+    if targets.is_empty(): return
+    var target = targets.back()
+    var dir = global_transform.looking_at(target.global_position)
+    var tw = create_tween()
+    tw.tween_property(self, \"global_transform\", dir, 0.25)
+    await tw.finished
+    animation.play(\"Dance\", 0.25)
+    Scene.instantiate_with_transform(apoc, dir)
+    await Scene.delay(5.0)
+    animation.play(\"Idle\", 0.25)
+
+var jump_pivot : Vector3
+var jump_arm : Vector3
+func _jump_path(delta):
+    global_position = (jump_pivot + jump_arm.rotated(global_basis.x, delta * PI)) * Vector3(1.0, 0.5, 1.0)
+
+func snapshot_jump(target):
+    var pos = target.global_position
+    Scene.instantiate_at(snapshot, pos)
+    await Scene.delay(0.55)
+    if is_instance_valid(target):
+        target.take_damage(5000, \"Super Jump\")
+    for p in Scene.nodes_in(\"players\"):
+        if not p.alive or p == target: continue
+        var dist = Util.pos(p).distance_to(pos)
+        if dist < 13.0:
+            var dir = pos.direction_to(Util.pos(p)) * 40.0
+            p.knockback(Vector2(dir.x, dir.z), 5.0)
+
+func super_jump():
+    already_targeted.clear()
+    var targets = valid_targets()
+    if targets.is_empty(): targets = Scene.nodes_in(\"players\")
+    var target = targets.back()
+    snapshot_jump(target)
+    var final_position = target.global_position
+    global_transform = global_transform.looking_at(target.global_position)
+    animation.play(\"Jump\")
+    await Scene.delay(0.2)
+    var tw = create_tween()
+    jump_pivot = (Util.pos(target) + global_position) * 0.5
+    jump_arm = jump_pivot - global_position
+    tw.tween_method(_jump_path, 1.0, 0.0, 0.35)
+    await tw.finished
+    global_position = final_position
+    await Scene.delay(0.1)
+    animation.play(\"Idle\")
+
+func valid(t):
+    return t.alive and not t in already_targeted
+
+func valid_targets():
+    return Util.by_distance_to(self, Scene.nodes_in(\"players\").filter(valid))
+
+func pick_target():
+    var targets = valid_targets()
+    if targets.is_empty():
+        already_targeted.clear()
+        targets = valid_targets()
+        if targets.is_empty():
+            return Scene.nodes_in(\"players\").pick_random()
+    var t = targets.front()
+    already_targeted.append(t)
+    return t
+
+func repeat_flarethrower(count):
+    var target = pick_target()
+    for n in count:
         var tw = create_tween()
-        tw.tween_property(self,
-                \"global_transform\",
-                global_transform.looking_at(targets.front().global_position),
-                0.25)
+        var dir = global_transform.looking_at(target.global_position)
+        Scene.instantiate_with_transform(flarethrower, dir)
+        tw.tween_property(self, \"global_transform\", dir, 0.25)
         await tw.finished
         animation.play(\"Dance\", 0.25)
-        Scene.instantiate_with_transform(flarethrower, global_transform)
-        await Scene.delay(1.5)
+        Events.notify(\"bj_used_flarethrower\")
+        await Scene.delay(1.0)
+        # Snapshot next target a little bit early
+        target = pick_target()
+        await Scene.delay(0.5)
         animation.play(\"Idle\", 0.25)
-        targets.pop_front()
+        await Scene.delay(0.25)
 "
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nu0x7"]
-cull_mode = 1
-shading_mode = 0
-diffuse_mode = 3
-specular_mode = 2
-disable_ambient_light = true
-albedo_color = Color(0, 0, 0, 1)
-disable_receive_shadows = true
-grow = true
-grow_amount = 0.025
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4xbda"]
+render_priority = 0
+shader = ExtResource("3_sya70")
+shader_parameter/hull_growth = 0.027
+shader_parameter/z_clip_center = 0.264
+shader_parameter/z_clip_width = 0.195
+shader_parameter/clip_strength = 0.271
+shader_parameter/screen_offset = Vector3(0, 0, -0.034)
+shader_parameter/hull_offset = Vector3(0, -0.005, 0)
+shader_parameter/hull_scale = Vector3(0.01, 0.005, 0.01)
+shader_parameter/hull_color = Color(0, 0, 0, 0.99)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dxj88"]
-next_pass = SubResource("StandardMaterial3D_nu0x7")
-shading_mode = 0
-diffuse_mode = 3
-specular_mode = 2
-disable_ambient_light = true
-albedo_texture = ExtResource("2_jjqml")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5x2e1"]
+render_priority = 0
+shader = ExtResource("4_wemqq")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/shading_intensity = -0.12
+shader_parameter/after_low = 0.0
+shader_parameter/after_high = 0.17
+shader_parameter/before_low = 0.45
+shader_parameter/before_high = 0.29
+shader_parameter/shading_exponent = 2.77
+shader_parameter/texture = ExtResource("2_jjqml")
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
 
 [node name="BruteJustice" instance=ExtResource("1_vuj64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.37232)
 script = SubResource("GDScript_kjkso")
 
 [node name="RobotArmature" parent="." index="0"]
-transform = Transform3D(-3, 0, -5.28485e-07, 0, 3.5, 0, 4.52987e-07, 0, -3.5, 0, 0, -0.200883)
+transform = Transform3D(-3, 0, -5.28485e-07, 0, 3.5, 0, 4.52987e-07, 0, -3.5, 0, 0, 0.442103)
 
 [node name="Skeleton3D" parent="RobotArmature" index="0"]
-bones/0/position = Vector3(0, 1.73872, 0.917377)
-bones/0/rotation = Quaternion(-0.162278, -1.86265e-09, 1.30967e-09, 0.986745)
+bones/0/position = Vector3(-0.0144477, 1.66328, 0.908317)
+bones/0/rotation = Quaternion(-0.176476, -0.0165913, -0.0119048, 0.984093)
 bones/1/rotation = Quaternion(-0.0433783, 6.9915e-10, 4.661e-10, 0.999059)
-bones/2/rotation = Quaternion(0.335005, 1.12321e-07, 3.99357e-08, 0.942216)
+bones/2/rotation = Quaternion(0.330117, 1.15332e-07, 3.34103e-08, 0.94394)
 bones/2/scale = Vector3(1, 1, 1)
-bones/3/rotation = Quaternion(0.293065, -4.559e-07, -6.98721e-08, 0.956092)
-bones/5/rotation = Quaternion(0.907057, -0.00020995, 9.62087e-05, 0.421008)
+bones/3/rotation = Quaternion(0.286457, -4.58243e-07, -6.31421e-08, 0.958093)
+bones/4/rotation = Quaternion(0.305601, 3.06461e-06, 7.64735e-07, 0.95216)
+bones/5/rotation = Quaternion(0.89884, 0.00234616, 0.00230278, 0.438265)
 bones/5/scale = Vector3(1, 0.999999, 1)
-bones/6/rotation = Quaternion(9.35491e-05, 0.599866, 0.800101, -8.09941e-05)
-bones/7/rotation = Quaternion(0.907054, 0.00160303, -0.00196475, 0.421006)
+bones/6/rotation = Quaternion(9.76964e-05, 0.549379, 0.835574, -7.41788e-05)
+bones/7/rotation = Quaternion(0.894191, 0.00460156, 0.000663548, 0.447661)
 bones/7/scale = Vector3(1, 0.999999, 0.999999)
-bones/8/rotation = Quaternion(-9.35489e-05, 0.599866, 0.800101, 8.09941e-05)
+bones/8/rotation = Quaternion(-9.606e-05, 0.570105, 0.821572, 7.69747e-05)
 bones/8/scale = Vector3(1, 1, 1)
-bones/9/position = Vector3(1.19675, -1.25103, 4.82383)
 bones/9/rotation = Quaternion(0.162278, -3.94286e-10, -5.85267e-10, 0.986745)
 bones/9/scale = Vector3(1, 1, 1)
-bones/10/position = Vector3(-1.16869, -1.25103, 4.82383)
 bones/10/rotation = Quaternion(0.162278, -3.94286e-10, -5.85267e-10, 0.986745)
 bones/10/scale = Vector3(1, 1, 1)
 
 [node name="FinnTheFrog" parent="RobotArmature/Skeleton3D" index="0"]
-surface_material_override/0 = SubResource("StandardMaterial3D_dxj88")
+material_overlay = SubResource("ShaderMaterial_4xbda")
+surface_material_override/0 = SubResource("ShaderMaterial_5x2e1")
 
 [node name="AnimationPlayer" parent="." index="1"]
 deterministic = true

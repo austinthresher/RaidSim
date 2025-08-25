@@ -1,17 +1,18 @@
-[gd_scene load_steps=15 format=3 uid="uid://bb851vprd07rv"]
+[gd_scene load_steps=16 format=3 uid="uid://bb851vprd07rv"]
 
-[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="2_do8uf"]
-[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/textures/square.png" id="3_gsfvv"]
-[ext_resource type="Script" path="res://scripts/effects/DamageEffect.gd" id="3_rtwg8"]
-[ext_resource type="Script" path="res://scripts/effects/GiveStatusEffect.gd" id="4_injyf"]
+[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://scenes/tea/textures/square.png" id="1_tkwfc"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="2_do8uf"]
+[ext_resource type="Script" uid="uid://lyi8i1bjy40b" path="res://scripts/effects/DamageEffect.gd" id="3_rtwg8"]
+[ext_resource type="Script" uid="uid://c81ucjsfwjwy8" path="res://scripts/resources/Effect.gd" id="3_ytf7m"]
+[ext_resource type="Script" uid="uid://fsn3yilhlg8o" path="res://scripts/effects/GiveStatusEffect.gd" id="4_injyf"]
 [ext_resource type="Resource" uid="uid://csinsd8tascxu" path="res://resources/statuses/LCPhysVulnStatus.tres" id="5_0y8nq"]
 [ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://resources/statuses/LCMagicVulnStatus.tres" id="6_2sun7"]
-[ext_resource type="Script" path="res://scripts/effects/KnockbackEffect.gd" id="7_78u7w"]
+[ext_resource type="Script" uid="uid://dvivm7c8heft5" path="res://scripts/effects/KnockbackEffect.gd" id="7_78u7w"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l38u6"]
 transparency = 1
 albedo_color = Color(1, 0.0823529, 0, 1)
-albedo_texture = ExtResource("3_gsfvv")
+albedo_texture = ExtResource("1_tkwfc")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_uygfj"]
 material = SubResource("StandardMaterial3D_l38u6")
@@ -66,7 +67,7 @@ script = SubResource("GDScript_37v3n")
 [node name="EffectArea" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
 script = ExtResource("2_do8uf")
-effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_sq61h"), SubResource("Resource_0x3dv"), SubResource("Resource_fnfx3"), SubResource("Resource_velh7")])
+effects = Array[ExtResource("3_ytf7m")]([SubResource("Resource_sq61h"), SubResource("Resource_0x3dv"), SubResource("Resource_fnfx3"), SubResource("Resource_velh7")])
 shape = 1
 length = 50.0
 width = 10.0

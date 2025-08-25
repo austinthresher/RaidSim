@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://b5begjjfi7bxy"]
 
-[ext_resource type="Script" path="res://scripts/components/AnimatedVisual.gd" id="1_tilxy"]
-[ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="2_y5jpr"]
+[ext_resource type="Script" uid="uid://cpfj32ub754uj" path="res://scripts/components/AnimatedVisual.gd" id="1_tilxy"]
+[ext_resource type="Script" uid="uid://bqnh272y1ixv4" path="res://scripts/components/Tween3Scale3D.gd" id="2_y5jpr"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_oe21q"]
 top_radius = 1.0

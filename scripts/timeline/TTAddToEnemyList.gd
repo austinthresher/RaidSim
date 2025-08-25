@@ -1,8 +1,8 @@
 class_name TTAddToEnemyList extends TTNode
 
-@export var enemy_name : String
-@export var letter : String
-@export var treat_name_as_group := false
+@export var enemy_name: String
+@export var letter: String
+@export var treat_name_as_group:= false
 
 func error_check() -> void:
     assert_no_children()

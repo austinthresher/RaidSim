@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://sqjsacjgoj1o"]
 
-[ext_resource type="Texture2D" uid="uid://dwmhlt1x6av1x" path="res://assets/textures/circle.png" id="1_rqg33"]
+[ext_resource type="Texture2D" uid="uid://dwmhlt1x6av1x" path="res://scenes/tea/textures/circle.png" id="1_rqg33"]
 
 [node name="DebugMarker" type="Sprite3D"]
 modulate = Color(0, 1, 0, 1)

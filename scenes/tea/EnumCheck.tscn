@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://6wkwyj06s8j"]
+
+[ext_resource type="PackedScene" uid="uid://brabvjpmrqtka" path="res://scenes/tea/animations/EnumFire.tscn" id="1_ewhg4"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="2_kdgn0"]
+[ext_resource type="Script" uid="uid://cfdhxc04vc2vg" path="res://scripts/components/DelayActive.gd" id="2_paj3g"]
+
+[sub_resource type="GDScript" id="GDScript_riu7p"]
+resource_name = "EnumCheck"
+script/source = "extends Node3D
+
+func _ready():
+    var ps = Scene.nodes_in(\"players\")
+    var near = ps.filter(func(x): return Util.pos(x).distance_to(global_position) < 6)
+    var alive = near.filter(func(x): return x.alive)
+    if alive.size() != 3:
+        await Scene.delay(0.2)
+        for p in alive:
+            if is_instance_valid(p):
+                p.die(\"Enumeration\")
+"
+
+[node name="EnumCheck" type="Node3D"]
+script = SubResource("GDScript_riu7p")
+
+[node name="DummySnapshot" type="Area3D" parent="."]
+script = ExtResource("2_kdgn0")
+radius = 6.0
+
+[node name="DelayActive" type="Node3D" parent="."]
+script = ExtResource("2_paj3g")
+delay = 0.2
+
+[node name="EnumFire" parent="DelayActive" instance=ExtResource("1_ewhg4")]

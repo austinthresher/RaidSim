@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://c8x4g4bfp2gbv"]
 
-[ext_resource type="Script" path="res://scripts/components/AnimatedVisual.gd" id="1_4gkqv"]
+[ext_resource type="Script" uid="uid://cpfj32ub754uj" path="res://scripts/components/AnimatedVisual.gd" id="1_4gkqv"]
 [ext_resource type="Material" uid="uid://80hwaxqmtp0r" path="res://scenes/tea/assets/donut_explosion.tres" id="2_nyphb"]
 
 [sub_resource type="Gradient" id="Gradient_stfag"]
@@ -97,8 +97,8 @@ tracks/2/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_oxsqs"]
 _data = {
-"Play": SubResource("Animation_k0vcq"),
-"RESET": SubResource("Animation_buqdh")
+&"Play": SubResource("Animation_k0vcq"),
+&"RESET": SubResource("Animation_buqdh")
 }
 
 [node name="DonutExplosion" type="Node3D"]

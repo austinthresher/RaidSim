@@ -14,4 +14,3 @@ func _ready():
             second_target_scale,
             third_target_scale
         )
-

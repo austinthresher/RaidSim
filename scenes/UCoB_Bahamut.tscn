@@ -1,0 +1,550 @@
+[gd_scene load_steps=56 format=3 uid="uid://doml3hnp463iw"]
+
+[ext_resource type="Script" uid="uid://ctto1kyef62gw" path="res://scripts/engine/MaterialPreloader.gd" id="1_gt7aq"]
+[ext_resource type="Texture2D" uid="uid://88llw3qsqk8d" path="res://scenes/ucob/textures/rectangles.png" id="8_7rnn6"]
+[ext_resource type="PackedScene" uid="uid://c4r1d3mmd68qe" path="res://scenes/ucob/Neurolink.tscn" id="9_us5hc"]
+[ext_resource type="Script" uid="uid://chtdtvglj6cig" path="res://scripts/engine/ScenePreloader.gd" id="22_4xxjq"]
+[ext_resource type="PackedScene" uid="uid://kln7qj33m0ps" path="res://scenes/ucob/Nael.tscn" id="22_n4a5t"]
+[ext_resource type="Script" uid="uid://sqm4awqkmy15" path="res://scripts/timeline/TTSequence.gd" id="22_wi14o"]
+[ext_resource type="PackedScene" uid="uid://brehc1i1fl0xl" path="res://scenes/ucob/Bahamut.tscn" id="23_0s4sb"]
+[ext_resource type="Script" uid="uid://bhbbu6rl6gxh2" path="res://scripts/timeline/TTAddToEnemyList.gd" id="23_ctd27"]
+[ext_resource type="PackedScene" uid="uid://bvngaol3wflme" path="res://scenes/ucob/Twintania.tscn" id="24_kbk81"]
+[ext_resource type="Script" uid="uid://coq06tlhsfn45" path="res://scripts/timeline/TTEnemyCast.gd" id="25_monap"]
+[ext_resource type="Script" uid="uid://3r7vf8j7vdhj" path="res://scripts/timeline/TTDelay.gd" id="25_pt3nm"]
+[ext_resource type="Script" uid="uid://nj2e77kofwep" path="res://scripts/timeline/TTMoveRelative.gd" id="26_13w0u"]
+[ext_resource type="Script" uid="uid://dn0bc83q14tk2" path="res://scripts/timeline/TTFreeGroup.gd" id="27_2lodd"]
+[ext_resource type="Script" uid="uid://xion27nkkidp" path="res://scripts/timeline/TTSpawnAtNode.gd" id="27_ek1ri"]
+[ext_resource type="PackedScene" uid="uid://c1louq76jr3xr" path="res://scenes/common/ui/ScreenFade.tscn" id="27_h7dkd"]
+[ext_resource type="Script" uid="uid://bx3f144ry3wla" path="res://scripts/timeline/TTRandomChoice.gd" id="28_6dnyq"]
+[ext_resource type="PackedScene" uid="uid://ru7po2mvcwh6" path="res://scenes/common/ui/HUD.tscn" id="28_dpnb2"]
+[ext_resource type="Texture2D" uid="uid://blj6yb6a8d5me" path="res://scenes/ucob/textures/geometric_pattern.png" id="29_aj4ix"]
+[ext_resource type="Script" uid="uid://b4lv6b6q202rj" path="res://scripts/timeline/TTRotate.gd" id="29_mksja"]
+[ext_resource type="Texture2D" uid="uid://blgnmdyb6wg1o" path="res://scenes/ucob/textures/ground_roots_1.png" id="30_4xcvt"]
+[ext_resource type="Script" uid="uid://brwylnai0d2mk" path="res://scripts/components/Rotate3D.gd" id="31_chc8j"]
+[ext_resource type="PackedScene" uid="uid://bmt28ycby31p8" path="res://scenes/common/waymarks/Waymark1.tscn" id="33_sjox3"]
+[ext_resource type="Script" uid="uid://je0uh5imcf5p" path="res://scripts/timeline/TTParallel.gd" id="34_7r6rr"]
+[ext_resource type="PackedScene" uid="uid://bufm2p78utsih" path="res://scenes/common/waymarks/Waymark2.tscn" id="34_xbdx8"]
+[ext_resource type="Script" uid="uid://2tyq4xje8js1" path="res://scripts/timeline/TTSpawnOnGroup.gd" id="35_lm2o8"]
+[ext_resource type="PackedScene" uid="uid://dcdb8r0l5kse" path="res://scenes/common/waymarks/Waymark3.tscn" id="35_oekdg"]
+[ext_resource type="PackedScene" uid="uid://cm61yj6ojjiqc" path="res://scenes/ucob/Twister.tscn" id="35_wogfa"]
+[ext_resource type="PackedScene" uid="uid://dc5h1rwd0idcc" path="res://scenes/common/waymarks/Waymark4.tscn" id="36_0qxq1"]
+[ext_resource type="PackedScene" uid="uid://bfexexrr3qloa" path="res://scenes/common/waymarks/WaymarkA.tscn" id="37_2ovcu"]
+[ext_resource type="PackedScene" uid="uid://cdf2fls1srkuo" path="res://scenes/common/waymarks/WaymarkB.tscn" id="38_1saph"]
+[ext_resource type="PackedScene" uid="uid://c2yfwpmymakfb" path="res://scenes/common/waymarks/WaymarkC.tscn" id="39_gdk4m"]
+[ext_resource type="PackedScene" uid="uid://f4k07xaatct3" path="res://scenes/common/waymarks/WaymarkD.tscn" id="40_a3rfs"]
+[ext_resource type="Script" uid="uid://et681giy8ffy" path="res://scripts/gameplay/Director.gd" id="41_eijnt"]
+[ext_resource type="PackedScene" uid="uid://chx0tnciyplgo" path="res://scenes/gameplay/locations/RoundLocation.tscn" id="44_kyhq2"]
+[ext_resource type="PackedScene" uid="uid://bmpo65xqb46hh" path="res://scenes/gameplay/locations/DirectionalLocation.tscn" id="46_i8xe4"]
+[ext_resource type="Script" uid="uid://dg8muf3ynfco6" path="res://scripts/timeline/Timeline.gd" id="47_v65wh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n5jei"]
+sky_top_color = Color(0.1672, 0.30552, 0.76, 1)
+sky_horizon_color = Color(0.109804, 0.827451, 0.92549, 1)
+sky_curve = 0.0107691
+ground_bottom_color = Color(0.0666667, 0.203922, 0.360784, 1)
+ground_horizon_color = Color(0.109804, 0.827451, 0.92549, 1)
+ground_curve = 0.00153892
+
+[sub_resource type="Sky" id="Sky_u5pvq"]
+sky_material = SubResource("ProceduralSkyMaterial_n5jei")
+
+[sub_resource type="Environment" id="Environment_p3xol"]
+background_mode = 2
+sky = SubResource("Sky_u5pvq")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+reflected_light_source = 1
+tonemap_mode = 3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gmcc7"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.1
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6p0lu"]
+disable_ambient_light = true
+albedo_texture = ExtResource("29_aj4ix")
+metallic = 0.45
+metallic_specular = 0.77
+uv1_scale = Vector3(45, 55, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dd4r6"]
+render_priority = -10
+transparency = 1
+albedo_color = Color(0.63, 0.63, 0.63, 0.25098)
+albedo_texture = ExtResource("30_4xcvt")
+metallic = 0.22
+metallic_specular = 1.0
+roughness = 0.79
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="TorusMesh" id="TorusMesh_1vl1b"]
+inner_radius = 0.75
+outer_radius = 1.01
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jst10"]
+transparency = 1
+blend_mode = 1
+albedo_color = Color(0.2484, 0.2484, 0.2484, 1)
+albedo_texture = ExtResource("8_7rnn6")
+metallic = 0.74
+metallic_specular = 0.46
+uv1_scale = Vector3(6.703, 1.434, -1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_p4lsf"]
+inner_radius = 1.0
+outer_radius = 1.5
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7cm1j"]
+load_path = "res://.godot/imported/rectangles.png-bed09a94c12c05486d7048dbb66c3fff.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x0t8y"]
+transparency = 1
+blend_mode = 1
+albedo_color = Color(0.2484, 0.2484, 0.2484, 1)
+albedo_texture = SubResource("CompressedTexture2D_7cm1j")
+metallic = 0.74
+metallic_specular = 0.46
+uv1_scale = Vector3(7.58, -2, -1)
+
+[sub_resource type="GDScript" id="GDScript_jtu7f"]
+resource_name = "DeathWall"
+script/source = "extends Area3D
+
+
+func _on_area_exited(area):
+    var p = area.get_parent()
+    if p is Character:
+        p.die()
+"
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g0r1x"]
+radius = 24.0
+
+[sub_resource type="Gradient" id="Gradient_gtqoa"]
+offsets = PackedFloat32Array(0, 0.00930233, 0.027907, 0.244961, 0.726337, 1)
+colors = PackedColorArray(0.99, 0.65274, 0.2673, 0, 0.992118, 0.719975, 0.605388, 1, 0.8, 0.498039, 0.14902, 1, 0.946058, 0.378029, 0.0663853, 0.986306, 0.345098, 0.121569, 0.054902, 0.427451, 0.345098, 0.121569, 0.054902, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lb382"]
+gradient = SubResource("Gradient_gtqoa")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ef7ge"]
+render_priority = -3
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 1
+shading_mode = 0
+disable_ambient_light = true
+albedo_texture = SubResource("GradientTexture2D_lb382")
+refraction_scale = -0.17
+uv1_scale = Vector3(100, 2, 1)
+uv1_offset = Vector3(0, 1, 0)
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x3pr3"]
+flip_faces = true
+top_radius = 1.2
+bottom_radius = 1.001
+height = 0.01
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="GDScript" id="GDScript_mcey0"]
+resource_name = "RoundDeathWall"
+script/source = "extends MeshInstance3D
+
+func _process(delta):
+	rotation.y += delta * 0.01
+"
+
+[sub_resource type="GDScript" id="GDScript_cafe5"]
+resource_name = "Rotation"
+script/source = "extends Node3D
+
+func _ready():
+    rotation.y = [0, PI/4, PI/2, -PI/4].pick_random()
+"
+
+[node name="Main" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+directional_shadow_mode = 0
+
+[node name="MaterialPreloader" type="Node3D" parent="."]
+script = ExtResource("1_gt7aq")
+
+[node name="ScenePreloader" type="Node" parent="."]
+script = ExtResource("22_4xxjq")
+
+[node name="ScreenFade" parent="." instance=ExtResource("27_h7dkd")]
+unique_name_in_owner = true
+
+[node name="HUD" parent="." instance=ExtResource("28_dpnb2")]
+unique_name_in_owner = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_p3xol")
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1.14286, 0, 0, 0, 1, 0, 0, 0, 1.14286, 0, 0, 0)
+gizmo_extents = 2.0
+
+[node name="ArenaMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(24, 0, 0, 0, 1, 0, 0, 0, 24, 0, -0.1, 0)
+mesh = SubResource("CylinderMesh_gmcc7")
+surface_material_override/0 = SubResource("StandardMaterial3D_6p0lu")
+
+[node name="OverlayMesh1" type="MeshInstance3D" parent="ArenaMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("CylinderMesh_gmcc7")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_dd4r6")
+
+[node name="Rotate3D" type="Node" parent="ArenaMesh/OverlayMesh1"]
+script = ExtResource("31_chc8j")
+rotation_speed = Vector3(0, -0.5, 0)
+
+[node name="OverlayMesh2" type="MeshInstance3D" parent="ArenaMesh"]
+transform = Transform3D(-0.353553, 0, 0.353553, 0, 1, 0, 0.353553, 0, 0.353553, 0, 0.02, 0)
+mesh = SubResource("CylinderMesh_gmcc7")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_dd4r6")
+
+[node name="Rotate3D" type="Node" parent="ArenaMesh/OverlayMesh2"]
+script = ExtResource("31_chc8j")
+rotation_speed = Vector3(0, 0.5, 0)
+
+[node name="OverlayMesh3" type="MeshInstance3D" parent="ArenaMesh"]
+transform = Transform3D(-0.216506, 7.57103e-08, -0.125, 2.18557e-08, 1, 0, 0.125, -4.37114e-08, -0.216506, 0, 0.03, 0)
+mesh = SubResource("CylinderMesh_gmcc7")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_dd4r6")
+
+[node name="Rotate3D" type="Node" parent="ArenaMesh/OverlayMesh3"]
+script = ExtResource("31_chc8j")
+rotation_speed = Vector3(0, 0.25, 0)
+
+[node name="InnerRectangles" type="MeshInstance3D" parent="ArenaMesh"]
+transform = Transform3D(-0.866025, 7.57103e-08, -0.5, 8.74228e-08, 1, 0, 0.5, -4.37114e-08, -0.866025, 0, 0.03, 0)
+mesh = SubResource("TorusMesh_1vl1b")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_jst10")
+
+[node name="OuterRectangles" type="MeshInstance3D" parent="ArenaMesh"]
+transform = Transform3D(-0.866025, 7.57103e-08, -0.5, 8.74228e-08, 1, 0, 0.5, -4.37114e-08, -0.866025, 0, 0.03, 0)
+mesh = SubResource("TorusMesh_p4lsf")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_x0t8y")
+
+[node name="Neurolink" parent="." instance=ExtResource("9_us5hc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 8)
+
+[node name="Neurolink2" parent="." instance=ExtResource("9_us5hc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.01, -4)
+
+[node name="Neurolink3" parent="." instance=ExtResource("9_us5hc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.01, -4)
+
+[node name="Waymarks" type="Node3D" parent="."]
+visible = false
+
+[node name="Waymark2" parent="Waymarks" instance=ExtResource("34_xbdx8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -4)
+visible = false
+
+[node name="Waymark1" parent="Waymarks" instance=ExtResource("33_sjox3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+visible = false
+
+[node name="Waymark3" parent="Waymarks" instance=ExtResource("35_oekdg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -4)
+visible = false
+
+[node name="Waymark4" parent="Waymarks" instance=ExtResource("36_0qxq1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+visible = false
+
+[node name="WaymarkD" parent="Waymarks" instance=ExtResource("40_a3rfs")]
+visible = false
+
+[node name="WaymarkA" parent="Waymarks" instance=ExtResource("37_2ovcu")]
+transform = Transform3D(0.92388, 0, 0.382683, 0, 1, 0, -0.382683, 0, 0.92388, -23.5589, 0, 9.75843)
+visible = false
+
+[node name="WaymarkB" parent="Waymarks" instance=ExtResource("38_1saph")]
+transform = Transform3D(0.92388, 0, 0.382683, 0, 1, 0, -0.382683, 0, 0.92388, -9.75843, 0, -23.5589)
+visible = false
+
+[node name="WaymarkC" parent="Waymarks" instance=ExtResource("39_gdk4m")]
+transform = Transform3D(0.92388, 0, 0.382683, 0, 1, 0, -0.382683, 0, 0.92388, 23.5589, 0, -9.75843)
+visible = false
+
+[node name="Director" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("41_eijnt")
+solo_instance = true
+duty_level = 70
+
+[node name="DeathWall" type="Area3D" parent="."]
+script = SubResource("GDScript_jtu7f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeathWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_g0r1x")
+
+[node name="DeathWallMesh" type="MeshInstance3D" parent="DeathWall"]
+transform = Transform3D(24, 0, 0, 0, 1, 0, 0, 0, 24, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ef7ge")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("CylinderMesh_x3pr3")
+skeleton = NodePath("../../ArenaMesh")
+script = SubResource("GDScript_mcey0")
+
+[node name="PointsOfInterest" type="Node3D" parent="." groups=["poi"]]
+script = SubResource("GDScript_cafe5")
+
+[node name="Center" parent="PointsOfInterest" instance=ExtResource("44_kyhq2")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+visible = false
+
+[node name="BigCenter" parent="PointsOfInterest" instance=ExtResource("44_kyhq2")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
+visible = false
+
+[node name="QMTRotation" type="Node3D" parent="PointsOfInterest" groups=["qmt_rotation"]]
+
+[node name="TwinLocation" parent="PointsOfInterest/QMTRotation" instance=ExtResource("46_i8xe4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 26)
+
+[node name="BahamutLocation" parent="PointsOfInterest/QMTRotation" instance=ExtResource("46_i8xe4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 26)
+
+[node name="NaelLocation" parent="PointsOfInterest/QMTRotation" instance=ExtResource("46_i8xe4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 26)
+
+[node name="Timeline" type="Node" parent="."]
+script = ExtResource("47_v65wh")
+physics_process_tick = true
+
+[node name="QMT" type="Node" parent="Timeline"]
+script = ExtResource("22_wi14o")
+
+[node name="TTAddToEnemyList" type="Node" parent="Timeline/QMT"]
+script = ExtResource("23_ctd27")
+enemy_name = "Bahamut Prime"
+letter = "A"
+
+[node name="TTEnemyCast" type="Node" parent="Timeline/QMT"]
+script = ExtResource("25_monap")
+letter = "A"
+cast_name = "Quickmarch Trio"
+cast_duration = 4.0
+
+[node name="TTDelay" type="Node" parent="Timeline/QMT"]
+script = ExtResource("25_pt3nm")
+duration = 4.5
+
+[node name="TTMoveRelative" type="Node" parent="Timeline/QMT"]
+script = ExtResource("26_13w0u")
+group_to_move = "baha"
+relative_destination = Vector3(0, 20, 0)
+transition_type = 4
+duration = 0.5
+
+[node name="TTDelay2" type="Node" parent="Timeline/QMT"]
+script = ExtResource("25_pt3nm")
+duration = 0.5
+
+[node name="TTFreeGroup" type="Node" parent="Timeline/QMT"]
+script = ExtResource("27_2lodd")
+group_name = "baha"
+
+[node name="TTRandomChoice" type="Node" parent="Timeline/QMT"]
+script = ExtResource("28_6dnyq")
+
+[node name="TTRotate" type="Node" parent="Timeline/QMT/TTRandomChoice"]
+script = ExtResource("29_mksja")
+group_to_rotate = "qmt_rotation"
+
+[node name="TTRotate2" type="Node" parent="Timeline/QMT/TTRandomChoice"]
+script = ExtResource("29_mksja")
+group_to_rotate = "qmt_rotation"
+rotate_by = 45.0
+
+[node name="TTRotate3" type="Node" parent="Timeline/QMT/TTRandomChoice"]
+script = ExtResource("29_mksja")
+group_to_rotate = "qmt_rotation"
+rotate_by = 90.0
+
+[node name="TTRotate4" type="Node" parent="Timeline/QMT/TTRandomChoice"]
+script = ExtResource("29_mksja")
+group_to_rotate = "qmt_rotation"
+rotate_by = 135.0
+
+[node name="TTRotate5" type="Node" parent="Timeline/QMT/TTRandomChoice"]
+script = ExtResource("29_mksja")
+group_to_rotate = "qmt_rotation"
+rotate_by = 180.0
+
+[node name="TTRotate6" type="Node" parent="Timeline/QMT/TTRandomChoice"]
+script = ExtResource("29_mksja")
+group_to_rotate = "qmt_rotation"
+rotate_by = 225.0
+
+[node name="TTRotate7" type="Node" parent="Timeline/QMT/TTRandomChoice"]
+script = ExtResource("29_mksja")
+group_to_rotate = "qmt_rotation"
+rotate_by = 270.0
+
+[node name="TTRotate8" type="Node" parent="Timeline/QMT/TTRandomChoice"]
+script = ExtResource("29_mksja")
+group_to_rotate = "qmt_rotation"
+rotate_by = 315.0
+
+[node name="SpawnBaha" type="Node" parent="Timeline/QMT" node_paths=PackedStringArray("location")]
+script = ExtResource("27_ek1ri")
+scene = ExtResource("23_0s4sb")
+group = "baha"
+location = NodePath("../../../PointsOfInterest/QMTRotation/BahamutLocation")
+offset = Vector3(0, 20, 0)
+
+[node name="SpawnTwin" type="Node" parent="Timeline/QMT" node_paths=PackedStringArray("location")]
+script = ExtResource("27_ek1ri")
+scene = ExtResource("24_kbk81")
+group = "twin"
+location = NodePath("../../../PointsOfInterest/QMTRotation/TwinLocation")
+offset = Vector3(0, 20, 0)
+
+[node name="SpawnNael" type="Node" parent="Timeline/QMT" node_paths=PackedStringArray("location")]
+script = ExtResource("27_ek1ri")
+scene = ExtResource("22_n4a5t")
+group = "nael"
+location = NodePath("../../../PointsOfInterest/QMTRotation/NaelLocation")
+offset = Vector3(0, 20, 0)
+
+[node name="TTParallel" type="Node" parent="Timeline/QMT"]
+script = ExtResource("34_7r6rr")
+
+[node name="TTMoveRelative2" type="Node" parent="Timeline/QMT/TTParallel"]
+script = ExtResource("26_13w0u")
+group_to_move = "baha"
+relative_destination = Vector3(0, -20, 0)
+transition_type = 4
+duration = 0.5
+
+[node name="TTMoveRelative3" type="Node" parent="Timeline/QMT/TTParallel"]
+script = ExtResource("26_13w0u")
+group_to_move = "twin"
+relative_destination = Vector3(0, -20, 0)
+transition_type = 4
+duration = 0.5
+
+[node name="TTMoveRelative4" type="Node" parent="Timeline/QMT/TTParallel"]
+script = ExtResource("26_13w0u")
+group_to_move = "nael"
+relative_destination = Vector3(0, -20, 0)
+transition_type = 4
+duration = 0.5
+
+[node name="Megaflare Dive" type="Node" parent="Timeline/QMT"]
+script = ExtResource("25_monap")
+letter = "A"
+cast_name = "Megaflare Dive"
+cast_duration = 3.5
+
+[node name="TTDelay3" type="Node" parent="Timeline/QMT"]
+script = ExtResource("25_pt3nm")
+duration = 3.75
+
+[node name="TTSpawnOnGroup" type="Node" parent="Timeline/QMT"]
+script = ExtResource("35_lm2o8")
+scene = ExtResource("35_wogfa")
+target_group = "players"
+metadata/_custom_type_script = "uid://2tyq4xje8js1"
+
+[node name="TTParallel2" type="Node" parent="Timeline/QMT"]
+script = ExtResource("34_7r6rr")
+
+[node name="TTMoveRelative2" type="Node" parent="Timeline/QMT/TTParallel2"]
+script = ExtResource("26_13w0u")
+group_to_move = "baha"
+relative_destination = Vector3(0, 2, -60)
+use_local_transform = true
+duration = 0.5
+
+[node name="TTMoveRelative3" type="Node" parent="Timeline/QMT/TTParallel2"]
+script = ExtResource("26_13w0u")
+group_to_move = "twin"
+relative_destination = Vector3(0, 2, -60)
+use_local_transform = true
+duration = 0.5
+
+[node name="TTMoveRelative4" type="Node" parent="Timeline/QMT/TTParallel2"]
+script = ExtResource("26_13w0u")
+group_to_move = "nael"
+relative_destination = Vector3(0, 2, -60)
+use_local_transform = true
+duration = 0.5
+
+[node name="TTParallel3" type="Node" parent="Timeline/QMT"]
+script = ExtResource("34_7r6rr")
+
+[node name="TTMoveRelative2" type="Node" parent="Timeline/QMT/TTParallel3"]
+script = ExtResource("26_13w0u")
+group_to_move = "baha"
+relative_destination = Vector3(0, 20, 0)
+use_local_transform = true
+duration = 0.5
+
+[node name="TTMoveRelative3" type="Node" parent="Timeline/QMT/TTParallel3"]
+script = ExtResource("26_13w0u")
+group_to_move = "twin"
+relative_destination = Vector3(0, 20, 0)
+use_local_transform = true
+duration = 0.5
+
+[node name="TTMoveRelative4" type="Node" parent="Timeline/QMT/TTParallel3"]
+script = ExtResource("26_13w0u")
+group_to_move = "nael"
+relative_destination = Vector3(0, 20, 0)
+use_local_transform = true
+duration = 0.5
+
+[node name="TTFreeGroup2" type="Node" parent="Timeline/QMT"]
+script = ExtResource("27_2lodd")
+group_name = "nael"
+
+[node name="TTFreeGroup3" type="Node" parent="Timeline/QMT"]
+script = ExtResource("27_2lodd")
+group_name = "twin"
+
+[node name="TTFreeGroup4" type="Node" parent="Timeline/QMT"]
+script = ExtResource("27_2lodd")
+group_name = "baha"
+
+[node name="TTSpawnAtNode" type="Node" parent="Timeline/QMT" node_paths=PackedStringArray("location")]
+script = ExtResource("27_ek1ri")
+scene = ExtResource("23_0s4sb")
+group = "baha"
+location = NodePath("../../../PointsOfInterest/Center")
+offset = Vector3(0, 20, 0)
+
+[node name="TTMoveRelative2" type="Node" parent="Timeline/QMT"]
+script = ExtResource("26_13w0u")
+group_to_move = "baha"
+relative_destination = Vector3(0, -20, 0)
+transition_type = 4
+ease_type = 1
+duration = 1.5
+
+[node name="Bahamut" parent="." groups=["baha"] instance=ExtResource("23_0s4sb")]
+
+[connection signal="area_exited" from="DeathWall" to="DeathWall" method="_on_area_exited"]

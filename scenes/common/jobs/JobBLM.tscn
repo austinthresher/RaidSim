@@ -1,35 +1,86 @@
-[gd_scene load_steps=8 format=3 uid="uid://dhcjb3xrrp1gd"]
+[gd_scene load_steps=11 format=3 uid="uid://dhcjb3xrrp1gd"]
 
 [ext_resource type="PackedScene" uid="uid://b6y1fvw7vy614" path="res://assets/models/jobs/blm.gltf" id="1_0f1r1"]
+[ext_resource type="Shader" uid="uid://d00uddgdqqj3x" path="res://shaders/inverse_hull.gdshader" id="2_3yvia"]
 [ext_resource type="AnimationNodeBlendTree" uid="uid://2e4mba40lmwn" path="res://scenes/common/jobs/AnimationTree.tres" id="2_i05c1"]
-[ext_resource type="Material" uid="uid://yjlgdqxpnx3c" path="res://assets/materials/character_skin.tres" id="2_jao6i"]
-[ext_resource type="Material" uid="uid://d4hdnvb2yb1ax" path="res://assets/materials/toon_outline.tres" id="3_urr1n"]
+[ext_resource type="Shader" uid="uid://bb1omkonr75qd" path="res://shaders/flat.gdshader" id="4_xycwj"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqyei"]
-next_pass = ExtResource("3_urr1n")
-shading_mode = 0
-diffuse_mode = 3
-specular_mode = 1
-disable_ambient_light = true
-albedo_color = Color(0.231373, 0.360784, 0.580392, 1)
-disable_receive_shadows = true
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xne3j"]
+render_priority = 0
+shader = ExtResource("2_3yvia")
+shader_parameter/hull_growth = 0.062
+shader_parameter/z_clip_center = 0.042
+shader_parameter/z_clip_width = 0.0
+shader_parameter/clip_strength = 0.645
+shader_parameter/screen_offset = Vector3(0, 0, 0)
+shader_parameter/hull_offset = Vector3(0, -0.03, 0)
+shader_parameter/hull_scale = Vector3(0.05, 0.01, 0.05)
+shader_parameter/hull_color = Color(0, 0, 0, 0.99)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g3x61"]
-next_pass = ExtResource("3_urr1n")
-shading_mode = 0
-diffuse_mode = 3
-specular_mode = 1
-disable_ambient_light = true
-albedo_color = Color(0.576471, 0.376471, 0.192157, 1)
-disable_receive_shadows = true
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wdxej"]
+render_priority = 0
+shader = ExtResource("4_xycwj")
+shader_parameter/color = Color(0.152941, 0.152941, 0.152941, 1)
+shader_parameter/shading_intensity = -0.2
+shader_parameter/after_low = 0.32
+shader_parameter/after_high = 0.7
+shader_parameter/before_low = 0.6
+shader_parameter/before_high = 0.42
+shader_parameter/shading_exponent = 0.01
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cdcki"]
-next_pass = ExtResource("3_urr1n")
-shading_mode = 0
-diffuse_mode = 3
-specular_mode = 1
-disable_ambient_light = true
-disable_receive_shadows = true
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sf31c"]
+render_priority = 0
+shader = ExtResource("4_xycwj")
+shader_parameter/color = Color(0.231373, 0.360784, 0.580392, 1)
+shader_parameter/shading_intensity = 0.09
+shader_parameter/after_low = 0.43
+shader_parameter/after_high = 0.52
+shader_parameter/before_low = 0.6
+shader_parameter/before_high = 1.0
+shader_parameter/shading_exponent = 1.38
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nspa1"]
+render_priority = 0
+shader = ExtResource("4_xycwj")
+shader_parameter/color = Color(0.129558, 0.129558, 0.129558, 1)
+shader_parameter/shading_intensity = 0.54
+shader_parameter/after_low = 0.2
+shader_parameter/after_high = 0.5
+shader_parameter/before_low = 0.4
+shader_parameter/before_high = 0.7
+shader_parameter/shading_exponent = 2.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j04dy"]
+render_priority = 0
+shader = ExtResource("4_xycwj")
+shader_parameter/color = Color(0.576471, 0.376471, 0.192157, 1)
+shader_parameter/shading_intensity = -0.27
+shader_parameter/after_low = 0.2
+shader_parameter/after_high = 0.3
+shader_parameter/before_low = 0.53
+shader_parameter/before_high = 1.0
+shader_parameter/shading_exponent = 0.82
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mjgkq"]
+render_priority = 0
+shader = ExtResource("4_xycwj")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/shading_intensity = 0.1
+shader_parameter/after_low = 0.2
+shader_parameter/after_high = 0.5
+shader_parameter/before_low = 0.4
+shader_parameter/before_high = 0.7
+shader_parameter/shading_exponent = 2.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
 
 [node name="JobBLM" instance=ExtResource("1_0f1r1")]
 
@@ -39,23 +90,23 @@ transform = Transform3D(-0.4, 0, -6.03983e-08, 0, 0.45, 0, 6.03983e-08, 0, -0.4,
 [node name="Skeleton3D" parent="CharacterArmature" index="0"]
 bones/1/rotation = Quaternion(5.07857e-06, 0.702952, 0.711238, 5.33237e-06)
 bones/1/scale = Vector3(1, 1, 1)
-bones/2/position = Vector3(0.00217313, 1.00196, 0.0203452)
-bones/2/rotation = Quaternion(-0.707233, 0.000657141, 0.000669259, 0.70698)
+bones/2/position = Vector3(0.00258561, 0.990029, 0.0458068)
+bones/2/rotation = Quaternion(-0.707327, 0.00115295, 0.00117414, 0.706885)
 bones/4/rotation = Quaternion(0.0746339, 4.32891e-07, 4.68976e-08, 0.997211)
 bones/4/scale = Vector3(1, 1, 1)
 bones/5/rotation = Quaternion(-0.00683993, -8.42912e-07, -1.49772e-09, 0.999977)
-bones/6/rotation = Quaternion(-0.0497729, 1.02571e-05, 4.46812e-05, 0.998761)
+bones/6/rotation = Quaternion(-0.041718, 1.65755e-05, 8.77786e-05, 0.999129)
 bones/6/scale = Vector3(1, 1, 1)
 bones/7/scale = Vector3(1, 1, 1)
-bones/8/position = Vector3(0.13394, 0.140789, 0.0135281)
+bones/8/position = Vector3(0.144824, 0.140026, 0.0136259)
 bones/8/rotation = Quaternion(-0.030448, -0.013682, -0.40968, 0.911618)
 bones/8/scale = Vector3(1, 1, 1)
 bones/9/rotation = Quaternion(-0.427288, -0.230488, -0.72847, 0.483354)
 bones/9/scale = Vector3(1, 1, 1)
 bones/10/rotation = Quaternion(-0.038044, 0.224584, -0.127958, 0.965268)
 bones/10/scale = Vector3(1, 1, 1)
-bones/11/rotation = Quaternion(0.0125289, 0.0194039, -0.0065702, 0.999712)
-bones/12/position = Vector3(-0.133968, 0.140696, 0.0134616)
+bones/11/rotation = Quaternion(0.0121683, 0.0653703, -0.00759396, 0.997758)
+bones/12/position = Vector3(-0.14674, 0.139797, 0.0134669)
 bones/12/rotation = Quaternion(-0.0304477, 0.0136825, 0.40968, 0.911618)
 bones/13/rotation = Quaternion(-0.427288, 0.230488, 0.72847, 0.483355)
 bones/13/scale = Vector3(1, 1, 1)
@@ -63,25 +114,27 @@ bones/14/rotation = Quaternion(-0.0380441, -0.224584, 0.127958, 0.965268)
 bones/14/scale = Vector3(1, 1, 1)
 bones/15/rotation = Quaternion(0.0113777, -0.15604, 0.00957493, 0.987639)
 bones/16/position = Vector3(0.253029, 0.0559238, -0.0167022)
-bones/16/rotation = Quaternion(-0.777003, -0.00822092, -0.00651548, 0.629409)
+bones/16/rotation = Quaternion(-0.785889, -0.00695241, -0.00725613, 0.618286)
 bones/16/scale = Vector3(0.999998, 0.999997, 0.99995)
-bones/17/rotation = Quaternion(0.196275, 0.00223224, 0.00957325, 0.9805)
+bones/17/rotation = Quaternion(0.246555, 0.00272273, 0.00944546, 0.969079)
 bones/17/scale = Vector3(1, 1.00001, 1.00001)
-bones/18/position = Vector3(-0.254712, 0.0559251, -0.016794)
-bones/18/rotation = Quaternion(-0.776926, 0.00852704, 0.00627296, 0.629503)
+bones/18/position = Vector3(-0.254712, 0.0559246, -0.0167448)
+bones/18/rotation = Quaternion(-0.785372, 0.0094029, 0.00575453, 0.618926)
 bones/18/scale = Vector3(0.999998, 0.999997, 0.999951)
-bones/19/rotation = Quaternion(0.196275, -0.00223218, -0.00957324, 0.9805)
+bones/19/rotation = Quaternion(0.246378, -0.00272096, -0.00944595, 0.969124)
 bones/19/scale = Vector3(1, 1.00001, 1.00001)
 bones/21/rotation = Quaternion(-5.59898e-06, 0.702952, 0.711238, -4.82958e-06)
 bones/21/scale = Vector3(1, 1, 1)
 
 [node name="Body" parent="CharacterArmature/Skeleton3D" index="0"]
-surface_material_override/0 = ExtResource("2_jao6i")
-surface_material_override/1 = SubResource("StandardMaterial3D_fqyei")
-surface_material_override/2 = ExtResource("2_jao6i")
-surface_material_override/3 = SubResource("StandardMaterial3D_fqyei")
-surface_material_override/4 = SubResource("StandardMaterial3D_g3x61")
-surface_material_override/5 = SubResource("StandardMaterial3D_cdcki")
+transform = Transform3D(1, 0, -2.84217e-14, 0, 1, 0, 2.84217e-14, 0, 1, 0, 0, 0)
+material_overlay = SubResource("ShaderMaterial_xne3j")
+surface_material_override/0 = SubResource("ShaderMaterial_wdxej")
+surface_material_override/1 = SubResource("ShaderMaterial_sf31c")
+surface_material_override/2 = SubResource("ShaderMaterial_nspa1")
+surface_material_override/3 = SubResource("ShaderMaterial_sf31c")
+surface_material_override/4 = SubResource("ShaderMaterial_j04dy")
+surface_material_override/5 = SubResource("ShaderMaterial_mjgkq")
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2"]
 tree_root = ExtResource("2_i05c1")

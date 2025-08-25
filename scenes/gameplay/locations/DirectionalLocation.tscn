@@ -1,24 +1,42 @@
-[gd_scene load_steps=6 format=3 uid="uid://bmpo65xqb46hh"]
+[gd_scene load_steps=8 format=3 uid="uid://bmpo65xqb46hh"]
 
-[ext_resource type="Script" path="res://scripts/misc/debug/DebugVisibility.gd" id="1_534nr"]
-[ext_resource type="Script" path="res://scripts/gameplay/locations/DirectionalLocation.gd" id="1_m06mf"]
+[ext_resource type="Script" uid="uid://dsk2idl11r1ar" path="res://scripts/misc/debug/DebugVisibility.gd" id="1_534nr"]
+[ext_resource type="Script" uid="uid://cmc1qo2w1wq7d" path="res://scripts/gameplay/locations/DirectionalLocation.gd" id="1_m06mf"]
+[ext_resource type="Shader" uid="uid://bb1omkonr75qd" path="res://shaders/flat.gdshader" id="2_on06f"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_gfr7s"]
 size = Vector3(0.5, 0.5, 0.25)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r1p7x"]
-shading_mode = 2
-diffuse_mode = 3
-specular_mode = 2
-disable_ambient_light = true
-albedo_color = Color(0, 1, 0, 1)
-texture_filter = 0
-disable_receive_shadows = true
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wk78b"]
+render_priority = 0
+shader = ExtResource("2_on06f")
+shader_parameter/color = Color(0, 1, 0, 1)
+shader_parameter/shading_intensity = 0.1
+shader_parameter/after_low = 0.2
+shader_parameter/after_high = 0.5
+shader_parameter/before_low = 0.4
+shader_parameter/before_high = 0.7
+shader_parameter/shading_exponent = 2.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_ryb24"]
 top_radius = 0.1
 bottom_radius = 0.1
 height = 0.25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xfocw"]
+render_priority = 0
+shader = ExtResource("2_on06f")
+shader_parameter/color = Color(0, 1, 0, 1)
+shader_parameter/shading_intensity = 0.1
+shader_parameter/after_low = 0.2
+shader_parameter/after_high = 0.5
+shader_parameter/before_low = 0.4
+shader_parameter/before_high = 0.7
+shader_parameter/shading_exponent = 2.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
 
 [node name="DirectionalLocation" type="Node3D"]
 script = ExtResource("1_m06mf")
@@ -27,12 +45,12 @@ script = ExtResource("1_m06mf")
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.125, -0.339654)
 gi_mode = 0
 mesh = SubResource("PrismMesh_gfr7s")
-surface_material_override/0 = SubResource("StandardMaterial3D_r1p7x")
+surface_material_override/0 = SubResource("ShaderMaterial_wk78b")
 script = ExtResource("1_534nr")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
 gi_mode = 0
 mesh = SubResource("CylinderMesh_ryb24")
-surface_material_override/0 = SubResource("StandardMaterial3D_r1p7x")
+surface_material_override/0 = SubResource("ShaderMaterial_xfocw")
 script = ExtResource("1_534nr")

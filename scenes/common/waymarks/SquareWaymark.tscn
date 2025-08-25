@@ -1,9 +1,10 @@
-[gd_scene load_steps=15 format=3 uid="uid://dvspltv7fpm5q"]
+[gd_scene load_steps=16 format=3 uid="uid://dvspltv7fpm5q"]
 
-[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://assets/textures/square.png" id="1_ncsni"]
-[ext_resource type="Texture2D" uid="uid://c74jnadoira0m" path="res://assets/textures/square_border.png" id="2_6nfs6"]
+[ext_resource type="Shader" uid="uid://cjagjabdswadt" path="res://shaders/flat_alpha.gdshader" id="1_i0urr"]
+[ext_resource type="Texture2D" uid="uid://7kw108p0rbq7" path="res://scenes/tea/textures/square.png" id="1_ncsni"]
+[ext_resource type="Texture2D" uid="uid://c74jnadoira0m" path="res://scenes/tea/textures/square_border.png" id="2_6nfs6"]
 [ext_resource type="FontFile" uid="uid://dx2v3n72vpq6u" path="res://assets/ui/font/Prisma.ttf" id="3_04rci"]
-[ext_resource type="Texture2D" uid="uid://bhrkq32wfcmvx" path="res://assets/textures/marker_edge.png" id="4_51hd1"]
+[ext_resource type="Texture2D" uid="uid://bhrkq32wfcmvx" path="res://scenes/tea/textures/marker_edge.png" id="4_51hd1"]
 
 [sub_resource type="GDScript" id="GDScript_dk6ng"]
 resource_name = "Animate"
@@ -26,7 +27,7 @@ script/source = "extends Node3D
 var t = 0
 
 func _ready():
-    base.get_active_material(0).set_albedo(color)
+    base.get_active_material(0).set_shader_parameter(\"color\", color)
     edges.get_active_material(0).set_albedo(Color(color, 0.25))
     label.text = letter
     label.modulate = color
@@ -48,12 +49,20 @@ func _process(delta):
 
 "
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ayrr8"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hy8sx"]
 resource_local_to_scene = true
-render_priority = 1
-transparency = 1
-cull_mode = 2
-albedo_texture = ExtResource("1_ncsni")
+render_priority = 0
+shader = ExtResource("1_i0urr")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/shading_intensity = -2.2352e-08
+shader_parameter/after_low = 0.0
+shader_parameter/after_high = 1.0
+shader_parameter/before_low = 0.0
+shader_parameter/before_high = 1.0
+shader_parameter/shading_exponent = 1.0
+shader_parameter/texture = ExtResource("1_ncsni")
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ug5h6"]
 
@@ -62,6 +71,10 @@ resource_local_to_scene = true
 render_priority = 1
 transparency = 1
 cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
 albedo_texture = ExtResource("4_51hd1")
 uv1_scale = Vector3(4, 1, 1)
 uv1_offset = Vector3(0.5, 0, 0)
@@ -152,7 +165,7 @@ color = Color(0.937255, 0.305882, 0.27451, 1)
 
 [node name="Base" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-material_override = SubResource("StandardMaterial3D_ayrr8")
+material_override = SubResource("ShaderMaterial_hy8sx")
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_ug5h6")
 

@@ -57,13 +57,14 @@ func _ready():
     add_child(visual_effects)
 
 func take_damage(potency: float, source: String = ""):
+    if not alive: return
     var damage = int(potency * randf_range(0.95, 1.05))
     damage_taken.emit(damage, source)
     var old_hp = hp
     hp -= damage
     if hp < 0: hp = 0
     hp_changed.emit(old_hp, hp)
-    if hp <= 0: die(source)
+    if hp <= 0: die(source + " (%s overkill)" % [abs(old_hp-damage)])
 
 func heal(potency: float):
     var healing = int(potency * randf_range(0.95, 1.05))
@@ -85,7 +86,7 @@ func has_status(unique_name : StringName) -> bool:
 func add_status(status : Status, even_if_dead : bool = false):
     if not alive and not even_if_dead: return
     var si : StatusInstance = StatusInstance.create(status)
-    Events.notify("status_added", {"target":self, "status_name":status.unique_name, "status_instance":si})
+
     # This doesn't feel like it belongs here, but it needs access to _add_status_instance
     if si.status.multiple_behavior == Status.MultipleBehavior.ADD:
         _add_status_instance(si)
@@ -96,22 +97,28 @@ func add_status(status : Status, even_if_dead : bool = false):
             s.remaining = si.remaining
             s.added()
             status_added.emit(s)
+            Events.notify("status_added", {"target":self, "status_name":si.status.unique_name, "status_instance":si})
         else:
+            si.stacks = 1
             _add_status_instance(si)
     elif si.status.multiple_behavior == Status.MultipleBehavior.OVERWRITE:
         var s = find_status(si.status.unique_name)
-        if s: remove_status_instance(s)
-        _add_status_instance(si)
+        if s:
+            remove_status_instance(s, false)
+            _add_status_instance(si, true)
+        else:
+            _add_status_instance(si)
     elif si.status.multiple_behavior == Status.MultipleBehavior.IGNORE:
         if find_status(si.status.unique_name) == null:
             _add_status_instance(si)
 
-func _add_status_instance(si : StatusInstance):
+func _add_status_instance(si: StatusInstance, silent:bool = false):
     si.entity = self
     si.added()
     if si.visual_effect != null: add_visual_effect(si.visual_effect)
-    if alive:
+    if alive and not silent:
         status_added.emit(si)
+        Events.notify("status_added", {"target":self, "status_name":si.status.unique_name, "status_instance":si})
     statuses.append(si)
 
 ## Removes a [StatusInstance] by unique_name if it's present
@@ -205,7 +212,7 @@ func _process(delta):
 func _update_statuses(delta : float):
     for s in statuses:
         s.update(delta)
-        if s.should_remove or not alive: # TODO: Statuses that persist after death
+        if s.should_remove or (not alive and not s.status.stay_when_dead):
             call_deferred("remove_status_instance", s, alive)
 
 ## Override for any fixed timestep stuff
@@ -233,7 +240,8 @@ func _physics_process(delta : float):
 
     else:
         if move_dir:
-            var real_dir = (move_dir * delta * get_speed()).rotated(-move_angle)
+            var sp = get_speed() * get_meta("movement_multiplier", 1.0)
+            var real_dir = (move_dir * delta * sp).rotated(-move_angle)
             velocity = lerp(velocity, real_dir, MOVE_DELTA)
             position.x += velocity.x * move_scale
             position.z += velocity.y * move_scale

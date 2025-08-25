@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://cu1vdak0n10cc"]
+[gd_scene load_steps=6 format=3 uid="uid://cu1vdak0n10cc"]
 
 [ext_resource type="PackedScene" uid="uid://v81q1bngem14" path="res://scenes/tea/animations/Shockwave.tscn" id="1_o7nfn"]
-[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="2_mmpy4"]
-[ext_resource type="Script" path="res://scripts/effects/DieEffect.gd" id="4_e63hm"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="2_mmpy4"]
+[ext_resource type="Script" uid="uid://c81ucjsfwjwy8" path="res://scripts/resources/Effect.gd" id="3_j6kyr"]
+[ext_resource type="Script" uid="uid://dshevptq87gf5" path="res://scripts/effects/DieEffect.gd" id="4_e63hm"]
 
 [sub_resource type="Resource" id="Resource_fbnv2"]
 script = ExtResource("4_e63hm")
@@ -16,5 +17,5 @@ radius = 16.0
 
 [node name="EffectArea" type="Area3D" parent="."]
 script = ExtResource("2_mmpy4")
-effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_fbnv2")])
+effects = Array[ExtResource("3_j6kyr")]([SubResource("Resource_fbnv2")])
 radius = 50.0

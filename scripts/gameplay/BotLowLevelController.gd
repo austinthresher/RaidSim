@@ -2,8 +2,7 @@ class_name BotLowLevelController extends Node3D
 
 @onready var bot : Character = get_parent()
 
-
-var move_dir : Vector2
+var move_dir : Vector2 = Vector2.ZERO
 
 const smooth_dist : float = 1.0
 const speed_scale : float = 1.0 / 60.0
@@ -72,11 +71,13 @@ func behavior_follow_node(what : Node3D):
         behavior_move_absolute(what.slots[bot.thmr_prio].global_position, close_enough)
     elif what is DirectionalLocation:
         behavior_move_and_face(what.global_transform)
-    elif what is PointLocation:
-        behavior_move_absolute(what.global_position, what.precision)
     else:
-        behavior_move_absolute(Util.pos(what), close_enough)
+        var prec = what.get("precision")
+        behavior_move_absolute(Util.pos(what), prec if prec != null else close_enough)
 
 func _physics_process(_delta):
+    var wallcheck = Vector2(global_position.x, global_position.z)
+    if (wallcheck+move_dir*0.1).length() >= Game.arena_radius - 0.25:
+        move_dir = move_dir.slide(-wallcheck.normalized()) * 0.5 - wallcheck.normalized()*0.1
+        move_dir = move_dir.normalized()
     bot.move(move_dir)
-

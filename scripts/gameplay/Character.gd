@@ -23,8 +23,6 @@ const sprint_speed : float = walk_speed * 1.30
 const walk_anim_scale : float = 1.25
 const sprint_anim_scale : float = 1.75
 
-var sprinting : bool = false
-
 # only used for Time Stop
 var frozen : bool = false
 
@@ -66,6 +64,7 @@ func initialize(ch_name : String, job_model : PackedScene, ch_role : XIV.Role, c
     var m = job_model.instantiate()
     max_hp = 15000 if role == XIV.Role.TANK else 10000
     hp = max_hp
+    set_meta("sprinting", false)
     model = m.find_child("Body")
     animation = m.find_child("AnimationTree")
     skeleton = m.find_child("Skeleton3D", true, false)
@@ -87,7 +86,7 @@ func use_arms_length():
         add_status(arms_length_status)
 
 func get_speed() -> float:
-    return sprint_speed if sprinting else walk_speed
+    return sprint_speed if get_meta("sprinting", false) else walk_speed
 
 func _update_cooldowns(delta : float) -> void:
     if sprint_cooldown > 0.0: sprint_cooldown -= delta
@@ -123,7 +122,7 @@ func update(delta: float) -> void:
 
     _update_cooldowns(delta)
 
-    if move_dir == Vector2.ZERO or not sprinting or not alive:
+    if move_dir == Vector2.ZERO or not get_meta("sprinting", false) or not alive:
         model.rotation.x = lerp(model.rotation.x, 0.0, TURN_DELTA)
 
     if not alive:
@@ -135,7 +134,7 @@ func update(delta: float) -> void:
         animation.set("parameters/KnockbackBlend/blend_amount", min(1.0, knockback_velocity.length() / 1.0))
     elif move_dir:
         move_tween = lerp(move_tween, 1.0, ANIM_DELTA)
-        if sprinting:
+        if get_meta("sprinting", false):
             animation.set("parameters/TimeScale/scale", sprint_anim_scale)
             model.rotation.x = lerp(model.rotation.x, 0.2, TURN_DELTA)
         else:

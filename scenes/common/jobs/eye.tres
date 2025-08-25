@@ -1,0 +1,41 @@
+[gd_resource type="ShaderMaterial" script_class="ToonMaterial" load_steps=5 format=3 uid="uid://cq555ay1dr2nk"]
+
+[ext_resource type="Shader" path="res://shaders/line_art.gdshader" id="1_or6qj"]
+[ext_resource type="Script" path="res://scripts/resources/ToonMaterial.gd" id="3_dev0u"]
+[ext_resource type="Shader" path="res://shaders/flat.gdshader" id="4_xbqdp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_55nke"]
+render_priority = 1
+shader = ExtResource("1_or6qj")
+shader_parameter/edge_low = 0.0
+shader_parameter/edge_high = 1.0
+shader_parameter/edge_intensity = 0.5
+shader_parameter/line_color = Color(0, 0, 0, 1)
+
+[resource]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_55nke")
+shader = ExtResource("4_xbqdp")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/shading_intensity = 0.1
+shader_parameter/after_low = 0.2
+shader_parameter/after_high = 0.5
+shader_parameter/before_low = 0.4
+shader_parameter/before_high = 0.7
+shader_parameter/shading_exponent = 2.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = null
+script = ExtResource("3_dev0u")
+color = Color(1, 1, 1, 1)
+shading_intensity = 0.1
+shading_exponent = 2.0
+before_low = 0.4
+before_high = 0.7
+after_low = 0.2
+after_high = 0.5
+uv_scale = Vector2(1, 1)
+uv_offset = null
+edge_low = 0.0
+edge_high = 1.0
+edge_intensity = 0.5
+line_color = Color(0, 0, 0, 1)

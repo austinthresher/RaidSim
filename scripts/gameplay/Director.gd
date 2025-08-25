@@ -7,9 +7,11 @@ const bot_scene = preload("res://scenes/gameplay/BotCharacter.tscn")
 const player_input = preload("res://scenes/gameplay/PlayerInput.tscn")
 
 
-@export var bot_spectate_mode : bool = false
-@export var solo_instance : bool = false
-@export var bot_ai_script : GDScript = null
+@export var bot_spectate_mode: bool = false
+@export var solo_instance: bool = false
+@export var bot_ai_script: GDScript = null
+@export var duty_level: int = 1
+@export var arena_radius: float = 24.0
 
 @onready var hud = get_tree().root.find_child("HUD", true, false)
 @onready var spawn_points  := [
@@ -114,6 +116,9 @@ func restart():
     Events.notify("fade_and_restart")
 
 func _ready():
+    Game.duty_level = duty_level
+    Game.current_target = null
+    Game.arena_radius = arena_radius
     before_spawn.emit()
     spawn_players.call_deferred()
     await Scene.one_frame()

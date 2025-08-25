@@ -1,17 +1,28 @@
-[gd_scene load_steps=37 format=3 uid="uid://ru7po2mvcwh6"]
+[gd_scene load_steps=64 format=3 uid="uid://ru7po2mvcwh6"]
 
 [ext_resource type="PackedScene" uid="uid://bokkeve2hoeds" path="res://scenes/common/ui/PartyEntry.tscn" id="1_bldbm"]
 [ext_resource type="FontFile" uid="uid://bq8da32fvhf22" path="res://assets/ui/font/LT Amber Ext Medium.otf" id="1_cen7y"]
 [ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://resources/statuses/LCMagicVulnStatus.tres" id="1_njxms"]
 [ext_resource type="Theme" uid="uid://eak05hckfxcy" path="res://assets/ui/UITheme.tres" id="2_e01ax"]
+[ext_resource type="Texture2D" uid="uid://bc6b6majde47o" path="res://assets/ui/icons/backward-time.png" id="2_m2o2q"]
 [ext_resource type="Texture2D" uid="uid://h7fhghcma24x" path="res://assets/ui/icons/sprint.png" id="3_lj51w"]
+[ext_resource type="Texture2D" uid="uid://vfwaso25jf5v" path="res://assets/ui/icons/film-projector.png" id="3_r5adu"]
 [ext_resource type="Texture2D" uid="uid://cokf1apcrfpdp" path="res://assets/ui/hud/partylist_soft.png" id="4_at5li"]
 [ext_resource type="FontFile" uid="uid://bg852dowj6pst" path="res://assets/ui/font/TGL_0-1451Eng.ttf" id="4_eyohk"]
 [ext_resource type="Texture2D" uid="uid://cqolrd8klp8cv" path="res://assets/ui/icons/armslength.png" id="5_jdy7o"]
+[ext_resource type="Texture2D" uid="uid://dw33pdr7c6i88" path="res://assets/ui/hud/tank.png" id="5_ln4nu"]
 [ext_resource type="StyleBox" uid="uid://65wses6dgs75" path="res://assets/ui/style_ability_pressed.tres" id="5_mv840"]
+[ext_resource type="Texture2D" uid="uid://p4bfm6y7alhm" path="res://assets/ui/hud/healer.png" id="6_li78f"]
 [ext_resource type="PackedScene" uid="uid://bk82axrcd8m4b" path="res://scenes/common/ui/StatusEntry.tscn" id="6_ua5og"]
+[ext_resource type="Texture2D" uid="uid://ba46ygdmarik6" path="res://assets/ui/hud/melee.png" id="7_b8mpr"]
+[ext_resource type="Texture2D" uid="uid://bkjdvr8s5f6v4" path="res://assets/ui/hud/ranged.png" id="8_pv68j"]
+[ext_resource type="Texture2D" uid="uid://b8ifkiwkqp3m3" path="res://assets/ui/icons/dice-six-faces-three.png" id="9_hs5iu"]
+[ext_resource type="Texture2D" uid="uid://bibr3c2gno72u" path="res://assets/ui/icons/cog.png" id="10_smlmx"]
 [ext_resource type="FontFile" uid="uid://bk57bxn6k1wpp" path="res://assets/ui/font/LT Amber Regular.otf" id="10_ymoay"]
 [ext_resource type="PackedScene" uid="uid://doih1ced7h0vt" path="res://scenes/common/ui/EnemyEntry.tscn" id="11_sbvmb"]
+[ext_resource type="FontFile" uid="uid://dlo7svw2s20ko" path="res://assets/ui/font/Gold-Regular.ttf" id="20_dx50r"]
+[ext_resource type="FontVariation" uid="uid://qd2gsai60xct" path="res://assets/ui/NameFont.tres" id="20_e4v1t"]
+[ext_resource type="FontFile" uid="uid://ds6xcv7xmbfj3" path="res://assets/ui/font/partylist.ttf" id="21_bcs2r"]
 
 [sub_resource type="GDScript" id="GDScript_qsolp"]
 resource_name = "HUD"
@@ -65,13 +76,11 @@ func _show_status_popup(status : StatusInstance, removed : bool):
     %Popups.add_child(s)
 "
 
-[sub_resource type="InputEventKey" id="InputEventKey_jlq21"]
-device = -1
-keycode = 82
-unicode = 114
+[sub_resource type="InputEventAction" id="InputEventAction_hiww8"]
+action = &"restart"
 
 [sub_resource type="Shortcut" id="Shortcut_5prxs"]
-events = [SubResource("InputEventKey_jlq21")]
+events = [SubResource("InputEventAction_hiww8")]
 
 [sub_resource type="GDScript" id="GDScript_akmr0"]
 resource_name = "RestartButton"
@@ -82,6 +91,14 @@ func _on_pressed():
     Scene.restart()
 "
 
+[sub_resource type="InputEventKey" id="InputEventKey_gs7bs"]
+device = -1
+keycode = 86
+unicode = 118
+
+[sub_resource type="Shortcut" id="Shortcut_k4kkk"]
+events = [SubResource("InputEventKey_gs7bs")]
+
 [sub_resource type="GDScript" id="GDScript_2wgtj"]
 resource_name = "WatchBot"
 script/source = "extends Button
@@ -89,17 +106,6 @@ script/source = "extends Button
 func _on_pressed():
     Scene.bot_spectate_mode = true
     Scene.restart()
-"
-
-[sub_resource type="GDScript" id="GDScript_hresg"]
-resource_name = "HitboxButton"
-script/source = "extends CheckButton
-
-func _ready():
-    button_pressed = Config.show_snapshots
-
-func _on_pressed():
-    Config.show_snapshots = button_pressed
 "
 
 [sub_resource type="GDScript" id="GDScript_52e8f"]
@@ -127,10 +133,13 @@ script/source = "extends OptionButton
 
 var mechs : Array[Array] = [
     [\"TEA - Limit Cut (oldbin / 1256)\", \"res://scenes/TEA_LimitCut.tscn\"],
-    [\"TEA - Time Stop (oldbin)\", \"res://scenes/TEA_TimeStop.tscn\"],
+    [\"TEA - Temporal Stasis (oldbin)\", \"res://scenes/TEA_TimeStop.tscn\"],
+    [\"TEA - Inception (oldbin)\", \"res://scenes/TEA_Inception.tscn\"],
+    [\"TEA - Wormhole (oldbin)\", \"res://scenes/TEA_Wormhole.tscn\"],
 ]
 
 func _ready():
+    clear()
     for m in mechs:
         add_item(m[0])
     selected = Scene.selected_mech
@@ -138,6 +147,17 @@ func _ready():
 func _on_item_selected(index):
     Scene.selected_mech = index
     Scene.change_to_file(mechs[index][1])
+"
+
+[sub_resource type="GDScript" id="GDScript_hresg"]
+resource_name = "HitboxButton"
+script/source = "extends CheckButton
+
+func _ready():
+    button_pressed = Config.show_snapshots
+
+func _on_pressed():
+    Config.show_snapshots = button_pressed
 "
 
 [sub_resource type="GDScript" id="GDScript_vnlen"]
@@ -206,11 +226,15 @@ func setup_party_list():
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qpeb2"]
 texture = ExtResource("4_at5li")
-texture_margin_top = 60.0
+texture_margin_left = 3.0
+expand_margin_top = 12.0
+region_rect = Rect2(0, 0, 64, 32)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k3dmp"]
 texture = ExtResource("4_at5li")
-texture_margin_bottom = 70.0
+texture_margin_left = 3.0
+expand_margin_bottom = 12.0
+region_rect = Rect2(0, 32, 64, 32)
 
 [sub_resource type="GDScript" id="GDScript_pxbx7"]
 resource_name = "Hotbar"
@@ -237,13 +261,11 @@ func _physics_process(_delta):
 
 "
 
-[sub_resource type="InputEventKey" id="InputEventKey_biw8c"]
-device = -1
-keycode = 49
-unicode = 49
+[sub_resource type="InputEventAction" id="InputEventAction_ydc7r"]
+action = &"sprint"
 
 [sub_resource type="Shortcut" id="Shortcut_o5ral"]
-events = [SubResource("InputEventKey_biw8c")]
+events = [SubResource("InputEventAction_ydc7r")]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ivy66"]
 font = ExtResource("4_eyohk")
@@ -259,13 +281,33 @@ outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 shadow_color = Color(0, 0, 0, 1)
 
-[sub_resource type="InputEventKey" id="InputEventKey_edafr"]
-device = -1
-keycode = 50
-unicode = 50
+[sub_resource type="GDScript" id="GDScript_s3jwm"]
+resource_name = "SprintHotkey"
+script/source = "extends Label
+
+func _process(_dt):
+    if Config.show_gamepad_hints:
+        text = \"L3\"
+    else:
+        text = \"1\"
+"
+
+[sub_resource type="InputEventAction" id="InputEventAction_m5nes"]
+action = &"arms_length"
 
 [sub_resource type="Shortcut" id="Shortcut_daj2h"]
-events = [SubResource("InputEventKey_edafr")]
+events = [SubResource("InputEventAction_m5nes")]
+
+[sub_resource type="GDScript" id="GDScript_8ot4c"]
+resource_name = "ArmsLengthHotkey"
+script/source = "extends Label
+
+func _process(_dt):
+    if Config.show_gamepad_hints:
+        text = \"X\"
+    else:
+        text = \"2\"
+"
 
 [sub_resource type="GDScript" id="GDScript_wshq6"]
 resource_name = "BuffList"
@@ -335,24 +377,45 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.929412)
 
+[sub_resource type="GDScript" id="GDScript_jicyv"]
+resource_name = "EnemyListVisibility"
+script/source = "extends VBoxContainer
+
+func _process(_dt):
+    visible = false
+    for c in %EnemyList.get_children():
+        if c.visible:
+            visible = true
+            return
+"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hslx2"]
+texture = ExtResource("4_at5li")
+expand_margin_top = 8.0
+region_rect = Rect2(0, 0, 64, 32)
+
 [sub_resource type="GDScript" id="GDScript_uq2io"]
 resource_name = "EnemyList"
 script/source = "extends VBoxContainer
+var containers: Array = []
 
 func _ready():
+    #containers = get_children().slice(1, -1)
+    containers = get_children()
     var letters := \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"
-    for c in get_child_count():
-        get_child(c).letter = letters[c]
+
+    for c in containers.size():
+        containers[c].letter = letters[c]
     Events.event_signal.connect(_on_event)
 
 func _enemy_cast(data : Dictionary):
-    for c in get_children():
+    for c in containers:
         if not c.visible: continue
         if c.letter == data[\"letter\"]:
             c.cast(data[\"name\"], data[\"duration\"])
 
 func _enemy_added(data : Dictionary):
-    for c in get_children():
+    for c in containers:
         if c.visible: continue
         var e = data[\"enemy\"]
         if e is String:
@@ -364,94 +427,272 @@ func _enemy_added(data : Dictionary):
         return
     print_debug(\"not enough space in enemy list!\", data)
 
+func _enemy_removed(data : Dictionary):
+    for c in containers:
+        if not c.visible: continue
+        if c.letter == data[\"letter\"]:
+            c.clear()
+
 func _on_event(ev_name : String, data : Dictionary):
     match ev_name:
         \"enemy_added\":
             _enemy_added(data)
+        \"enemy_removed\":
+            _enemy_removed(data)
         \"enemy_cast\":
             _enemy_cast(data)
+"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wdq0w"]
+texture = ExtResource("4_at5li")
+expand_margin_bottom = 8.0
+region_rect = Rect2(0, 32, 64, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0vyo5"]
+bg_color = Color(0.270588, 0.0901961, 0.0980392, 1)
+border_width_left = 3
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0.823529, 0.478431, 0.470588, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 1
+expand_margin_left = 3.0
+expand_margin_top = 2.0
+expand_margin_right = 3.0
+expand_margin_bottom = 2.0
+anti_aliasing = false
+anti_aliasing_size = 0.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tt7te"]
+bg_color = Color(0.968627, 0.752941, 0.741176, 1)
+
+[sub_resource type="GDScript" id="GDScript_ur4lv"]
+resource_name = "TargetBar"
+script/source = "extends ProgressBar
+
+
+func _ready():
+    Events.event_signal.connect(on_event)
+    set_level.call_deferred()
+    visible = false
+
+func set_level():
+    %TargetLevel.text = \"Lv%s \" % Game.duty_level
+
+func on_event(ev_name: String, data: Dictionary):
+    match ev_name:
+        \"reset\":
+            visible = false
+        \"target_changed\":
+            var new_target = data[\"target\"]
+            if new_target == null:
+                visible = false
+            elif new_target is String:
+                %TargetLetter.text = data[\"letter\"]
+                %TargetName.text = new_target
+                %TargetStatuses.visible = false
+                visible = true
+            else:
+                %TargetLetter.text = data[\"letter\"]
+                %TargetName.text = new_target.display_name
+                %TargetStatuses.visible = true
+                visible = true
+
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_165gh"]
+resource_local_to_scene = true
+font = ExtResource("20_dx50r")
+font_size = 28
+font_color = Color(0.968627, 0.752941, 0.741176, 1)
+outline_size = 4
+outline_color = Color(0.270588, 0.0901961, 0.0980392, 1)
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.780392)
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="FontVariation" id="FontVariation_ikgcn"]
+base_font = ExtResource("21_bcs2r")
+variation_embolden = -0.3
+variation_transform = Transform2D(1.1, 0, 0, 0.9, 0, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_a0lxx"]
+line_spacing = 0.0
+font = SubResource("FontVariation_ikgcn")
+font_size = 46
+font_color = Color(0.968627, 0.752941, 0.741176, 1)
+outline_size = 4
+outline_color = Color(0.270588, 0.0901961, 0.0980392, 1)
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.780392)
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gf524"]
+resource_local_to_scene = true
+font = ExtResource("20_e4v1t")
+font_size = 30
+font_color = Color(0.968627, 0.752941, 0.741176, 1)
+outline_size = 4
+outline_color = Color(0.270588, 0.0901961, 0.0980392, 1)
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.780392)
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="GDScript" id="GDScript_lvcnf"]
+resource_name = "TargetStatuses"
+script/source = "extends HBoxContainer
+
+const MAX_STATUSES = 10
+const status_entry = preload(\"res://scenes/common/ui/StatusEntry.tscn\")
+
+func _ready():
+    for _i in range(MAX_STATUSES):
+        var se = status_entry.instantiate()
+        se.visible = false
+        add_child(se)
+
+func _physics_process(_delta):
+    if Game.current_target == null: return
+    if Game.current_target is String: return
+    var statuses = get_children()
+    var idx = 0
+    for s in Game.current_target.statuses:
+        if s.status.is_debuff: continue
+        if s.status.hidden: continue
+        statuses[idx].update(s)
+        idx += 1
+    for s in Game.current_target.statuses:
+        if not s.status.is_debuff: continue
+        if s.status.hidden: continue
+        statuses[idx].update(s)
+        idx += 1
+    for i in range(idx, MAX_STATUSES):
+        statuses[i].visible = false
+"
+
+[sub_resource type="GDScript" id="GDScript_4nb66"]
+resource_name = "Hide"
+script/source = "extends ColorRect
+
+func _ready():
+    visible = false
 "
 
 [node name="HUD" type="CanvasLayer"]
 layer = 2
 script = SubResource("GDScript_qsolp")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="QuickMenu" type="HBoxContainer" parent="."]
 offset_left = 16.0
 offset_top = 16.0
-offset_right = 121.0
-offset_bottom = 104.0
+offset_right = 542.0
+offset_bottom = 56.0
+size_flags_vertical = 0
+theme_override_constants/separation = 16
 
-[node name="QuickMenu" type="VBoxContainer" parent="HBoxContainer"]
+[node name="RestartButton" type="Button" parent="QuickMenu"]
+custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
-
-[node name="RestartButton" type="Button" parent="HBoxContainer/QuickMenu"]
-layout_mode = 2
-tooltip_text = "Restart the current mechanic"
+tooltip_text = "(R) Restart
+Restart the current mechanic."
 focus_mode = 0
+theme_override_constants/icon_max_width = 32
 theme_override_fonts/font = ExtResource("1_cen7y")
 theme_override_font_sizes/font_size = 24
 shortcut = SubResource("Shortcut_5prxs")
-text = "Restart"
+shortcut_in_tooltip = false
+icon = ExtResource("2_m2o2q")
 script = SubResource("GDScript_akmr0")
 
-[node name="WatchBot" type="Button" parent="HBoxContainer/QuickMenu"]
+[node name="WatchBot" type="Button" parent="QuickMenu"]
 layout_mode = 2
-tooltip_text = "Watch a bot do the mechanic. Click Restart to go back to normal control."
+tooltip_text = "(V) Spectate
+Watch a bot do the mechanic. Click Restart to go back to normal control."
 focus_mode = 0
+theme_override_constants/icon_max_width = 32
 theme_override_fonts/font = ExtResource("1_cen7y")
 theme_override_font_sizes/font_size = 24
-text = "Spectate"
+shortcut = SubResource("Shortcut_k4kkk")
+shortcut_in_tooltip = false
+icon = ExtResource("3_r5adu")
 script = SubResource("GDScript_2wgtj")
 
-[node name="SnapshotButton" type="CheckButton" parent="HBoxContainer/QuickMenu"]
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 24
-text = "Snapshots
-"
-script = SubResource("GDScript_hresg")
-
-[node name="HSeparator" type="HSeparator" parent="HBoxContainer/QuickMenu"]
-layout_mode = 2
-
-[node name="RoleSelect" type="OptionButton" parent="HBoxContainer/QuickMenu"]
+[node name="RoleSelect" type="OptionButton" parent="QuickMenu"]
 layout_mode = 2
 tooltip_text = "Select the role you would like to be."
 focus_mode = 0
 theme = ExtResource("2_e01ax")
+theme_override_constants/icon_max_width = 16
 theme_override_font_sizes/font_size = 24
 item_count = 9
 selected = 8
 popup/item_0/text = "Tank 1"
+popup/item_0/icon = ExtResource("5_ln4nu")
 popup/item_0/id = 0
 popup/item_1/text = "Tank 2"
+popup/item_1/icon = ExtResource("5_ln4nu")
 popup/item_1/id = 1
 popup/item_2/text = "Healer 1"
+popup/item_2/icon = ExtResource("6_li78f")
 popup/item_2/id = 2
 popup/item_3/text = "Healer 2"
+popup/item_3/icon = ExtResource("6_li78f")
 popup/item_3/id = 3
 popup/item_4/text = "Melee 1"
+popup/item_4/icon = ExtResource("7_b8mpr")
 popup/item_4/id = 4
 popup/item_5/text = "Melee 2"
+popup/item_5/icon = ExtResource("7_b8mpr")
 popup/item_5/id = 5
 popup/item_6/text = "Ranged 1"
+popup/item_6/icon = ExtResource("8_pv68j")
 popup/item_6/id = 6
 popup/item_7/text = "Ranged 2"
+popup/item_7/icon = ExtResource("8_pv68j")
 popup/item_7/id = 7
 popup/item_8/text = "Random Role"
+popup/item_8/icon = ExtResource("9_hs5iu")
 popup/item_8/id = 8
 script = SubResource("GDScript_52e8f")
 
-[node name="MechSelect" type="OptionButton" parent="HBoxContainer"]
+[node name="MechSelect" type="OptionButton" parent="QuickMenu"]
 layout_mode = 2
-size_flags_vertical = 0
-tooltip_text = "Select the role you would like to be."
+tooltip_text = "Select the mechanic you would like to practice."
 focus_mode = 0
 theme = ExtResource("2_e01ax")
+theme_override_constants/icon_max_width = 32
 theme_override_font_sizes/font_size = 24
+item_count = 1
+selected = 0
 allow_reselect = true
+popup/item_0/text = "Mechanic Select"
+popup/item_0/id = 0
 script = SubResource("GDScript_x06vm")
+
+[node name="SnapshotButton" type="CheckButton" parent="QuickMenu"]
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Show Snapshots
+"
+script = SubResource("GDScript_hresg")
+
+[node name="ConfigButton" type="Button" parent="QuickMenu"]
+visible = false
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+tooltip_text = "Config"
+focus_mode = 0
+theme_override_constants/icon_max_width = 32
+theme_override_fonts/font = ExtResource("1_cen7y")
+theme_override_font_sizes/font_size = 24
+icon = ExtResource("10_smlmx")
 
 [node name="DebugButton" type="Button" parent="."]
 visible = false
@@ -488,16 +729,16 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 31.0
-offset_top = -348.0
+offset_top = -460.0
 offset_right = 398.0
-offset_bottom = 252.0
+offset_bottom = 152.0
 grow_vertical = 2
-scale = Vector2(0.75, 0.75)
+scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 0
 script = SubResource("GDScript_opkvu")
 
 [node name="TopPad" type="Panel" parent="PartyList"]
-custom_minimum_size = Vector2(363, 20)
+custom_minimum_size = Vector2(370, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_qpeb2")
@@ -528,7 +769,7 @@ layout_mode = 2
 
 [node name="BottomPad" type="Panel" parent="PartyList"]
 z_index = -1
-custom_minimum_size = Vector2(363, 24)
+custom_minimum_size = Vector2(370, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_k3dmp")
@@ -613,6 +854,7 @@ offset_right = 42.0
 offset_bottom = 22.0
 text = "1"
 label_settings = SubResource("LabelSettings_w36ic")
+script = SubResource("GDScript_s3jwm")
 
 [node name="ArmsLength" type="Button" parent="HotbarAnchor/Hotbar"]
 layout_mode = 2
@@ -665,6 +907,7 @@ offset_right = 42.0
 offset_bottom = 22.0
 text = "2"
 label_settings = SubResource("LabelSettings_w36ic")
+script = SubResource("GDScript_8ot4c")
 
 [node name="Buffs" type="HBoxContainer" parent="."]
 anchors_preset = 8
@@ -796,44 +1039,144 @@ text = "This is a line in the text log"
 label_settings = SubResource("LabelSettings_j2msd")
 autowrap_mode = 3
 
-[node name="EnemyList" type="VBoxContainer" parent="."]
-anchors_preset = 6
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 3
 anchor_left = 1.0
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -436.0
-offset_top = 174.0
-offset_right = -396.0
-offset_bottom = 469.0
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -580.0
+offset_right = -160.0
+offset_bottom = -96.0
 grow_horizontal = 0
-grow_vertical = 2
-theme_override_constants/separation = 59
+grow_vertical = 0
+theme_override_constants/separation = 0
+script = SubResource("GDScript_jicyv")
+
+[node name="TopPad" type="Panel" parent="VBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_hslx2")
+
+[node name="EnemyList" type="VBoxContainer" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
 script = SubResource("GDScript_uq2io")
 
-[node name="EnemyListEntry1" parent="EnemyList" instance=ExtResource("11_sbvmb")]
+[node name="EnemyListEntry1" parent="VBoxContainer/EnemyList" instance=ExtResource("11_sbvmb")]
 layout_mode = 2
 
-[node name="EnemyListEntry2" parent="EnemyList" instance=ExtResource("11_sbvmb")]
+[node name="EnemyListEntry2" parent="VBoxContainer/EnemyList" instance=ExtResource("11_sbvmb")]
 layout_mode = 2
 
-[node name="EnemyListEntry3" parent="EnemyList" instance=ExtResource("11_sbvmb")]
+[node name="EnemyListEntry3" parent="VBoxContainer/EnemyList" instance=ExtResource("11_sbvmb")]
 layout_mode = 2
 
-[node name="EnemyListEntry4" parent="EnemyList" instance=ExtResource("11_sbvmb")]
+[node name="EnemyListEntry4" parent="VBoxContainer/EnemyList" instance=ExtResource("11_sbvmb")]
 layout_mode = 2
 
-[node name="EnemyListEntry5" parent="EnemyList" instance=ExtResource("11_sbvmb")]
+[node name="EnemyListEntry5" parent="VBoxContainer/EnemyList" instance=ExtResource("11_sbvmb")]
 layout_mode = 2
 
-[node name="EnemyListEntry6" parent="EnemyList" instance=ExtResource("11_sbvmb")]
+[node name="EnemyListEntry6" parent="VBoxContainer/EnemyList" instance=ExtResource("11_sbvmb")]
 layout_mode = 2
 
-[connection signal="pressed" from="HBoxContainer/QuickMenu/RestartButton" to="HBoxContainer/QuickMenu/RestartButton" method="_on_pressed"]
-[connection signal="pressed" from="HBoxContainer/QuickMenu/WatchBot" to="HBoxContainer/QuickMenu/WatchBot" method="_on_pressed"]
-[connection signal="pressed" from="HBoxContainer/QuickMenu/SnapshotButton" to="HBoxContainer/QuickMenu/SnapshotButton" method="_on_pressed"]
-[connection signal="item_selected" from="HBoxContainer/QuickMenu/RoleSelect" to="HBoxContainer/QuickMenu/RoleSelect" method="_on_item_selected"]
-[connection signal="item_selected" from="HBoxContainer/MechSelect" to="HBoxContainer/MechSelect" method="_on_item_selected"]
+[node name="EnemyListEntry7" parent="VBoxContainer/EnemyList" instance=ExtResource("11_sbvmb")]
+layout_mode = 2
+
+[node name="EnemyListEntry8" parent="VBoxContainer/EnemyList" instance=ExtResource("11_sbvmb")]
+layout_mode = 2
+
+[node name="BottomPad" type="Panel" parent="VBoxContainer"]
+z_index = -1
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_wdq0w")
+
+[node name="TargetBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -384.0
+offset_top = 150.0
+offset_right = 384.0
+offset_bottom = 160.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/outline_size = 5
+theme_override_styles/background = SubResource("StyleBoxFlat_0vyo5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tt7te")
+value = 100.0
+show_percentage = false
+script = SubResource("GDScript_ur4lv")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TargetBar"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -50.0
+offset_right = 369.0
+offset_bottom = -8.0
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="TargetLevel" type="Label" parent="TargetBar/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+text = "Lv80 "
+label_settings = SubResource("LabelSettings_165gh")
+
+[node name="TargetLetter" type="Label" parent="TargetBar/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 8
+text = "A"
+label_settings = SubResource("LabelSettings_a0lxx")
+
+[node name="TargetName" type="Label" parent="TargetBar/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 8
+text = "The Enemy's Name"
+label_settings = SubResource("LabelSettings_gf524")
+
+[node name="TargetStatuses" type="HBoxContainer" parent="TargetBar"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_top = 16.0
+offset_right = 36.0
+offset_bottom = 80.0
+script = SubResource("GDScript_lvcnf")
+
+[node name="StatusEntry" parent="TargetBar/TargetStatuses" instance=ExtResource("6_ua5og")]
+layout_mode = 2
+
+[node name="BGColor" type="ColorRect" parent="."]
+z_index = -100
+z_as_relative = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.392157, 0.392157, 0.392157, 1)
+script = SubResource("GDScript_4nb66")
+
+[connection signal="pressed" from="QuickMenu/RestartButton" to="QuickMenu/RestartButton" method="_on_pressed"]
+[connection signal="pressed" from="QuickMenu/WatchBot" to="QuickMenu/WatchBot" method="_on_pressed"]
+[connection signal="item_selected" from="QuickMenu/RoleSelect" to="QuickMenu/RoleSelect" method="_on_item_selected"]
+[connection signal="item_selected" from="QuickMenu/MechSelect" to="QuickMenu/MechSelect" method="_on_item_selected"]
+[connection signal="pressed" from="QuickMenu/SnapshotButton" to="QuickMenu/SnapshotButton" method="_on_pressed"]
 [connection signal="pressed" from="DebugButton" to="DebugButton" method="_on_pressed"]
 [connection signal="pressed" from="HotbarAnchor/Hotbar/Sprint" to="HotbarAnchor/Hotbar" method="_on_sprint_pressed"]
 [connection signal="pressed" from="HotbarAnchor/Hotbar/ArmsLength" to="HotbarAnchor/Hotbar" method="_on_arms_length_pressed"]

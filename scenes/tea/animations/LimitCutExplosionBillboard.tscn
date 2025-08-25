@@ -1,14 +1,14 @@
 [gd_scene load_steps=23 format=3 uid="uid://dx06mjewg7uov"]
 
 [ext_resource type="PackedScene" uid="uid://c8x4g4bfp2gbv" path="res://scenes/tea/animations/DonutExplosion.tscn" id="1_wnrrw"]
-[ext_resource type="Script" path="res://scripts/components/Rotate3D.gd" id="2_ys7k5"]
-[ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="3_xmhrt"]
-[ext_resource type="Script" path="res://scripts/components/ColorChange.gd" id="4_8qdc5"]
+[ext_resource type="Script" uid="uid://brwylnai0d2mk" path="res://scripts/components/Rotate3D.gd" id="2_ys7k5"]
+[ext_resource type="Script" uid="uid://bqnh272y1ixv4" path="res://scripts/components/Tween3Scale3D.gd" id="3_xmhrt"]
+[ext_resource type="Script" uid="uid://cuxlq1gbyro0q" path="res://scripts/components/ColorChange.gd" id="4_8qdc5"]
 [ext_resource type="Material" uid="uid://dws0xb2jqapr3" path="res://assets/materials/fire_billboard.tres" id="5_n2o7j"]
-[ext_resource type="Script" path="res://scripts/components/Velocity3D.gd" id="6_qux5b"]
+[ext_resource type="Script" uid="uid://06f42vv3qq8q" path="res://scripts/components/Velocity3D.gd" id="6_qux5b"]
 [ext_resource type="Material" uid="uid://8la1oecjggwl" path="res://assets/materials/smoke_billboard.tres" id="7_oeeow"]
 [ext_resource type="Material" uid="uid://blenqot8artdn" path="res://assets/materials/glow_billboard.tres" id="8_rqihs"]
-[ext_resource type="Texture2D" uid="uid://suf0otffwbin" path="res://assets/textures/cracks.png" id="9_bvepd"]
+[ext_resource type="Texture2D" uid="uid://suf0otffwbin" path="res://scenes/tea/textures/cracks.png" id="9_bvepd"]
 
 [sub_resource type="Gradient" id="Gradient_5dxdo"]
 resource_local_to_scene = true

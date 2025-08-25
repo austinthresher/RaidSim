@@ -1,37 +1,50 @@
-[gd_scene load_steps=29 format=3 uid="uid://cc2xkpj53y8mf"]
+[gd_scene load_steps=34 format=3 uid="uid://cc2xkpj53y8mf"]
 
-[ext_resource type="Script" path="res://scripts/components/Rotate3D.gd" id="2_d8vtr"]
-[ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="2_mao6u"]
-[ext_resource type="Texture2D" uid="uid://cu7lt41wx4saa" path="res://assets/textures/kenney_particle-pack/flame_04.png" id="3_7tav3"]
-[ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://assets/textures/kenney_particle-pack/light_03.png" id="4_1twof"]
+[ext_resource type="Script" uid="uid://brwylnai0d2mk" path="res://scripts/components/Rotate3D.gd" id="2_d8vtr"]
+[ext_resource type="Script" uid="uid://bqnh272y1ixv4" path="res://scripts/components/Tween3Scale3D.gd" id="2_mao6u"]
+[ext_resource type="Texture2D" uid="uid://cu7lt41wx4saa" path="res://scenes/tea/textures/kenney_particle-pack/flame_04.png" id="3_7tav3"]
+[ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://scenes/tea/textures/kenney_particle-pack/light_03.png" id="4_1twof"]
 [ext_resource type="PackedScene" uid="uid://lfgvhgjb7a76" path="res://scenes/tea/animations/RoundFlash.tscn" id="5_2mulg"]
 [ext_resource type="PackedScene" uid="uid://cvg5ws8cw6se" path="res://placeholder.tscn" id="6_okck7"]
-[ext_resource type="Texture2D" uid="uid://bw6pra0oeu5md" path="res://assets/textures/kenney_particle-pack/circle_05.png" id="7_t8i25"]
-[ext_resource type="Script" path="res://scripts/gameplay/Hitbox.gd" id="8_sm5eh"]
+[ext_resource type="Texture2D" uid="uid://bw6pra0oeu5md" path="res://scenes/tea/textures/kenney_particle-pack/circle_05.png" id="7_t8i25"]
+[ext_resource type="Script" uid="uid://dxujfpmdx2k7k" path="res://scripts/gameplay/Hitbox.gd" id="8_sm5eh"]
+[ext_resource type="Texture2D" uid="uid://c87vqsdqtfsx6" path="res://scenes/tea/textures/kenney_particle-pack/light_01.png" id="9_0yo53"]
+[ext_resource type="Script" uid="uid://cqdjwwh6yiq14" path="res://scripts/misc/CPUParticlesOneShot.gd" id="10_odhy2"]
 
 [sub_resource type="GDScript" id="GDScript_li3nm"]
 resource_name = "Crystal"
 script/source = "extends Node3D
 
+const crystal_explosion = preload(\"res://scenes/tea/CrystalExplosion.tscn\")
+
 func _ready():
     add_to_group(\"crystal\")
+    await Scene.delay(16)
+    glow()
 
+func glow():
+    if is_physics_processing():
+        set_physics_process(false)
+        %ProximityGlow.emitting = true
+        %Rotate3D.rotation_speed.y = 50
+        await Scene.delay(2.0)
+        var tw = create_tween()
+        tw.tween_property(%Scale, \"scale\", Vector3.ZERO, 0.25)
+        await tw.finished
+        Events.notify(\"shatter\")
+        queue_free()
 
 func _physics_process(_delta: float):
     for c in Scene.nodes_in(\"crystal\"):
         if c == self: continue
         if global_position.distance_to(c.global_position) < 12.25:
-            set_physics_process(false)
-            %ProximityGlow.emitting = true
-            %Rotate3D.rotation_speed.y = 50
-            await Scene.delay(3.0)
-            var tw = create_tween()
-            tw.tween_property(%Scale, \"scale\", Vector3.ZERO, 0.25)
-            await tw.finished
-            queue_free()
+            glow()
 
-
-
+func _on_hitbox_area_entered(area: Area3D) -> void:
+    if area.get_parent().is_in_group(\"heart\"):
+        Scene.instantiate_at(crystal_explosion, global_position)
+        Events.notify(\"shatter\")
+        queue_free()
 "
 
 [sub_resource type="GDScript" id="GDScript_jdw13"]
@@ -159,6 +172,31 @@ resource_local_to_scene = true
 offsets = PackedFloat32Array(0, 0.0558464, 0.614311, 1)
 colors = PackedColorArray(0.996078, 0.996078, 0.952941, 0, 0.996078, 1, 1, 0.992157, 1, 1, 1, 0.870588, 1, 1, 1, 0)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4xgj"]
+render_priority = -1
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.784314)
+albedo_texture = ExtResource("9_0yo53")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_6y7h2"]
+material = SubResource("StandardMaterial3D_j4xgj")
+
+[sub_resource type="Curve" id="Curve_pups1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 1), 0.663671, 0.663671, 0, 0, Vector2(1, 0), -1.69558, 0.0, 0, 0]
+point_count = 3
+
 [node name="JudgementCrystal" type="Node3D"]
 script = SubResource("GDScript_li3nm")
 
@@ -258,3 +296,24 @@ time_gradient = SubResource("Gradient_2hqwj")
 script = ExtResource("8_sm5eh")
 radius = 6.15
 editor_preview = 1
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 3.48315, 0)
+lifetime = 0.5
+explosiveness = 1.0
+lifetime_randomness = 0.5
+local_coords = true
+mesh = SubResource("QuadMesh_6y7h2")
+particle_flag_rotate_y = true
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.1
+angle_max = 360.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_pups1")
+color = Color(0.443137, 0.360784, 1, 1)
+script = ExtResource("10_odhy2")
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" script_class="ToonMaterial" load_steps=2 format=3 uid="uid://2gddjs11h07v"]
+
+[ext_resource type="Script" path="res://scripts/resources/ToonMaterial.gd" id="1_xbuq3"]
+
+[resource]
+script = ExtResource("1_xbuq3")
+color = Color(0.097351, 0.606589, 0.801461, 1)
+shading_intensity = 0.1
+after_low_step = 0.2
+after_high_step = 0.5
+before_low_step = 0.4
+before_high_step = 0.7
+uv_scale = Vector3(1, 1, 1)
+uv_offset = Vector3(0, 0, 0)
+hue_difference = 1.0
+sat_difference = 1.0
+val_difference = 1.0
+alpha_difference = 1.0
+exponent = 2.0

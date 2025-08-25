@@ -1,7 +1,15 @@
-[gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://bjbu3evpls7y8"]
+[gd_resource type="Resource" script_class="Status" load_steps=4 format=3 uid="uid://bjbu3evpls7y8"]
 
 [ext_resource type="Texture2D" uid="uid://c2yh0270h2xy7" path="res://assets/ui/status/heavy.png" id="1_ne07v"]
-[ext_resource type="Script" path="res://scripts/resources/Status.gd" id="1_qco6d"]
+[ext_resource type="Script" uid="uid://rfwg338vhykq" path="res://scripts/resources/Status.gd" id="1_qco6d"]
+
+[sub_resource type="GDScript" id="GDScript_fbagu"]
+script/source = "func added(e: Entity, _si):
+    e.set_meta('movement_multiplier', 0.75)
+
+func removed(e: Entity, _si):
+    e.set_meta('movement_multiplier', 1.0)
+"
 
 [resource]
 script = ExtResource("1_qco6d")
@@ -9,9 +17,11 @@ display_name = "Heavy"
 icon = ExtResource("1_ne07v")
 tooltip = "Movement speed is reduced."
 unique_name = &"heavy"
-multiple_behavior = 0
-duration = 1.0
+multiple_behavior = 2
+duration = 0.3
 hide_duration = true
 hidden = false
 esuna = false
 is_debuff = true
+stay_when_dead = false
+status_script = SubResource("GDScript_fbagu")

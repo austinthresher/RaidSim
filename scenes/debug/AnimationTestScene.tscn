@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://vl2e058um4c1"]
 
-[ext_resource type="Texture2D" uid="uid://clwxida7ae8rg" path="res://assets/textures/grid.png" id="2_yml7t"]
+[ext_resource type="Texture2D" uid="uid://clwxida7ae8rg" path="res://scenes/tea/textures/grid.png" id="2_yml7t"]
 
 [sub_resource type="GDScript" id="GDScript_a2k0s"]
 script/source = "extends Timer

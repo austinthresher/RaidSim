@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://brehc1i1fl0xl"]
+
+[ext_resource type="Texture2D" uid="uid://4fvch808xahi" path="res://scenes/ucob/textures/bahamut.png" id="1_rfgf8"]
+
+[node name="Bahamut" type="Node3D"]
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 0)
+cast_shadow = 0
+pixel_size = 0.025
+billboard = 2
+alpha_cut = 2
+texture = ExtResource("1_rfgf8")

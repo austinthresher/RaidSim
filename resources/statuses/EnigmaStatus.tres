@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Status" load_steps=3 format=3 uid="uid://dmxywoq5qavvm"]
+
+[ext_resource type="Script" uid="uid://rfwg338vhykq" path="res://scripts/resources/Status.gd" id="1_enfdo"]
+[ext_resource type="Texture2D" uid="uid://bgurl54opcryf" path="res://assets/ui/status/enigma_codex.png" id="1_rm5sj"]
+
+[resource]
+script = ExtResource("1_enfdo")
+display_name = "Enigma Codex"
+icon = ExtResource("1_rm5sj")
+tooltip = "The codex is granting you the power to manipulate time."
+unique_name = &"enigma"
+multiple_behavior = 0
+duration = 0.0
+hide_duration = true
+hidden = false
+esuna = false
+is_debuff = false
+stay_when_dead = true

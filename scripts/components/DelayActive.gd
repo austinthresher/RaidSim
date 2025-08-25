@@ -11,7 +11,6 @@ func _enter_tree():
     _stash = get_children().duplicate()
     for c in _stash:
         remove_child(c)
-    #call_deferred("delayed_add")
 
 func _process(dt : float):
     delay -= dt
@@ -19,8 +18,3 @@ func _process(dt : float):
         for c in _stash:
             add_child(c)
         _stash.clear()
-
-#func delayed_add():
-    #await get_tree().create_timer(delay).timeout
-    #for c in _stash:
-        #add_child(c)

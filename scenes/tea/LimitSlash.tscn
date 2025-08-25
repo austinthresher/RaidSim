@@ -1,13 +1,14 @@
-[gd_scene load_steps=13 format=3 uid="uid://d1t4gt3agpktb"]
+[gd_scene load_steps=14 format=3 uid="uid://d1t4gt3agpktb"]
 
 [ext_resource type="PackedScene" uid="uid://cr8mvn8vl61dp" path="res://scenes/tea/animations/Slash90.tscn" id="1_y64ta"]
-[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="3_w8kj0"]
-[ext_resource type="Script" path="res://scripts/effects/DamageEffect.gd" id="4_6gd0d"]
-[ext_resource type="Script" path="res://scripts/effects/GiveStatusEffect.gd" id="5_7x3yn"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="3_w8kj0"]
+[ext_resource type="Script" uid="uid://lyi8i1bjy40b" path="res://scripts/effects/DamageEffect.gd" id="4_6gd0d"]
+[ext_resource type="Script" uid="uid://c81ucjsfwjwy8" path="res://scripts/resources/Effect.gd" id="4_vml53"]
+[ext_resource type="Script" uid="uid://fsn3yilhlg8o" path="res://scripts/effects/GiveStatusEffect.gd" id="5_7x3yn"]
 [ext_resource type="Resource" uid="uid://csinsd8tascxu" path="res://resources/statuses/LCPhysVulnStatus.tres" id="6_yxff6"]
 [ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://resources/statuses/LCMagicVulnStatus.tres" id="7_a3ofu"]
-[ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="7_w26m2"]
-[ext_resource type="Script" path="res://scripts/effects/KnockbackEffect.gd" id="8_fgfmv"]
+[ext_resource type="Script" uid="uid://cfdhxc04vc2vg" path="res://scripts/components/DelayActive.gd" id="7_w26m2"]
+[ext_resource type="Script" uid="uid://dvivm7c8heft5" path="res://scripts/effects/KnockbackEffect.gd" id="8_fgfmv"]
 
 [sub_resource type="Resource" id="Resource_b8wo2"]
 script = ExtResource("4_6gd0d")
@@ -46,7 +47,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
 [node name="EffectArea" type="Area3D" parent="."]
 script = ExtResource("3_w8kj0")
-effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_b8wo2"), SubResource("Resource_i35l4"), SubResource("Resource_ihq27"), SubResource("Resource_7jw3a")])
+effects = Array[ExtResource("4_vml53")]([SubResource("Resource_b8wo2"), SubResource("Resource_i35l4"), SubResource("Resource_ihq27"), SubResource("Resource_7jw3a")])
 shape = 3
 radius = 25.0
 inner_radius = 0.0

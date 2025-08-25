@@ -2,7 +2,7 @@
 
 [ext_resource type="Material" uid="uid://cmu5gb5ipkyld" path="res://assets/materials/flat_unshaded.tres" id="1_u6g0t"]
 [ext_resource type="Material" uid="uid://d3f7vjibkembk" path="res://assets/materials/snapshot.tres" id="2_i6q3i"]
-[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="3_fnste"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="3_fnste"]
 
 [sub_resource type="GDScript" id="GDScript_6k76w"]
 resource_name = "SnapshotPreview"
@@ -38,4 +38,4 @@ material_override = ExtResource("1_u6g0t")
 
 [node name="TimedFree" type="Node" parent="."]
 script = ExtResource("3_fnste")
-duration = 0.1
+duration = 0.25

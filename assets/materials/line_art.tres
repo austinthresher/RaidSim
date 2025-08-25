@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://doam4j3d4kkwa"]
+
+[ext_resource type="Shader" path="res://shaders/line_art.gdshader" id="1_xvjtd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xvjtd")
+shader_parameter/edge_low = 0.0
+shader_parameter/edge_high = 0.5
+shader_parameter/edge_intensity = 1.0

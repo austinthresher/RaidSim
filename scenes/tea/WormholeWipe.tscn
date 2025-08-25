@@ -1,0 +1,129 @@
+[gd_scene load_steps=18 format=3 uid="uid://ltf47ewtdjau"]
+
+[ext_resource type="Script" uid="uid://cqdjwwh6yiq14" path="res://scripts/misc/CPUParticlesOneShot.gd" id="2_ksh81"]
+[ext_resource type="Script" uid="uid://c81ucjsfwjwy8" path="res://scripts/resources/Effect.gd" id="3_7e0o2"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="3_fcjsk"]
+[ext_resource type="Script" uid="uid://lyi8i1bjy40b" path="res://scripts/effects/DamageEffect.gd" id="4_1ageu"]
+[ext_resource type="Script" uid="uid://fsn3yilhlg8o" path="res://scripts/effects/GiveStatusEffect.gd" id="5_ki8lb"]
+[ext_resource type="Resource" uid="uid://bklofkhjt1u5e" path="res://resources/statuses/DamageDownStatus.tres" id="6_10tf0"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ss33k"]
+load_path = "res://.godot/imported/flame_02.png-75f154f25162fdab13eb0356c4000767.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mvott"]
+transparency = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("CompressedTexture2D_ss33k")
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_1mief"]
+material = SubResource("StandardMaterial3D_mvott")
+orientation = 1
+
+[sub_resource type="Curve" id="Curve_oq6rv"]
+_data = [Vector2(0, 0), 0.0, -0.0803159, 0, 0, Vector2(0.242634, 0.468294), 3.83162, 3.83162, 0, 0, Vector2(0.459272, 0.975269), 0.648615, 0.648615, 0, 0, Vector2(0.833622, 0.983513), 0.0113937, 0.0113937, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_0x3e7"]
+offsets = PackedFloat32Array(0, 0.289617, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.901639, 0.901639, 0.901639, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_xt28v"]
+offsets = PackedFloat32Array(0, 0.495446, 1)
+colors = PackedColorArray(1, 0.51, 0.853, 1, 0.00931399, 0.19664, 0.309033, 1, 0, 0.408, 0.72, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4a86y"]
+load_path = "res://.godot/imported/flame_02.png-75f154f25162fdab13eb0356c4000767.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stjkm"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("CompressedTexture2D_4a86y")
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_nmlr8"]
+material = SubResource("StandardMaterial3D_stjkm")
+orientation = 1
+
+[sub_resource type="Resource" id="Resource_duabw"]
+script = ExtResource("5_ki8lb")
+status = ExtResource("6_10tf0")
+snapshot_delay = 0.0
+
+[sub_resource type="Resource" id="Resource_gd0jk"]
+script = ExtResource("4_1ageu")
+damage = 99999
+type = 1
+tags = ""
+source_name = "Confession"
+snapshot_delay = 0.5
+
+[node name="WormholeWipe" type="Node3D"]
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
+amount = 16
+lifetime = 0.5
+explosiveness = 1.0
+local_coords = true
+mesh = SubResource("QuadMesh_1mief")
+particle_flag_rotate_y = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+linear_accel_min = 10.0
+linear_accel_max = 10.0
+scale_amount_min = 4.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_oq6rv")
+color_ramp = SubResource("Gradient_0x3e7")
+color_initial_ramp = SubResource("Gradient_xt28v")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+script = ExtResource("2_ksh81")
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="."]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
+sorting_offset = 1.0
+amount = 16
+lifetime = 0.5
+explosiveness = 1.0
+local_coords = true
+mesh = SubResource("QuadMesh_nmlr8")
+particle_flag_rotate_y = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 5.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+linear_accel_min = 10.0
+linear_accel_max = 10.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_oq6rv")
+color_ramp = SubResource("Gradient_0x3e7")
+color_initial_ramp = SubResource("Gradient_xt28v")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+script = ExtResource("2_ksh81")
+
+[node name="EffectArea" type="Area3D" parent="."]
+script = ExtResource("3_fcjsk")
+effects = Array[ExtResource("3_7e0o2")]([SubResource("Resource_duabw"), SubResource("Resource_gd0jk")])
+radius = 100.0
+editor_preview = 1

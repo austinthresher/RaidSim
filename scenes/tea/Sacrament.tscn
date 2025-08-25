@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://hwhs1k16d6m6"]
+
+[ext_resource type="PackedScene" uid="uid://ca8spsjs8jija" path="res://scenes/tea/animations/SacramentBeam.tscn" id="1_iiieq"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="2_svgot"]
+[ext_resource type="Script" uid="uid://c81ucjsfwjwy8" path="res://scripts/resources/Effect.gd" id="3_a8tud"]
+[ext_resource type="Script" uid="uid://lyi8i1bjy40b" path="res://scripts/effects/DamageEffect.gd" id="3_yu4qe"]
+
+[sub_resource type="Resource" id="Resource_dx4vq"]
+script = ExtResource("3_yu4qe")
+damage = 9999999
+type = 1
+tags = ""
+source_name = "Sacrament"
+snapshot_delay = 0.2
+
+[node name="Sacrament" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="SacramentBeam" parent="." instance=ExtResource("1_iiieq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -47.9238)
+
+[node name="SacramentBeam2" parent="." instance=ExtResource("1_iiieq")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, -6.57423)
+
+[node name="EffectArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -39)
+script = ExtResource("2_svgot")
+effects = Array[ExtResource("3_a8tud")]([SubResource("Resource_dx4vq")])
+shape = 1
+length = 75.0
+width = 20.0
+
+[node name="EffectArea2" type="Area3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, -7)
+script = ExtResource("2_svgot")
+effects = Array[ExtResource("3_a8tud")]([SubResource("Resource_dx4vq")])
+shape = 1
+length = 75.0
+width = 20.0

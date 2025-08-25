@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://d31r56nckdr10"]
+
+[ext_resource type="PackedScene" uid="uid://cu4i524x2i5rf" path="res://scenes/tea/animations/IncineratingHeat.tscn" id="1_b75hb"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="2_436h5"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="3_3kjrb"]
+[ext_resource type="Script" uid="uid://cfdhxc04vc2vg" path="res://scripts/components/DelayActive.gd" id="3_o8goq"]
+
+[sub_resource type="GDScript" id="GDScript_a4qqm"]
+resource_name = "Stack8"
+script/source = "extends Node3D
+
+func _ready():
+    var ps = Scene.nodes_in(\"players\")
+    var near = ps.filter(func(x): return Util.pos(x).distance_to(global_position) < 8)
+    var alive = near.filter(func(x): return x.alive)
+    if alive:
+        var dmg = 50000 / alive.size()
+        await Scene.delay(0.2)
+        for p in alive:
+            if is_instance_valid(p) and p.alive:
+                p.take_damage(dmg, \"Incinerating Heat\")
+"
+
+[node name="Stack8" type="Node3D"]
+script = SubResource("GDScript_a4qqm")
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("2_436h5")
+duration = 3.0
+
+[node name="Snapshot" type="Area3D" parent="."]
+script = ExtResource("3_3kjrb")
+radius = 8.0
+
+[node name="DelayActive" type="Node3D" parent="."]
+script = ExtResource("3_o8goq")
+delay = 0.2
+
+[node name="IncineratingHeat" parent="DelayActive" instance=ExtResource("1_b75hb")]

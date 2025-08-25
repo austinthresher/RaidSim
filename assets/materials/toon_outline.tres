@@ -1,12 +1,7 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://d4hdnvb2yb1ax"]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bu2frakvukrih"]
+
+[ext_resource type="Shader" path="res://shaders/inverse_hull.gdshader" id="1_xsunm"]
 
 [resource]
-cull_mode = 1
-shading_mode = 0
-diffuse_mode = 3
-specular_mode = 2
-disable_ambient_light = true
-albedo_color = Color(0, 0, 0, 1)
-disable_receive_shadows = true
-grow = true
-grow_amount = 0.05
+render_priority = 0
+shader = ExtResource("1_xsunm")

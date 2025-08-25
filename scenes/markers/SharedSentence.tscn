@@ -1,0 +1,170 @@
+[gd_scene load_steps=21 format=3 uid="uid://ca6uvn8r2lycv"]
+
+[ext_resource type="PackedScene" uid="uid://cf3ppq7r2ya5m" path="res://scenes/tea/animations/TimeStopGears.tscn" id="1_kregx"]
+[ext_resource type="Texture2D" uid="uid://blqpcpno8hwdw" path="res://scenes/tea/textures/kenney_particle-pack/star_07.png" id="2_4yi6m"]
+[ext_resource type="Script" uid="uid://cqdjwwh6yiq14" path="res://scripts/misc/CPUParticlesOneShot.gd" id="3_j11gi"]
+[ext_resource type="Texture2D" uid="uid://cn685g4yk0lc7" path="res://scenes/tea/textures/kenney_particle-pack/muzzle_04.png" id="4_dcork"]
+[ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://scenes/tea/textures/kenney_particle-pack/light_03.png" id="5_nfknp"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="6_mdtg2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5h4kp"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_4yi6m")
+billboard_keep_scale = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mk8d4"]
+material = SubResource("StandardMaterial3D_5h4kp")
+size = Vector2(5, 5)
+orientation = 2
+
+[sub_resource type="Gradient" id="Gradient_vcr55"]
+offsets = PackedFloat32Array(0.163424, 0.731517, 1)
+colors = PackedColorArray(0, 0.737255, 1, 1, 1, 1, 1, 0.256809, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_7pikx"]
+offsets = PackedFloat32Array(0, 0.867704, 1)
+colors = PackedColorArray(0, 0.17067, 0.999988, 1, 0.977966, 0.972772, 0.981274, 1, 0.266701, 0.484858, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8eelb"]
+render_priority = -1
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.784314)
+albedo_texture = ExtResource("4_dcork")
+disable_receive_shadows = true
+billboard_mode = 2
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_ay80u"]
+material = SubResource("StandardMaterial3D_8eelb")
+
+[sub_resource type="Curve" id="Curve_gffsk"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 3), 0.0, 0.0, 0, 0, Vector2(0.0835655, 2.85211), -265.457, -265.457, 0, 0, Vector2(0.150418, 1.35211), -26.5458, -26.5458, 0, 0, Vector2(0.272981, 0.485915), -0.261535, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve" id="Curve_fjr1k"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 0.912982), 0.0, 0.0, 0, 0, Vector2(0.0807018, 2.4893), 26.5306, 26.5306, 0, 0, Vector2(0.266667, 7.58916), 10.4477, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_pp7gk"]
+offsets = PackedFloat32Array(0, 0.233463, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_jqxwk"]
+offsets = PackedFloat32Array(0, 0.867704, 1)
+colors = PackedColorArray(0, 0.17067, 0.999988, 1, 0.977966, 0.972772, 0.981274, 1, 0.266701, 0.484858, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_54een"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.784314)
+albedo_texture = ExtResource("5_nfknp")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_hqsdj"]
+material = SubResource("StandardMaterial3D_54een")
+
+[sub_resource type="Curve" id="Curve_db5vp"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.694737, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_ogwin"]
+offsets = PackedFloat32Array(0, 0.856031, 1)
+colors = PackedColorArray(0.235294, 0.803922, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0)
+
+[node name="SharedSentence" type="Node3D"]
+
+[node name="TimeStopGears" parent="." instance=ExtResource("1_kregx")]
+transform = Transform3D(2, 0, 0, 0, -1, 0, 0, 0, 2, 0, 3.48337, 0)
+
+[node name="GroundFlash" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0784222, 0)
+amount = 5
+explosiveness = 1.0
+local_coords = true
+mesh = SubResource("PlaneMesh_mk8d4")
+particle_flag_align_y = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.1
+damping_max = 100.0
+angle_min = -1.0
+angle_max = 1.0
+scale_amount_min = 4.0
+scale_amount_max = 7.0
+color_ramp = SubResource("Gradient_vcr55")
+color_initial_ramp = SubResource("Gradient_7pikx")
+script = ExtResource("3_j11gi")
+
+[node name="PillarParticles" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1396, 0)
+explosiveness = 1.0
+local_coords = true
+draw_order = 2
+mesh = SubResource("QuadMesh_ay80u")
+emission_shape = 3
+emission_box_extents = Vector3(0.1, 0.5, 0.1)
+particle_flag_rotate_y = true
+direction = Vector3(0, 1, 0)
+spread = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+scale_amount_min = 4.0
+scale_amount_max = 6.0
+split_scale = true
+scale_curve_x = SubResource("Curve_gffsk")
+scale_curve_y = SubResource("Curve_fjr1k")
+scale_curve_z = SubResource("Curve_gffsk")
+color_ramp = SubResource("Gradient_pp7gk")
+color_initial_ramp = SubResource("Gradient_jqxwk")
+script = ExtResource("3_j11gi")
+
+[node name="BallFlash" type="CPUParticles3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1.02156, 0)
+amount = 20
+speed_scale = 1.5
+explosiveness = 1.0
+local_coords = true
+draw_order = 2
+mesh = SubResource("QuadMesh_hqsdj")
+direction = Vector3(0, 1, 0)
+spread = 0.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 3.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_db5vp")
+color_ramp = SubResource("Gradient_ogwin")
+script = ExtResource("3_j11gi")
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("6_mdtg2")
+duration = 2.0

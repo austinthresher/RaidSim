@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://btx8wkigonm73"]
+[gd_scene load_steps=12 format=3 uid="uid://btx8wkigonm73"]
 
-[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="3_1b7t6"]
-[ext_resource type="Script" path="res://scripts/effects/DamageEffect.gd" id="4_vsvoj"]
-[ext_resource type="Script" path="res://scripts/effects/GiveStatusEffect.gd" id="5_70tyb"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="3_1b7t6"]
+[ext_resource type="Script" uid="uid://c81ucjsfwjwy8" path="res://scripts/resources/Effect.gd" id="4_0oqcc"]
+[ext_resource type="Script" uid="uid://lyi8i1bjy40b" path="res://scripts/effects/DamageEffect.gd" id="4_vsvoj"]
+[ext_resource type="Script" uid="uid://fsn3yilhlg8o" path="res://scripts/effects/GiveStatusEffect.gd" id="5_70tyb"]
 [ext_resource type="Resource" uid="uid://dely0undoovvo" path="res://resources/statuses/LCMagicVulnStatus.tres" id="6_owifv"]
-[ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="6_wae7b"]
+[ext_resource type="Script" uid="uid://cfdhxc04vc2vg" path="res://scripts/components/DelayActive.gd" id="6_wae7b"]
 [ext_resource type="Resource" uid="uid://csinsd8tascxu" path="res://resources/statuses/LCPhysVulnStatus.tres" id="7_4aji4"]
 [ext_resource type="PackedScene" uid="uid://cr8mvn8vl61dp" path="res://scenes/tea/animations/Slash90.tscn" id="7_xt65f"]
 
@@ -37,7 +38,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
 [node name="EffectArea" type="Area3D" parent="."]
 script = ExtResource("3_1b7t6")
-effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_2g3js"), SubResource("Resource_e8xow"), SubResource("Resource_4gwc0")])
+effects = Array[ExtResource("4_0oqcc")]([SubResource("Resource_2g3js"), SubResource("Resource_e8xow"), SubResource("Resource_4gwc0")])
 shape = 3
 radius = 25.0
 inner_radius = 0.0

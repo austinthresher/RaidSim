@@ -1,0 +1,137 @@
+[gd_scene load_steps=9 format=3 uid="uid://b6ghv21bml3g2"]
+
+[ext_resource type="Texture2D" uid="uid://decc8onm07a8y" path="res://scenes/tea/textures/stack.png" id="1_nqhlw"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="2_0r111"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i4bgy"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_nqhlw")
+disable_receive_shadows = true
+billboard_mode = 2
+billboard_keep_scale = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_c6npg"]
+material = SubResource("StandardMaterial3D_i4bgy")
+orientation = 2
+
+[sub_resource type="Gradient" id="Gradient_8c42y"]
+offsets = PackedFloat32Array(0, 0.0948718, 0.402564, 0.766667, 0.876923)
+colors = PackedColorArray(0.666667, 0.337255, 0, 0, 0.176958, 0.0710786, 0, 1, 0.999998, 0.54218, 0.283211, 0.688301, 0.912821, 0.392278, 0, 0.319457, 1, 0.411765, 0, 0.0784314)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_13hug"]
+load_path = "res://.godot/imported/stack.png-bdb67235d1ea01225e661d95bc7ba3be.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_klm1a"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("CompressedTexture2D_13hug")
+disable_receive_shadows = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2huqf"]
+material = SubResource("StandardMaterial3D_klm1a")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Above" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+explosiveness = 0.5
+local_coords = true
+mesh = SubResource("PlaneMesh_c6npg")
+direction = Vector3(0, -1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 3.0
+damping_min = 5.0
+damping_max = 5.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_8c42y")
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="."]
+remote_path = NodePath("..")
+update_rotation = false
+update_scale = false
+
+[node name="SideN" type="CPUParticles3D" parent="RemoteTransform3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+amount = 4
+explosiveness = 0.75
+local_coords = true
+mesh = SubResource("PlaneMesh_2huqf")
+direction = Vector3(0, 0, 1)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+damping_min = 7.0
+damping_max = 7.0
+scale_amount_min = 3.5
+scale_amount_max = 3.5
+color_ramp = SubResource("Gradient_8c42y")
+
+[node name="SideW" type="CPUParticles3D" parent="RemoteTransform3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, 0, 0)
+amount = 4
+explosiveness = 0.75
+local_coords = true
+mesh = SubResource("PlaneMesh_2huqf")
+direction = Vector3(0, 0, 1)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+damping_min = 7.0
+damping_max = 7.0
+scale_amount_min = 3.5
+scale_amount_max = 3.5
+color_ramp = SubResource("Gradient_8c42y")
+
+[node name="SideS" type="CPUParticles3D" parent="RemoteTransform3D"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 7)
+amount = 4
+explosiveness = 0.75
+local_coords = true
+mesh = SubResource("PlaneMesh_2huqf")
+direction = Vector3(0, 0, 1)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+damping_min = 7.0
+damping_max = 7.0
+scale_amount_min = 3.5
+scale_amount_max = 3.5
+color_ramp = SubResource("Gradient_8c42y")
+
+[node name="SideE" type="CPUParticles3D" parent="RemoteTransform3D"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 7, 0, 0)
+amount = 4
+explosiveness = 0.75
+local_coords = true
+mesh = SubResource("PlaneMesh_2huqf")
+direction = Vector3(0, 0, 1)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+damping_min = 7.0
+damping_max = 7.0
+scale_amount_min = 3.5
+scale_amount_max = 3.5
+color_ramp = SubResource("Gradient_8c42y")
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("2_0r111")
+duration = 5.0

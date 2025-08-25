@@ -1,10 +1,13 @@
-[gd_scene load_steps=16 format=3 uid="uid://m7hddjj0vdol"]
+[gd_scene load_steps=20 format=3 uid="uid://m7hddjj0vdol"]
 
-[ext_resource type="Script" path="res://scripts/components/Tween3Scale3D.gd" id="1_csu4p"]
-[ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://assets/textures/kenney_particle-pack/light_03.png" id="2_tv8j1"]
-[ext_resource type="Script" path="res://scripts/misc/CPUParticlesOneShot.gd" id="3_wrjw3"]
+[ext_resource type="Script" uid="uid://bqnh272y1ixv4" path="res://scripts/components/Tween3Scale3D.gd" id="1_csu4p"]
+[ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://scenes/tea/textures/kenney_particle-pack/light_03.png" id="2_tv8j1"]
+[ext_resource type="Script" uid="uid://cqdjwwh6yiq14" path="res://scripts/misc/CPUParticlesOneShot.gd" id="3_wrjw3"]
 [ext_resource type="PackedScene" uid="uid://cvg5ws8cw6se" path="res://placeholder.tscn" id="4_xsa6n"]
-[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="5_qqeff"]
+[ext_resource type="Script" uid="uid://fsn3yilhlg8o" path="res://scripts/effects/GiveStatusEffect.gd" id="5_8ypti"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="5_qqeff"]
+[ext_resource type="Script" uid="uid://c81ucjsfwjwy8" path="res://scripts/resources/Effect.gd" id="6_euc0b"]
+[ext_resource type="Resource" uid="uid://bjbu3evpls7y8" path="res://resources/statuses/HeavyStatus.tres" id="6_p82kv"]
 
 [sub_resource type="GDScript" id="GDScript_7guj0"]
 resource_name = "BubbleWipe"
@@ -14,11 +17,12 @@ const explosion = preload(\"res://scenes/tea/OrbWipe.tscn\")
 
 func _ready():
     add_to_group(\"bubble\")
+    await Scene.delay(15.0)
+    queue_free()
 
 func _on_round_effect_zone_area_entered(area: Area3D) -> void:
     if area.get_parent().is_in_group(\"bubble\"):
         Scene.instantiate_at(explosion, global_position)
-        area.get_parent().queue_free()
         queue_free()
 "
 
@@ -66,7 +70,6 @@ colors = PackedColorArray(0, 0, 0, 0, 0.0983607, 0.0983607, 0.0983607, 1, 0.7137
 transparency = 1
 blend_mode = 1
 cull_mode = 2
-no_depth_test = true
 shading_mode = 0
 diffuse_mode = 3
 specular_mode = 2
@@ -87,6 +90,11 @@ material = SubResource("StandardMaterial3D_jea0b")
 [sub_resource type="Gradient" id="Gradient_53ody"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
 
+[sub_resource type="Resource" id="Resource_8wjda"]
+script = ExtResource("5_8ypti")
+status = ExtResource("6_p82kv")
+snapshot_delay = 0.2
+
 [node name="InceptionBubble" type="Node3D"]
 script = SubResource("GDScript_7guj0")
 
@@ -95,12 +103,10 @@ transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
 
 [node name="Tween3Scale3D" type="Node3D" parent="Scale"]
 script = ExtResource("1_csu4p")
-first_target_scale = Vector3(0.1, 0.1, 0.1)
-first_duration = 0.1
-first_transition_type = 2
-second_duration = 0.3
-second_transition_type = 1
-second_ease_type = 1
+initial_scale_multiplier = Vector3(0.1, 0.1, 0.1)
+first_duration = 0.3
+first_transition_type = 1
+first_ease_type = 1
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="Scale/Tween3Scale3D"]
 cast_shadow = 0
@@ -134,7 +140,8 @@ unique_name_in_owner = true
 [node name="EffectArea" type="Area3D" parent="."]
 script = ExtResource("5_qqeff")
 duration = 60.0
-radius = 8.0
+effects = Array[ExtResource("6_euc0b")]([SubResource("Resource_8wjda")])
+radius = 7.5
 editor_preview = 1
 
 [connection signal="area_entered" from="EffectArea" to="." method="_on_round_effect_zone_area_entered"]

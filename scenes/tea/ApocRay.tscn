@@ -1,0 +1,107 @@
+[gd_scene load_steps=15 format=3 uid="uid://dh51ust14udiv"]
+
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="1_gngbk"]
+[ext_resource type="Texture2D" uid="uid://dquxiu8gpcu25" path="res://scenes/tea/textures/kenney_particle-pack/circle_01.png" id="2_3pu5e"]
+[ext_resource type="Script" uid="uid://dshevptq87gf5" path="res://scripts/effects/DieEffect.gd" id="2_fs74u"]
+[ext_resource type="Script" uid="uid://c81ucjsfwjwy8" path="res://scripts/resources/Effect.gd" id="2_oi38i"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="4_eimds"]
+
+[sub_resource type="Resource" id="Resource_65r6b"]
+script = ExtResource("2_fs74u")
+cause_of_death = "Apocalyptic Ray"
+snapshot_delay = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r8nm2"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+disable_receive_shadows = true
+billboard_keep_scale = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_o2j6f"]
+material = SubResource("StandardMaterial3D_r8nm2")
+radius = 0.1
+radial_segments = 4
+rings = 4
+
+[sub_resource type="Gradient" id="Gradient_brqgs"]
+offsets = PackedFloat32Array(0, 0.920513, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.574359, 0.574359, 0.574359, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_8356d"]
+colors = PackedColorArray(0.94741, 0.812134, 0.46155, 1, 1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5qrab"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_3pu5e")
+disable_receive_shadows = true
+billboard_keep_scale = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ec21y"]
+material = SubResource("StandardMaterial3D_5qrab")
+orientation = 2
+
+[sub_resource type="Gradient" id="Gradient_f11rp"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_i8yoh"]
+colors = PackedColorArray(0.851769, 0.851769, 0.851769, 1, 0.92, 0.7728, 0.4784, 1)
+
+[node name="ApocRay" type="Node3D"]
+
+[node name="EffectArea" type="Area3D" parent="."]
+script = ExtResource("1_gngbk")
+duration = 5.0
+effects = Array[ExtResource("2_oi38i")]([SubResource("Resource_65r6b")])
+shape = 3
+radius = 31.0
+inner_radius = 0.0
+editor_preview = 1
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.30986)
+amount = 64
+lifetime = 0.35
+randomness = 0.2
+lifetime_randomness = 0.25
+local_coords = true
+mesh = SubResource("CapsuleMesh_o2j6f")
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+particle_flag_align_y = true
+direction = Vector3(0, 0, -1)
+flatness = 0.86
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 75.0
+initial_velocity_max = 100.0
+color_ramp = SubResource("Gradient_brqgs")
+color_initial_ramp = SubResource("Gradient_8356d")
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.36543, -24.6659)
+lifetime = 0.25
+mesh = SubResource("PlaneMesh_ec21y")
+emission_shape = 3
+emission_box_extents = Vector3(20, 1, 5)
+direction = Vector3(0, 0, -1)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 0.5
+scale_amount_max = 1.5
+color_ramp = SubResource("Gradient_f11rp")
+color_initial_ramp = SubResource("Gradient_i8yoh")
+
+[node name="TimedFree" type="Node" parent="."]
+script = ExtResource("4_eimds")
+duration = 5.0

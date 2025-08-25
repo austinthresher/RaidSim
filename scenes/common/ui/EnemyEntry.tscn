@@ -1,7 +1,7 @@
-[gd_scene load_steps=12 format=3 uid="uid://doih1ced7h0vt"]
+[gd_scene load_steps=11 format=3 uid="uid://doih1ced7h0vt"]
 
 [ext_resource type="Texture2D" uid="uid://cib41im6ejh00" path="res://assets/ui/hud/partylist.png" id="1_q1dvx"]
-[ext_resource type="FontFile" uid="uid://ds6xcv7xmbfj3" path="res://assets/ui/font/partylist.ttf" id="2_u8ufk"]
+[ext_resource type="LabelSettings" uid="uid://dinvuntw8a8gs" path="res://assets/ui/LetterFont.tres" id="2_apvgi"]
 [ext_resource type="FontVariation" uid="uid://qd2gsai60xct" path="res://assets/ui/NameFont.tres" id="4_nbygv"]
 
 [sub_resource type="GDScript" id="GDScript_alttt"]
@@ -66,21 +66,15 @@ texture = ExtResource("1_q1dvx")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mcfrn"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_toyuy"]
-line_spacing = 0.0
-font = ExtResource("2_u8ufk")
-font_size = 40
-outline_size = 3
-outline_color = Color(0.658824, 0.580392, 0.447059, 1)
-
 [sub_resource type="LabelSettings" id="LabelSettings_6mpnv"]
 resource_local_to_scene = true
 font = ExtResource("4_nbygv")
-font_size = 30
-outline_size = 4
+font_size = 22
+outline_size = 3
 outline_color = Color(0.658824, 0.580392, 0.447059, 1)
-shadow_size = 2
+shadow_size = 5
 shadow_color = Color(0, 0, 0, 0.780392)
+shadow_offset = Vector2(0, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vrrb"]
 bg_color = Color(0, 0, 0, 1)
@@ -123,6 +117,7 @@ shadow_color = Color(0, 0, 0, 0.501961)
 shadow_offset = Vector2(0, 0)
 
 [node name="EnemyListEntry" type="Control"]
+custom_minimum_size = Vector2(0, 55)
 layout_mode = 3
 anchors_preset = 0
 script = SubResource("GDScript_alttt")
@@ -131,20 +126,20 @@ script = SubResource("GDScript_alttt")
 z_index = -10
 custom_minimum_size = Vector2(300, 32)
 layout_mode = 2
-offset_right = 256.0
-offset_bottom = 59.0
+offset_right = 300.0
+offset_bottom = 55.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_b3v1o")
 
-[node name="PlayerPanel" type="PanelContainer" parent="."]
+[node name="EnemyPanel" type="PanelContainer" parent="."]
 z_index = -5
 layout_mode = 2
 offset_right = 272.0
-offset_bottom = 59.0
+offset_bottom = 55.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_mcfrn")
 
-[node name="MarginContainer" type="MarginContainer" parent="PlayerPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="EnemyPanel"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -153,19 +148,19 @@ theme_override_constants/margin_top = 3
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 4
 
-[node name="GridContainer" type="GridContainer" parent="PlayerPanel/MarginContainer"]
+[node name="GridContainer" type="GridContainer" parent="EnemyPanel/MarginContainer"]
 layout_mode = 2
 theme_override_constants/h_separation = 9
 columns = 2
 
-[node name="RoleBorder" type="ColorRect" parent="PlayerPanel/MarginContainer/GridContainer"]
+[node name="RoleBorder" type="ColorRect" parent="EnemyPanel/MarginContainer/GridContainer"]
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 color = Color(0.333333, 0.756863, 0.643137, 1)
 
-[node name="RoleMargin" type="MarginContainer" parent="PlayerPanel/MarginContainer/GridContainer/RoleBorder"]
+[node name="RoleMargin" type="MarginContainer" parent="EnemyPanel/MarginContainer/GridContainer/RoleBorder"]
 layout_mode = 2
 offset_left = -2.0
 offset_top = -2.0
@@ -176,44 +171,45 @@ theme_override_constants/margin_top = 3
 theme_override_constants/margin_right = 3
 theme_override_constants/margin_bottom = 3
 
-[node name="Role" type="ColorRect" parent="PlayerPanel/MarginContainer/GridContainer/RoleBorder/RoleMargin"]
+[node name="Role" type="ColorRect" parent="EnemyPanel/MarginContainer/GridContainer/RoleBorder/RoleMargin"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 color = Color(0.254902, 0.619608, 0.490196, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="PlayerPanel/MarginContainer/GridContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="EnemyPanel/MarginContainer/GridContainer"]
 layout_mode = 2
 theme_override_constants/margin_top = 3
 theme_override_constants/margin_right = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PlayerPanel/MarginContainer/GridContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="EnemyPanel/MarginContainer/GridContainer/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = -5
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PlayerPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="EnemyPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer"]
 z_index = 1
 layout_mode = 2
 
-[node name="Letter" type="Label" parent="PlayerPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="Letter" type="Label" parent="EnemyPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 size_flags_vertical = 8
 text = "A"
-label_settings = SubResource("LabelSettings_toyuy")
+label_settings = ExtResource("2_apvgi")
 
-[node name="Name" type="Label" parent="PlayerPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="Name" type="Label" parent="EnemyPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 42)
+custom_minimum_size = Vector2(200, 36)
 layout_mode = 2
+size_flags_vertical = 8
 text = "Perfect Alexander"
 label_settings = SubResource("LabelSettings_6mpnv")
 
-[node name="HealthBar" type="ProgressBar" parent="PlayerPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer"]
+[node name="HealthBar" type="ProgressBar" parent="EnemyPanel/MarginContainer/GridContainer/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(128, 0)
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -228,10 +224,10 @@ show_percentage = false
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
-offset_left = 187.0
-offset_top = 43.0
-offset_right = 410.0
-offset_bottom = 51.0
+offset_left = 200.0
+offset_top = 37.0
+offset_right = 423.0
+offset_bottom = 45.0
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme_override_constants/outline_size = 4

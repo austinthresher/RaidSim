@@ -1,10 +1,10 @@
 [gd_scene load_steps=8 format=3 uid="uid://di5poa0dafquu"]
 
 [ext_resource type="PackedScene" uid="uid://dxfxhgjv0oagi" path="res://scenes/tea/animations/GroundCracks.tscn" id="2_hgre0"]
-[ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="3_ilq08"]
+[ext_resource type="Script" uid="uid://cfdhxc04vc2vg" path="res://scripts/components/DelayActive.gd" id="3_ilq08"]
 [ext_resource type="PackedScene" uid="uid://c8x4g4bfp2gbv" path="res://scenes/tea/animations/DonutExplosion.tscn" id="4_4f6li"]
 [ext_resource type="PackedScene" uid="uid://1qwl5q1qh4w4" path="res://scenes/tea/animations/ExplosionParticles.tscn" id="4_m5yaa"]
-[ext_resource type="Script" path="res://scripts/components/Rotate3D.gd" id="5_hxaej"]
+[ext_resource type="Script" uid="uid://brwylnai0d2mk" path="res://scripts/components/Rotate3D.gd" id="5_hxaej"]
 
 [sub_resource type="Gradient" id="Gradient_5dxdo"]
 resource_local_to_scene = true

@@ -1,9 +1,12 @@
-[gd_scene load_steps=13 format=3 uid="uid://bn3axd7uuq4ma"]
+[gd_scene load_steps=17 format=3 uid="uid://bn3axd7uuq4ma"]
 
-[ext_resource type="Texture2D" uid="uid://cbjkw0jlgnvpo" path="res://assets/textures/kenney_particle-pack/flame_02.png" id="1_jrv43"]
-[ext_resource type="Script" path="res://scripts/misc/CPUParticlesOneShot.gd" id="2_jmr8g"]
-[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="3_2rasp"]
-[ext_resource type="Script" path="res://scripts/effects/DieEffect.gd" id="4_a4p45"]
+[ext_resource type="Texture2D" uid="uid://cbjkw0jlgnvpo" path="res://scenes/tea/textures/kenney_particle-pack/flame_02.png" id="1_jrv43"]
+[ext_resource type="Script" uid="uid://cqdjwwh6yiq14" path="res://scripts/misc/CPUParticlesOneShot.gd" id="2_jmr8g"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="3_2rasp"]
+[ext_resource type="Script" uid="uid://c81ucjsfwjwy8" path="res://scripts/resources/Effect.gd" id="4_nwkcm"]
+[ext_resource type="Script" uid="uid://lyi8i1bjy40b" path="res://scripts/effects/DamageEffect.gd" id="4_wpgik"]
+[ext_resource type="Script" uid="uid://fsn3yilhlg8o" path="res://scripts/effects/GiveStatusEffect.gd" id="5_dlwrq"]
+[ext_resource type="Resource" uid="uid://bklofkhjt1u5e" path="res://resources/statuses/DamageDownStatus.tres" id="6_4drke"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ctjex"]
 transparency = 1
@@ -46,10 +49,18 @@ disable_receive_shadows = true
 material = SubResource("StandardMaterial3D_s6u56")
 orientation = 1
 
-[sub_resource type="Resource" id="Resource_4v6yf"]
-script = ExtResource("4_a4p45")
-cause_of_death = "Plasmasphere"
-snapshot_delay = 0.2
+[sub_resource type="Resource" id="Resource_gd0jk"]
+script = ExtResource("4_wpgik")
+damage = 9000
+type = 1
+tags = ""
+source_name = "Plasmasphere"
+snapshot_delay = 0.4
+
+[sub_resource type="Resource" id="Resource_duabw"]
+script = ExtResource("5_dlwrq")
+status = ExtResource("6_4drke")
+snapshot_delay = 0.0
 
 [node name="PlasmasphereCollision" type="Node3D"]
 
@@ -108,6 +119,5 @@ script = ExtResource("2_jmr8g")
 
 [node name="EffectArea" type="Area3D" parent="."]
 script = ExtResource("3_2rasp")
-effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_4v6yf")])
+effects = Array[ExtResource("4_nwkcm")]([SubResource("Resource_gd0jk"), SubResource("Resource_duabw")])
 radius = 50.0
-editor_preview = 1

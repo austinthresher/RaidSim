@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://5i2qihijgu6i"]
+[gd_scene load_steps=8 format=3 uid="uid://5i2qihijgu6i"]
 
-[ext_resource type="Script" path="res://scripts/components/DelayActive.gd" id="3_i53pg"]
-[ext_resource type="Script" path="res://scripts/gameplay/EffectArea.gd" id="4_mok4b"]
+[ext_resource type="Script" uid="uid://cfdhxc04vc2vg" path="res://scripts/components/DelayActive.gd" id="3_i53pg"]
+[ext_resource type="Script" uid="uid://chl7o1ahg0um8" path="res://scripts/gameplay/EffectArea.gd" id="4_mok4b"]
 [ext_resource type="PackedScene" uid="uid://di5poa0dafquu" path="res://scenes/tea/animations/LimitCutExplosion.tscn" id="4_nw1o2"]
-[ext_resource type="Script" path="res://scripts/effects/DamageEffect.gd" id="5_56gkf"]
-[ext_resource type="Script" path="res://scripts/components/TimedFree.gd" id="14_kkohk"]
+[ext_resource type="Script" uid="uid://lyi8i1bjy40b" path="res://scripts/effects/DamageEffect.gd" id="5_56gkf"]
+[ext_resource type="Script" uid="uid://c81ucjsfwjwy8" path="res://scripts/resources/Effect.gd" id="5_jxvid"]
+[ext_resource type="Script" uid="uid://d017l0q3jgyff" path="res://scripts/components/TimedFree.gd" id="14_kkohk"]
 
 [sub_resource type="Resource" id="Resource_6uuec"]
 script = ExtResource("5_56gkf")
@@ -12,13 +13,13 @@ damage = 30000
 type = 1
 tags = ""
 source_name = "Hawk Blaster"
-snapshot_delay = 0.3
+snapshot_delay = 0.5
 
 [node name="HawkBlaster" type="Node3D"]
 
 [node name="DelayActive" type="Node3D" parent="."]
 script = ExtResource("3_i53pg")
-delay = 0.4
+delay = 0.5
 
 [node name="LimitCutExplosion" parent="DelayActive" instance=ExtResource("4_nw1o2")]
 
@@ -28,6 +29,6 @@ duration = 3.0
 
 [node name="EffectArea" type="Area3D" parent="."]
 script = ExtResource("4_mok4b")
-effects = Array[Resource("res://scripts/resources/Effect.gd")]([SubResource("Resource_6uuec")])
+effects = Array[ExtResource("5_jxvid")]([SubResource("Resource_6uuec")])
 radius = 11.5
 editor_preview = 1

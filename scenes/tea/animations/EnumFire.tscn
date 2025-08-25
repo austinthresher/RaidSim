@@ -1,0 +1,171 @@
+[gd_scene load_steps=21 format=3 uid="uid://brabvjpmrqtka"]
+
+[ext_resource type="Texture2D" uid="uid://bhrkq32wfcmvx" path="res://scenes/tea/textures/marker_edge.png" id="1_c6icq"]
+[ext_resource type="Script" uid="uid://cqdjwwh6yiq14" path="res://scripts/misc/CPUParticlesOneShot.gd" id="2_dwnqw"]
+[ext_resource type="Script" uid="uid://cfdhxc04vc2vg" path="res://scripts/components/DelayActive.gd" id="3_6kpxx"]
+[ext_resource type="Texture2D" uid="uid://byviuen5u16ed" path="res://scenes/tea/textures/kenney_particle-pack/circle_04.png" id="3_htqnl"]
+[ext_resource type="Texture2D" uid="uid://cr5a66oklvdat" path="res://scenes/tea/textures/kenney_particle-pack/light_03.png" id="5_w4k4a"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uml07"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_c6icq")
+uv1_scale = Vector3(4, -2, 0.25)
+uv1_triplanar_sharpness = 1.4641e-05
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kf3ep"]
+material = SubResource("StandardMaterial3D_uml07")
+top_radius = 1.0
+bottom_radius = 1.0
+radial_segments = 16
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="Curve" id="Curve_mdupk"]
+_data = [Vector2(0, 1), 0.0, -1.72152, 0, 0, Vector2(1, 0), -1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_pq151"]
+offsets = PackedFloat32Array(0, 0.0453172, 0.848943, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.121569, 0.466667, 1, 1, 0.160486, 0.490295, 1, 0.955696, 1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ubiqt"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.568627)
+albedo_texture = ExtResource("3_htqnl")
+disable_receive_shadows = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5rewe"]
+material = SubResource("StandardMaterial3D_ubiqt")
+
+[sub_resource type="Curve" id="Curve_li72j"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 7.3796, 0, 0, Vector2(1, 1.98856), -0.113892, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_w5yri"]
+offsets = PackedFloat32Array(0, 0.864103, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.941026, 0.941026, 0.941026, 1, 0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_kc7c0"]
+colors = PackedColorArray(0.981333, 1, 0.44, 1, 0.6, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vjuj4"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.784314)
+albedo_texture = ExtResource("5_w4k4a")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_81w6k"]
+material = SubResource("StandardMaterial3D_vjuj4")
+
+[sub_resource type="Curve" id="Curve_ymrqc"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_4wfnw"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.971818), 0.0, 0.564571, 0, 0, Vector2(0.478469, 1.56273), 1.46865, 1.46865, 0, 0, Vector2(1, 0), 0.686097, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_0qm3k"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_8t83s"]
+offsets = PackedFloat32Array(0, 0.856031, 1)
+colors = PackedColorArray(0.784667, 1, 0.24, 1, 1, 1, 1, 0, 1, 1, 1, 0)
+
+[node name="EnumFire" type="Node3D"]
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(-2.18557e-07, 6, 0, -5, -2.62268e-07, 0, 0, 0, 6, 4.52355e-07, 10.3487, 0)
+amount = 16
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 0.2
+lifetime_randomness = 0.2
+local_coords = true
+draw_order = 2
+mesh = SubResource("CylinderMesh_kf3ep")
+particle_flag_align_y = true
+particle_flag_rotate_y = true
+spread = 0.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 6.0
+damping_min = 9.0
+damping_max = 9.0
+angle_min = -2.0
+angle_max = 2.0
+split_scale = true
+scale_curve_x = SubResource("Curve_mdupk")
+scale_curve_y = null
+scale_curve_z = null
+color_ramp = SubResource("Gradient_pq151")
+script = ExtResource("2_dwnqw")
+
+[node name="DelayActive" type="Node3D" parent="."]
+script = ExtResource("3_6kpxx")
+delay = 0.25
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="DelayActive"]
+transform = Transform3D(6, 0, 0, 0, 1, 0, 0, 0, 6, 0, 0, 0)
+explosiveness = 1.0
+lifetime_randomness = 0.5
+local_coords = true
+mesh = SubResource("PlaneMesh_5rewe")
+gravity = Vector3(0, 0, 0)
+scale_amount_curve = SubResource("Curve_li72j")
+color = Color(1, 1, 1, 0.737255)
+color_ramp = SubResource("Gradient_w5yri")
+color_initial_ramp = SubResource("Gradient_kc7c0")
+script = ExtResource("2_dwnqw")
+
+[node name="BallFlash" type="CPUParticles3D" parent="."]
+transform = Transform3D(-2.62268e-07, 6, 0, -6, -2.62268e-07, 0, 0, 0, 6, 1.47781e-07, 3.38083, 0)
+amount = 4
+speed_scale = 2.0
+explosiveness = 1.0
+local_coords = true
+draw_order = 2
+mesh = SubResource("QuadMesh_81w6k")
+direction = Vector3(0, 1, 0)
+spread = 0.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 3.0
+scale_amount_max = 4.0
+split_scale = true
+scale_curve_x = SubResource("Curve_ymrqc")
+scale_curve_y = SubResource("Curve_4wfnw")
+scale_curve_z = SubResource("Curve_0qm3k")
+color_ramp = SubResource("Gradient_8t83s")
+script = ExtResource("2_dwnqw")

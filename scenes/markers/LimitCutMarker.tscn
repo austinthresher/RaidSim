@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dmt2kogqxwo0d"]
 
-[ext_resource type="Script" path="res://scripts/misc/LimitCutMarker.gd" id="1_2aolj"]
+[ext_resource type="Script" uid="uid://b7lr2wnjw44ff" path="res://scripts/misc/LimitCutMarker.gd" id="1_2aolj"]
 [ext_resource type="Material" uid="uid://npdsylrx8he3" path="res://assets/materials/dark_billboard.tres" id="2_iwmg4"]
 
 [sub_resource type="GDScript" id="GDScript_y4afx"]
